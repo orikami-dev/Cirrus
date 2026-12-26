@@ -1,0 +1,35 @@
+{
+  "version": "1.3",
+  "date": "2026-12-26",
+  "major": false,
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.3/Cirrus.apk",
+      "sha256": "f330b3212d8925bc4efd20d472e2aebe51f443d368c6e0c69c1699c1f4a3cdc6",
+      "size": 45077208
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.3/Cirrus-armeabi-v7a.apk",
+      "sha256": "ae6a970fd349ed2e8f67c9eeb3c0d1b6e1deea90d6ec601deee70e7ca745de65",
+      "size": 36611375
+    }
+  },
+  "notes": {
+    "fr": [
+      "Première version publique : YouTube sur Android TV, sans publicité, avec l’interface de Breeze",
+      "Accueil, Abonnements, Explorer et Bibliothèque en rangées, pensés pour la télécommande",
+      "Lecteur : une seule rangée de boutons, les autres sous « Plus »",
+      "Huit thèmes, appliqués tout de suite sur tous les écrans",
+      "« Écouter dans Breeze », et la dernière vidéo à reprendre sur l’accueil de la télé avec Atoll",
+      "Mises à jour depuis l’app : Cirrus signale une nouvelle version, montre les nouveautés, vérifie le fichier et l’installe"
+    ],
+    "en": [
+      "First public version: YouTube on Android TV, without ads, with the interface of Breeze",
+      "Home, Subscriptions, Explore and Library in rows, made for the remote",
+      "Player: one row of buttons, the others under \"More\"",
+      "Eight themes, applied at once on every screen",
+      "\"Listen in Breeze\", and the last video to resume on the home screen of the TV with Atoll",
+      "Updates from the app: Cirrus says when a new version exists, shows what is new, checks the file and installs it"
+    ]
+  }
+}
