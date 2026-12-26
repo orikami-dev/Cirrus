@@ -2,7 +2,9 @@ package dev.orikami.cirrus;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.format.DateFormat;
 
+import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AddDeviceView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppDialogView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
@@ -13,7 +15,9 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.SearchView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SignInView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.app.views.WebBrowserView;
+import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.GridFragmentHelper;
 import com.liskovsoft.smartyoutubetv2.tv.ui.main.MainApplication;
 
@@ -65,6 +69,11 @@ public class CirrusApplication extends MainApplication {
         // One line each, the end of a long title scrolls on the focused card
         uiData.setCardMultilineTitleEnabled(false);
         uiData.setCardMultilineSubtitleEnabled(false);
+        // Two short rows of buttons in the player
+        PlayerTweaksData.instance(this).setPlayerButtonDisabled(PlayerTweaksData.PLAYER_BUTTON_PIP
+                | PlayerTweaksData.PLAYER_BUTTON_SCREEN_DIMMING | PlayerTweaksData.PLAYER_BUTTON_VIDEO_STATS);
+        GlobalPreferences.instance(this);
+        GeneralData.instance(this).set24HourLocaleEnabled(DateFormat.is24HourFormat(this));
         prefs.edit().putInt(PREF_DEFAULTS, 1).apply();
     }
 }

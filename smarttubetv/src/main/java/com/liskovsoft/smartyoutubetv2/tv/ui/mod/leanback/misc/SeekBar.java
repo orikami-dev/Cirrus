@@ -92,7 +92,8 @@ public final class SeekBar extends View {
     public SeekBar(Context context, AttributeSet attrs) {
         super(context, attrs);
         setWillNotDraw(false);
-        mBackgroundPaint.setColor(Color.GRAY);
+        // MOD: Cirrus lets the video show through the bar
+        mBackgroundPaint.setColor(context.getResources().getColor(R.color.lb_playback_background_progress_color));
         mSecondProgressPaint.setColor(Color.LTGRAY);
         mProgressPaint.setColor(Color.RED);
         mKnobPaint.setColor(Color.WHITE);

@@ -47,4 +47,55 @@
     <dimen name="lb_preference_item_secondary_text_size">12.5sp</dimen>
     <dimen name="lb_preference_item_padding_start">16dp</dimen>
     <dimen name="lb_preference_item_padding_end">16dp</dimen>
+
+    <!-- Player -->
+    <dimen name="cirrus_player_side">56dp</dimen>
+    <dimen name="cirrus_player_buttons_top">12dp</dimen>
+    <!-- Between the two rows of buttons: room for the name of the focused one -->
+    <dimen name="cirrus_player_buttons_gap">28dp</dimen>
+    <dimen name="lb_control_button_secondary_diameter">50dp</dimen>
+    <dimen name="lb_control_button_secondary_height">50dp</dimen>
+    <dimen name="lb_control_icon_width">24dp</dimen>
+    <dimen name="lb_control_icon_height">24dp</dimen>
+    <!-- Plus a third of the icon: 64dp from a button to the next one, so that 12 of them fit -->
+    <dimen name="lb_playback_controls_child_margin_default">56dp</dimen>
+    <!-- Never 0: Leanback would align the controls with the top of the screen -->
+    <dimen name="lb_playback_controls_padding_bottom">2dp</dimen>
+    <dimen name="lb_playback_controls_time_text_size">14sp</dimen>
+    <dimen name="lb_playback_transport_control_row_padding_bottom">34dp</dimen>
+    <dimen name="lb_playback_transport_control_info_margin_bottom">14dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_height">32dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_bar_height">6dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_active_bar_height">8dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_active_radius">8dp</dimen>
+    <dimen name="lb_details_description_title_text_size">30sp</dimen>
+    <dimen name="lb_details_description_title_resized_text_size">25sp</dimen>
+    <dimen name="lb_details_description_title_line_spacing">32dp</dimen>
+    <dimen name="lb_details_description_subtitle_text_size">15sp</dimen>
+    <dimen name="lb_details_description_under_title_baseline_margin">30dp</dimen>
+
+    <!-- Search and channels -->
+    <dimen name="lb_search_bar_items_width">680dp</dimen>
+    <dimen name="lb_search_browse_rows_align_top">112dp</dimen>
+    <integer name="lb_search_bar_text_mode_background_alpha">255</integer>
+    <integer name="lb_search_bar_speech_mode_background_alpha">255</integer>
+    <dimen name="lb_search_bar_items_height">52dp</dimen>
+    <dimen name="lb_search_bar_height">64dp</dimen>
+    <dimen name="lb_search_bar_text_size">17sp</dimen>
+    <dimen name="lb_search_bar_unfocused_text_size">17sp</dimen>
+    <dimen name="lb_search_orb_size">48dp</dimen>
+    <dimen name="lb_search_orb_unfocused_z">0dp</dimen>
+    <dimen name="lb_search_orb_focused_z">0dp</dimen>
+    <item name="lb_search_orb_focused_zoom" type="fraction">112%</item>
+
+    <!-- Full screen dialogs: sign in, device code -->
+    <dimen name="lb_guidedactions_elevation">0dp</dimen>
+    <integer name="lb_guidedactions_item_title_min_lines">2</integer>
+    <dimen name="lb_guidedactions_item_title_font_size">16sp</dimen>
+    <dimen name="lb_guidedactions_item_start_padding">22dp</dimen>
+    <dimen name="lb_guidedactions_item_end_padding">22dp</dimen>
+    <dimen name="lb_guidedactions_item_top_padding">17dp</dimen>
+    <dimen name="lb_guidedactions_item_bottom_padding">17dp</dimen>
+    <dimen name="lb_guidedactions_list_vertical_spacing">12dp</dimen>
+    <dimen name="lb_guidedactions_list_padding_end">40dp</dimen>
 </resources>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Search field of the search and channel pages. Same ids as upstream (SearchBar and ChannelHeaderPresenter
+fill them). Cirrus doesn't use the microphone: the voice button is there for the code, never on the screen.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.leanback.widget.SpeechOrbView
+        android:id="@+id/lb_search_bar_speech_orb"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <RelativeLayout
+        android:id="@+id/lb_search_bar_items"
+        android:layout_width="@dimen/lb_search_bar_items_width"
+        android:layout_height="@dimen/lb_search_bar_items_height"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/cirrus_player_side"
+        android:addStatesFromChildren="true"
+        android:background="@drawable/cirrus_search_field">
+
+        <ImageView
+            android:id="@+id/cirrus_search_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/cirrus_ic_search"
+            android:tint="@color/cirrus_secondary" />
+
+        <ImageView
+            android:id="@+id/lb_search_bar_badge"
+            style="?attr/browseTitleIconStyle"
+            android:layout_width="@dimen/lb_search_bar_icon_width"
+            android:layout_height="@dimen/lb_search_bar_icon_height"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/lb_search_bar_icon_margin_start"
+            android:layout_toEndOf="@id/cirrus_search_icon"
+            android:src="@null"
+            android:visibility="gone" />
+
+        <androidx.leanback.widget.SearchEditText
+            android:id="@+id/lb_search_text_editor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="20dp"
+            android:layout_toEndOf="@id/cirrus_search_icon"
+            android:background="@null"
+            android:cursorVisible="true"
+            android:editable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:fontFamily="@font/inter_medium"
+            android:gravity="center_vertical"
+            android:hint="@string/lb_search_bar_hint"
+            android:imeOptions="normal|flagNoExtractUi|actionSearch"
+            android:inputType="text|textAutoComplete"
+            android:singleLine="true"
+            android:textAlignment="viewStart"
+            android:textColor="@color/lb_search_bar_text"
+            android:textColorHint="@color/lb_search_bar_hint"
+            android:textCursorDrawable="@drawable/search_bar_cursor"
+            android:textSize="@dimen/lb_search_bar_text_size" />
+    </RelativeLayout>
+
+    <androidx.leanback.widget.SearchOrbView
+        android:id="@+id/search_settings_orb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="16dp"
+        android:layout_toStartOf="@+id/lb_search_bar_search_orb"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        app:searchOrbBrightColor="?attr/cirrusAccent"
+        app:searchOrbColor="@color/orb_color"
+        app:searchOrbIcon="@drawable/cirrus_ic_tune"
+        app:searchOrbIconColor="@color/orb_icon_color" />
+
+    <androidx.leanback.widget.SearchOrbView
+        android:id="@id/lb_search_bar_search_orb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="@dimen/cirrus_player_side"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        app:searchOrbBrightColor="?attr/cirrusAccent"
+        app:searchOrbColor="@color/orb_color"
+        app:searchOrbIcon="@drawable/cirrus_ic_search"
+        app:searchOrbIconColor="@color/orb_icon_color" />
+</merge>

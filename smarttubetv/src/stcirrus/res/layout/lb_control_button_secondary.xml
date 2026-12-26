@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Button of the player. The ids are the ones of Leanback: ControlButtonPresenterSelector fills them. -->
+<dev.orikami.cirrus.player.RoundButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <view
+        android:id="@+id/button"
+        style="?attr/playbackControlsButtonStyle"
+        class="dev.orikami.cirrus.player.RoundButton$Face"
+        android:layout_width="@dimen/lb_control_button_secondary_diameter"
+        android:layout_height="@dimen/lb_control_button_secondary_height" />
+
+    <view
+        android:id="@+id/icon"
+        class="dev.orikami.cirrus.player.RoundButton$Icon"
+        android:layout_width="@dimen/lb_control_icon_width"
+        android:layout_height="@dimen/lb_control_icon_height"
+        android:layout_gravity="center" />
+
+</dev.orikami.cirrus.player.RoundButton>

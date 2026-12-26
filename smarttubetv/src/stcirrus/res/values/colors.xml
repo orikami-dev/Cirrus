@@ -9,6 +9,8 @@
     <color name="cirrus_label_soft">#D9DBE3</color>
     <color name="cirrus_secondary">#9A9DAB</color>
     <color name="cirrus_separator">#262A35</color>
+    <!-- Second line of text over a picture -->
+    <color name="cirrus_secondary_on_video">#C4C7D2</color>
     <color name="cirrus_glass_line">#3A3E4A</color>
     <color name="cirrus_clear">#00000000</color>
     <color name="cirrus_on">#34C759</color>
@@ -61,4 +63,9 @@
     <color name="lb_preference_item_secondary_text_color_default">@color/cirrus_secondary</color>
     <color name="comments_bg">@color/cirrus_fill</color>
     <color name="comments_bg_pressed">@color/cirrus_fill_high</color>
+
+    <!-- Emphasis inside a grey text: address of the sign in page, « live » in the player -->
+    <color name="red">@color/cirrus_label</color>
+    <!-- Drawn by the background of the search suggestions -->
+    <color name="card_selected_background_white">@color/cirrus_clear</color>
 </resources>

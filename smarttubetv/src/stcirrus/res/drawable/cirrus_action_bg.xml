@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Action of a full screen dialog, such as the sign in: a big button -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/cirrus_fill_high" />
+            <corners android:radius="18dp" />
+            <stroke android:width="2.5dp" android:color="?attr/cirrusAccent" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/cirrus_fill" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+</selector>
