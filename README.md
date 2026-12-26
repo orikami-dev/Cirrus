@@ -37,7 +37,7 @@ It is made for the remote and for TVs only, not for phones.
 
 | | |
 |---|---|
-| 🏠 **Home** | The video you are on, large at the top. Under it, your videos to resume, your subscriptions and your recommendations. A menu on the left opens with the remote. |
+| 🏠 **Home** | The video you are on, large at the top, with its preview if you want. Under it, your videos to resume, your subscriptions and your recommendations. A menu on the left opens with the remote. |
 | 🧭 **Explore** | Music, gaming, news, live, sports, shorts and kids, in a strip at the top. The videos follow at once. |
 | 📁 **Library** | One page: the new videos of your subscriptions, your playlists, your videos, then each channel. |
 | 🕘 **History** | One click away, in the menu. |
@@ -45,7 +45,7 @@ It is made for the remote and for TVs only, not for phones.
 | ⏭️ **SponsorBlock** | Skips the sponsored parts, the intros and the outros. You choose which ones. |
 | 🏷️ **DeArrow** | Optional: replaces the clickbait titles and pictures. |
 | ⚙️ **Settings** | Seven categories on one page, each option with its current value. The full lists of SmartTube stay under "Advanced". |
-| 🎨 **Themes** | Eight themes, shown at once. |
+| 🎨 **Themes** | Eight themes, shown at once. The icon of the app follows. |
 | 👤 **Accounts** | With or without an account. Several accounts, each with its own password if you want one. |
 | 📱 **From your phone** | Send a video from the YouTube app of your phone, with a code. |
 | ⬆️ **Updates** | Cirrus says when a new version exists and what is new, then installs it if you want. The file is checked first. |

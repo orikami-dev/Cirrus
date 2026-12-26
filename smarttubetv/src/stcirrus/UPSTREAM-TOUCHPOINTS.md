@@ -9,6 +9,8 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `smarttubetv/build.gradle` | last line applies `cirrus.gradle` | declares the flavor |
 | `.gitignore` | `keystore.properties`, `*.jks` | the signing key never enters the repository |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
+| `tv/ui/browse/video/MultipleRowsFragment.java` | `createCardPresenter()`, `createShortsPresenter()` | the previews of the home page play in the showcase, not in the cards |
+| `tv/ui/widgets/embedplayer/EmbedPlayerView.java` | `QUALITY_HIGH` | sharper preview for the showcase |
 | `tv/ui/dialogs/AppPreferenceManager.java` | `pref.setSummary("%s")` on lists, summary and icon on buttons | shows the current choice under the title, and the icons of "More" in the player |
 | `tv/ui/mod/leanback/misc/SeekBar.java` | the class is no longer `final` | `PlayerSeekBar` draws the bar of Breeze |
 | `tv/ui/mod/leanback/playerglue/tooltips/ControlButtonPresenterSelector.java` | `vh.view.setTag(action)` | `RoundButton` chooses its size and its icon |
@@ -29,7 +31,12 @@ Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus
 ## Classes of SmartTube that Cirrus extends or replaces
 
 Look at `smarttubetv/src/stcirrus/java`, and at `smarttubetv/src/stcirrus/AndroidManifest.xml` for the
-components that are removed (microphone permission) or replaced (browse and dialog screens).
+components that are removed (microphone permission, `SplashActivityAlt`) or replaced (browse and dialog screens,
+`SplashActivity`).
+
+`SplashActivity` is declared again without its place on the home screen of the TV: eight `activity-alias`, one per
+theme, each have the icon and the card of that theme, and `LauncherIcon` keeps one of them on. The links that it opens
+are a copy of SmartTube's: `LauncherIconTest` fails when SmartTube changes them.
 
 `PlayerBar` is in SmartTube's package `playerglue/tweaks` because `ControlBar` is not public.
 

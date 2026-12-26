@@ -6,11 +6,11 @@ Studio: ORIKAMI.
 
 - Library: subscriptions, playlists, your videos and your channels on one page, with a strip at the top
 - Explore: the sections are in a strip, their videos right under it
-- Home: the video you are on is shown large above the rows, with the time left
+- Home: the video you are on is shown large above the rows, with the time left. Its preview plays there, if you turned the previews on
 - History has its own place in the menu
 - Settings: seven categories on one page, with the current values. The full lists are in "Advanced"
 - Player: seven buttons, the others under "More" with their icon and value
-- Themes: each one has its own background and greys, not only its accent
+- Themes: each one has its own background, greys and app icon, not only its accent
 - Fixed: the loading ring no longer covers the videos when a list goes on
 
 ## 1.3
