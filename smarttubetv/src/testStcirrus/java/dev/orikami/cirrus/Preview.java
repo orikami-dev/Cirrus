@@ -11,6 +11,7 @@ import android.view.KeyEvent;
 import android.view.PixelCopy;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 
 import com.liskovsoft.sharedutils.rx.RxHelper;
 
@@ -28,12 +29,12 @@ import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.TestScheduler;
 
 /** Helpers of the tests that show the real screens: no network, the clock is ours, captures of 1920x1080. */
-final class Preview {
+public final class Preview {
     private Preview() {
     }
 
     /** Remote control, frozen clock, and no network: the background work never starts. */
-    static void prepare() {
+    public static void prepare() {
         // Frames follow the clock of the test. Otherwise an endless animation, such as the progress bar, never lets go.
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(16));
@@ -48,7 +49,7 @@ final class Preview {
     }
 
     /** Lets the animations end and the pictures load. */
-    static void idle(long ms) {
+    public static void idle(long ms) {
         for (int i = 0; i < 6; i++) {
             ShadowLooper.idleMainLooper(ms / 6, TimeUnit.MILLISECONDS);
             try {
@@ -61,23 +62,27 @@ final class Preview {
     }
 
     /** A key of the remote. The focus moves as in ViewRootImpl, which is not there in the tests. */
-    static void press(Activity activity, int... keyCodes) {
+    public static void press(Activity activity, int... keyCodes) {
+        press(activity.getWindow(), keyCodes);
+    }
+
+    public static void press(Window window, int... keyCodes) {
         for (int keyCode : keyCodes) {
             long now = android.os.SystemClock.uptimeMillis();
-            if (!activity.dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0))) {
-                moveFocus(activity, keyCode);
+            if (!window.getCallback().dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0))) {
+                moveFocus(window, keyCode);
             }
-            activity.dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0));
+            window.getCallback().dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0));
             idle(400);
         }
     }
 
-    private static void moveFocus(Activity activity, int keyCode) {
+    private static void moveFocus(Window window, int keyCode) {
         int direction = keyCode == KeyEvent.KEYCODE_DPAD_LEFT ? View.FOCUS_LEFT
                 : keyCode == KeyEvent.KEYCODE_DPAD_RIGHT ? View.FOCUS_RIGHT
                 : keyCode == KeyEvent.KEYCODE_DPAD_UP ? View.FOCUS_UP
                 : keyCode == KeyEvent.KEYCODE_DPAD_DOWN ? View.FOCUS_DOWN : 0;
-        ViewGroup root = (ViewGroup) activity.getWindow().getDecorView();
+        ViewGroup root = (ViewGroup) window.getDecorView();
         View focused = root.findFocus();
 
         if (direction == 0 || focused == null) {
@@ -94,16 +99,20 @@ final class Preview {
         }
     }
 
-    static void shoot(Activity activity, String name) throws Exception {
-        shoot(activity, name, null);
+    public static void shoot(Activity activity, String name) throws Exception {
+        shoot(activity.getWindow(), name, null);
     }
 
     /** @param behind capture of the screen that a translucent window lets see */
     static void shoot(Activity activity, String name, String behind) throws Exception {
+        shoot(activity.getWindow(), name, behind);
+    }
+
+    public static void shoot(Window screenWindow, String name, String behind) throws Exception {
         File dir = new File(System.getProperty("cirrus.previews"));
         dir.mkdirs();
         Bitmap window = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888);
-        PixelCopy.request(activity.getWindow(), window, result -> { }, new Handler(Looper.getMainLooper()));
+        PixelCopy.request(screenWindow, window, result -> { }, new Handler(Looper.getMainLooper()));
         ShadowLooper.idleMainLooper();
         Bitmap screen = window;
 

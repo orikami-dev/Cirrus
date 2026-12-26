@@ -34,15 +34,39 @@
     <string name="cirrus_about_sponsorblock">Passe les séquences sponsorisées, les intros et les génériques.</string>
     <string name="cirrus_about_dearrow">Remplace les titres et les images racoleurs.</string>
     <string name="cirrus_about_backup">Enregistre les réglages et les comptes, et les restaure.</string>
-    <string name="cirrus_about_about">Version, licences et crédits.</string>
+    <string name="cirrus_about_about">Version, mises à jour, licences et crédits.</string>
 
     <string name="cirrus_about_version">Cirrus %1$s, construit sur SmartTube %2$s</string>
     <string name="cirrus_about_credits">Crédits</string>
     <string name="cirrus_about_credits_text">Cirrus, par Orikami. Le moteur de lecture, les réglages et l\'accès à YouTube viennent de SmartTube, de Yuriy Liskov (licence MIT). Cirrus n\'est affilié ni à SmartTube, ni à YouTube, ni à Google.\n\nPolice Inter de Rasmus Andersson (SIL Open Font License 1.1). Icônes Material de Google (licence Apache 2.0).\n\nSponsorBlock et DeArrow d\'Ajay Ramachandran.</string>
     <string name="cirrus_about_license">Licence de SmartTube</string>
     <string name="cirrus_about_privacy">Vie privée</string>
-    <string name="cirrus_about_privacy_text">Cirrus n\'a ni publicité, ni pistage, ni accès au microphone. L\'app parle à YouTube et, pour chaque vidéo, à SponsorBlock et Return YouTube Dislike : ils reçoivent l\'identifiant de la vidéo, jamais votre compte, et se coupent dans les paramètres. DeArrow ne sert que si vous l\'activez. Si Atoll est installé, son accueil reçoit la vidéo à reprendre, qui reste sur la télé. Cela se coupe dans Atoll.</string>
+    <string name="cirrus_about_privacy_text">Cirrus n\'a ni publicité, ni pistage, ni accès au microphone. L\'app parle à YouTube et, pour chaque vidéo, à SponsorBlock et Return YouTube Dislike : ils reçoivent l\'identifiant de la vidéo, jamais votre compte, et se coupent dans les paramètres. DeArrow ne sert que si vous l\'activez. Une fois par jour, l\'app demande à GitHub s\'il existe une nouvelle version, sans rien dire de vous ni de votre télé. Cela se coupe juste au-dessus. Si Atoll est installé, son accueil reçoit la vidéo à reprendre, qui reste sur la télé. Cela se coupe dans Atoll.</string>
 
     <string name="cirrus_player_more">Plus</string>
     <string name="cirrus_listen_in_breeze">Écouter dans Breeze</string>
+
+    <string name="cirrus_update_title">Cirrus %1$s est disponible</string>
+    <string name="cirrus_update_major">⭐ Grande mise à jour</string>
+    <string name="cirrus_update_notes">Nouveautés</string>
+    <string name="cirrus_update_start">Mettre à jour</string>
+    <string name="cirrus_update_later">Plus tard</string>
+    <string name="cirrus_update_ignore">Ignorer cette version</string>
+    <string name="cirrus_update_cancel">Annuler</string>
+    <string name="cirrus_update_progress">%1$s sur %2$s</string>
+    <string name="cirrus_update_verifying">Vérification du fichier…</string>
+    <string name="cirrus_update_ready">Téléchargée et vérifiée. Si la télé le demande, autorisez Cirrus à installer des applications.</string>
+    <string name="cirrus_update_install">Installer</string>
+    <string name="cirrus_update_failed">Le téléchargement a été interrompu.</string>
+    <string name="cirrus_update_retry">Réessayer</string>
+    <string name="cirrus_update_no_space">Pas assez de place sur la télé.</string>
+    <string name="cirrus_update_refused">Mise à jour refusée : ce n’est pas le fichier attendu.</string>
+    <string name="cirrus_update_close">Fermer</string>
+    <string name="cirrus_update_none">Cirrus est à jour</string>
+    <string name="cirrus_update_check_failed">Vérification impossible. Réessayez plus tard.</string>
+    <string name="cirrus_update_no_installer">Impossible d’ouvrir l’installateur.</string>
+    <string name="cirrus_update_check">Rechercher une mise à jour</string>
+    <string name="cirrus_update_checking">Recherche…</string>
+    <string name="cirrus_update_automatic">Rechercher automatiquement</string>
+    <string name="cirrus_update_waiting">Cirrus %1$s est disponible.</string>
 </resources>

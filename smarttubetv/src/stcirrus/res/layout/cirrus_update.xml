@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B3050609">
+
+    <LinearLayout
+        android:layout_width="620dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/cirrus_panel_bg"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <dev.orikami.cirrus.ui.RoundedFrame
+                android:layout_width="54dp"
+                android:layout_height="54dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@mipmap/app_icon"
+                    tools:ignore="ContentDescription" />
+            </dev.orikami.cirrus.ui.RoundedFrame>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cirrus_update_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:letterSpacing="-0.02"
+                    android:maxLines="1"
+                    android:textColor="@color/cirrus_label"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/cirrus_update_details"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/cirrus_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/cirrus_update_major"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/cirrus_update_major"
+            android:textColor="?attr/cirrusAccent"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/cirrus_update_notes_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/cirrus_update_notes"
+            android:textColor="@color/cirrus_label"
+            android:textSize="15sp" />
+
+        <dev.orikami.cirrus.update.NotesView
+            android:id="@+id/cirrus_update_notes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/cirrus_update_note_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingEnd="18dp"
+                tools:ignore="RtlSymmetry" />
+        </dev.orikami.cirrus.update.NotesView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/cirrus_update_button_1"
+                style="@style/Cirrus.WindowButton"
+                android:layout_marginStart="0dp" />
+
+            <TextView
+                android:id="@+id/cirrus_update_button_2"
+                style="@style/Cirrus.WindowButton" />
+
+            <TextView
+                android:id="@+id/cirrus_update_button_3"
+                style="@style/Cirrus.WindowButton" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cirrus_update_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:maxLines="3"
+                    android:textColor="@color/cirrus_label_soft"
+                    android:textSize="13sp" />
+
+                <ProgressBar
+                    android:id="@+id/cirrus_update_progress"
+                    style="@style/Cirrus.CardProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="8dp"
+                    android:progressDrawable="@drawable/cirrus_update_progress" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

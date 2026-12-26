@@ -22,6 +22,7 @@ import java.util.List;
 public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdateCheckerListener {
     @SuppressLint("StaticFieldLeak")
     private static AppUpdatePresenter sInstance;
+    private static Runnable sUpdater; // MOD: Cirrus has its own updates
     private final AppUpdateChecker mUpdateChecker;
     private final AppDialogPresenter mSettingsPresenter;
     private final String[] mUpdateManifestUrls;
@@ -48,7 +49,19 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
         sInstance = null;
     }
 
+    /** MOD: Cirrus. Called instead of this updater when the user asks for a check. */
+    public static void setUpdater(Runnable updater) {
+        sUpdater = updater;
+    }
+
     public void start(boolean forceCheck) {
+        if (sUpdater != null) { // MOD: Cirrus
+            if (forceCheck) {
+                sUpdater.run();
+            }
+            return;
+        }
+
         mIsForceCheck = forceCheck;
 
         if (forceCheck) {

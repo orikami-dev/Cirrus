@@ -16,6 +16,7 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `common/.../models/data/Video.java`, `common/.../playback/controllers/VideoStateController.java` | `isWatchedIncognito` | a private video is never sent to Atoll |
 | `common/.../misc/MotherActivity.java` | `ThemeOverlay`, called after the last `setTheme()` of `onCreate` | `CirrusTheme` lays the accent of the chosen theme |
 | `common/.../presenters/settings/MainUISettingsPresenter.java` | no `mRestartApp` after a color scheme | the new color is shown at once |
+| `common/.../presenters/dialogs/AppUpdatePresenter.java` | `setUpdater()`, called instead of the updater of SmartTube | the updates come from this repository, see below |
 | `leanback-1.0.0/.../RowsSupportFragment.java` | two null checks on `getFragmentHost()` | the rows are hosted without `BrowseSupportFragment` |
 
 Files at the root: `README.md`, `PRIVACY.md`, `LICENSE` (one more copyright line), `.reuse/dep5` and `.github/` are
@@ -26,9 +27,25 @@ Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus
 ## Classes of SmartTube that Cirrus extends or replaces
 
 Look at `smarttubetv/src/stcirrus/java`, and at `smarttubetv/src/stcirrus/AndroidManifest.xml` for the
-components that are removed (updater, microphone permission) or replaced (browse and dialog screens).
+components that are removed (microphone permission) or replaced (browse and dialog screens).
 
 `PlayerBar` is in SmartTube's package `playerglue/tweaks` because `ControlBar` is not public.
+
+## Updates from the app
+
+`update/` reads `check.json` on the branch `update` of this repository, at most once a day. Same file as Breeze:
+
+```json
+{
+  "version": "1.4", "date": "2027-01-05", "major": false,
+  "apks": {"armeabi-v7a": {"url": "https://github.com/…/Cirrus-armeabi-v7a.apk", "sha256": "…", "size": 36000000}, "arm64-v8a": {}},
+  "notes": {"fr": ["…"], "en": ["…"]}
+}
+```
+
+The links must be on GitHub, over https. The size, the SHA-256, the package, the version code and the signing key of the
+APK are checked before Android's installer opens. To publish a version: create the release with its APKs, write the file
+with `tools/cirrus_check.py`, and push it on `update` last, once the APKs can be downloaded.
 
 ## Links with the other apps
 

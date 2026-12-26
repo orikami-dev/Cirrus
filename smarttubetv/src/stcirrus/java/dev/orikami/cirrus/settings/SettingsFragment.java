@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.orikami.cirrus.ui.Ui;
+import dev.orikami.cirrus.update.Updates;
 
 /**
  * Settings in two columns: the categories on the left, what the selected one does on the right. The options open in
@@ -98,8 +99,10 @@ public class SettingsFragment extends Fragment {
         icon.setBackground(Ui.shape(category.color, Ui.dpf(mCard.getContext(), 20)));
         ((TextView) mCard.findViewById(R.id.cirrus_settings_name)).setText(item.title);
         TextView text = mCard.findViewById(R.id.cirrus_settings_text);
-        text.setText(category.textRes != 0 ? getString(category.textRes) : null);
-        text.setVisibility(category.textRes != 0 ? View.VISIBLE : View.GONE);
+        String update = item.imageResId == R.drawable.settings_about ? Updates.instance(requireContext()).getWaitingVersion() : null;
+        text.setText(update != null ? getString(R.string.cirrus_update_waiting, update)
+                : category.textRes != 0 ? getString(category.textRes) : null);
+        text.setVisibility(text.length() > 0 ? View.VISIBLE : View.GONE);
     }
 
     private void open(SettingsItem item) {

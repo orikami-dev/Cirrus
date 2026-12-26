@@ -33,15 +33,39 @@
     <string name="cirrus_about_sponsorblock">Skips the sponsored parts, the intros and the outros of the videos.</string>
     <string name="cirrus_about_dearrow">Replaces the clickbait titles and pictures.</string>
     <string name="cirrus_about_backup">Saves the settings and the accounts, and restores them.</string>
-    <string name="cirrus_about_about">Version, licences and credits.</string>
+    <string name="cirrus_about_about">Version, updates, licences and credits.</string>
 
     <string name="cirrus_about_version">Cirrus %1$s, built on SmartTube %2$s</string>
     <string name="cirrus_about_credits">Credits</string>
     <string name="cirrus_about_credits_text">Cirrus by Orikami. The playback engine, the settings and the access to YouTube come from SmartTube by Yuriy Liskov (MIT licence). Cirrus is not affiliated with SmartTube, YouTube or Google.\n\nInter font by Rasmus Andersson (SIL Open Font License 1.1). Material icons by Google (Apache License 2.0).\n\nSponsorBlock and DeArrow by Ajay Ramachandran.</string>
     <string name="cirrus_about_license">SmartTube licence</string>
     <string name="cirrus_about_privacy">Privacy</string>
-    <string name="cirrus_about_privacy_text">Cirrus has no ads, no tracking and no access to the microphone. The app talks to YouTube and, for each video, to SponsorBlock and Return YouTube Dislike: they receive the identifier of the video, never your account, and can be turned off in the settings. DeArrow is used only if you switch it on. If Atoll is installed, its home screen receives the video to resume, which stays on the TV. This can be turned off in Atoll.</string>
+    <string name="cirrus_about_privacy_text">Cirrus has no ads, no tracking and no access to the microphone. The app talks to YouTube and, for each video, to SponsorBlock and Return YouTube Dislike: they receive the identifier of the video, never your account, and can be turned off in the settings. DeArrow is used only if you switch it on. Once a day, the app asks GitHub whether a new version exists, without saying anything about you or your TV. This can be turned off just above. If Atoll is installed, its home screen receives the video to resume, which stays on the TV. This can be turned off in Atoll.</string>
 
     <string name="cirrus_player_more">More</string>
     <string name="cirrus_listen_in_breeze">Listen in Breeze</string>
+
+    <string name="cirrus_update_title">Cirrus %1$s is available</string>
+    <string name="cirrus_update_major">⭐ Major update</string>
+    <string name="cirrus_update_notes">What’s new</string>
+    <string name="cirrus_update_start">Update</string>
+    <string name="cirrus_update_later">Later</string>
+    <string name="cirrus_update_ignore">Skip this version</string>
+    <string name="cirrus_update_cancel">Cancel</string>
+    <string name="cirrus_update_progress">%1$s of %2$s</string>
+    <string name="cirrus_update_verifying">Checking the file…</string>
+    <string name="cirrus_update_ready">Downloaded and checked. If the TV asks, allow Cirrus to install apps.</string>
+    <string name="cirrus_update_install">Install</string>
+    <string name="cirrus_update_failed">The download was interrupted.</string>
+    <string name="cirrus_update_retry">Try again</string>
+    <string name="cirrus_update_no_space">Not enough space on the TV.</string>
+    <string name="cirrus_update_refused">Update refused: this is not the expected file.</string>
+    <string name="cirrus_update_close">Close</string>
+    <string name="cirrus_update_none">Cirrus is up to date</string>
+    <string name="cirrus_update_check_failed">Could not check. Try again later.</string>
+    <string name="cirrus_update_no_installer">Could not open the installer.</string>
+    <string name="cirrus_update_check">Check for updates</string>
+    <string name="cirrus_update_checking">Checking…</string>
+    <string name="cirrus_update_automatic">Check automatically</string>
+    <string name="cirrus_update_waiting">Cirrus %1$s is available.</string>
 </resources>

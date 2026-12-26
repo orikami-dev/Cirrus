@@ -11,6 +11,7 @@ developer receives nothing.
 | SponsorBlock | For each video, unless turned off in Settings > SponsorBlock | The identifier of the video |
 | Return YouTube Dislike | For each video, unless the counters of likes are turned off in the settings of the player | The identifier of the video |
 | DeArrow | Only if you switch it on | The identifiers of the videos shown |
+| GitHub | Once a day, to know whether a new version exists, unless turned off in Settings > About. Then for the download, only when you ask for it. | Nothing about you or your TV |
 | Google Drive | Only if you choose it to back up your settings | The backup, in your own account |
 
 Like any website, these services see the network address of your connection.

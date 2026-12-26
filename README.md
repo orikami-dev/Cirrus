@@ -41,6 +41,7 @@ It is made for the remote and for TVs only, not for phones.
 | 🎨 **Themes** | Eight colors, shown at once. |
 | 👤 **Accounts** | With or without an account. Several accounts, each with its own password if you want one. |
 | 📱 **From your phone** | Send a video from the YouTube app of your phone, with a code. |
+| ⬆️ **Updates** | Cirrus says when a new version exists and what is new, then installs it if you want. The file is checked first. |
 | 🎵 **With Breeze** | If [Breeze](https://github.com/orikami-dev/breeze) is on the TV, "Listen in Breeze" plays the music alone, and Breeze opens its clips here. |
 
 ### 🔒 Privacy

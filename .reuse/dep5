@@ -6,7 +6,7 @@ Files: *
 Copyright: 2020-present yuliskov
 License: MIT
 
-Files: smarttubetv/src/stcirrus/* smarttubetv/src/testStcirrus/* smarttubetv/cirrus.gradle docs/*
+Files: smarttubetv/src/stcirrus/* smarttubetv/src/testStcirrus/* smarttubetv/cirrus.gradle docs/* tools/*
 Copyright: 2026 Orikami
 License: MIT
 

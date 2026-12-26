@@ -7,8 +7,8 @@ android {
         stcirrus {
             applicationId "dev.orikami.cirrus"
             // Our own version, not the SmartTube one: major * 1000 + minor * 10 + fix
-            versionName "1.2"
-            versionCode 1020
+            versionName "1.3"
+            versionCode 1030
             minSdkVersion 23 // colors that depend on the theme are theme attributes, also used in color state lists
             targetSdkVersion project.properties.compileSdkVersion
             // Library modules only know the upstream flavors. F-Droid is the one without the SmartTube self-updater.
@@ -47,5 +47,6 @@ android {
 }
 
 dependencies {
+    stcirrusImplementation project(':appupdatechecker2') // already in the app through :common
     testStcirrusImplementation 'org.robolectric:robolectric:4.12.2'
 }

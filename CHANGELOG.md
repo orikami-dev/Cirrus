@@ -2,8 +2,10 @@
 
 Studio: ORIKAMI.
 
-## Next version
+## 1.3
 
+- Updates from the app: Cirrus says when a new version exists, shows what is new, then downloads, checks and installs it
+- About: check for updates at any time, or turn off the daily check
 - The TV's own search shows the results of Cirrus
 - Themes: the progress line of the videos takes the new color at once
 - About: the privacy text says which services are used from the start

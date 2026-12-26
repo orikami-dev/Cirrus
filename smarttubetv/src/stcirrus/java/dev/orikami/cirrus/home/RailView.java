@@ -28,6 +28,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import dev.orikami.cirrus.ui.Ui;
+import dev.orikami.cirrus.update.Updates;
 
 /**
  * The glass rail on the left. It is always laid out at its open width and only draws less of it when it is closed:
@@ -45,6 +46,7 @@ public class RailView extends FrameLayout implements Ui.Accented {
     private static final int PADDING_DP = 10;
     private static final int TOP_DP = 15;
     private static final int ICON_DP = 22;
+    private static final int DOT_DP = 4;
     private static final int OPEN_MS = 180;
     private static final int PILL_MS = 120;
     private static final TimeInterpolator EASE = new DecelerateInterpolator(1.6f);
@@ -58,6 +60,8 @@ public class RailView extends FrameLayout implements Ui.Accented {
     private Page mCurrent = Page.HOME;
     private float mOpen;
     private float mPillTop = -1;
+    /** A version waits: dot on the settings. */
+    private boolean mHasUpdate;
     private ValueAnimator mOpenAnimator;
     private ValueAnimator mPillAnimator;
 
@@ -223,6 +227,16 @@ public class RailView extends FrameLayout implements Ui.Accented {
         updateColors();
     }
 
+    /** When the page comes, and when the window that offers the update goes. */
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus) {
+            mHasUpdate = Updates.instance(getContext()).getWaitingVersion() != null;
+            mItems.get(Page.SETTINGS).invalidate();
+        }
+    }
+
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
@@ -298,6 +312,16 @@ public class RailView extends FrameLayout implements Ui.Accented {
                 }
             });
             setOnLongClickListener(v -> mListener != null && mListener.onRailLongClicked(page));
+        }
+
+        @Override
+        protected void dispatchDraw(Canvas canvas) {
+            super.dispatchDraw(canvas);
+            if (page == Page.SETTINGS && mHasUpdate) {
+                mPaint.setColor(isFocused() ? Ui.onAccent() : Ui.accent());
+                canvas.drawCircle(icon.getRight() + Ui.dpf(getContext(), 3), icon.getTop(),
+                        Ui.dpf(getContext(), DOT_DP), mPaint);
+            }
         }
 
         @Override

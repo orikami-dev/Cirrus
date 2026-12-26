@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.text.format.DateFormat;
 
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AppUpdatePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AddDeviceView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppDialogView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
@@ -25,6 +26,7 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.main.MainApplication;
 
 import dev.orikami.cirrus.home.CirrusBrowseActivity;
 import dev.orikami.cirrus.link.AtollLink;
+import dev.orikami.cirrus.update.Updates;
 
 /** SmartTube with the home screen, the themes and the defaults of Cirrus. */
 public class CirrusApplication extends MainApplication {
@@ -43,6 +45,9 @@ public class CirrusApplication extends MainApplication {
         MotherActivity.setThemeOverlay(theme);
         registerActivityLifecycleCallbacks(theme);
         registerActivityLifecycleCallbacks(new AtollLink(this));
+        Updates updates = Updates.instance(this);
+        registerActivityLifecycleCallbacks(updates);
+        AppUpdatePresenter.setUpdater(() -> updates.check(true));
         setupViews();
         applyDefaults();
     }
