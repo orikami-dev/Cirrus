@@ -2,6 +2,7 @@ package dev.orikami.cirrus;
 
 import static org.junit.Assert.assertNotNull;
 
+import android.app.Activity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +22,7 @@ import org.robolectric.annotation.ConscryptMode;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.util.ReflectionHelpers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import dev.orikami.cirrus.home.CirrusBrowseActivity;
@@ -34,7 +36,7 @@ import dev.orikami.cirrus.home.CirrusBrowseFragment;
 public abstract class BrowsePreview {
     protected CirrusBrowseActivity mActivity;
     protected CirrusBrowseFragment mFragment;
-    private ActivityController<CirrusBrowseActivity> mController;
+    private final List<ActivityController<?>> mControllers = new ArrayList<>();
 
     @Before
     public void setUp() {
@@ -44,15 +46,23 @@ public abstract class BrowsePreview {
     /** A frame still expected at the end would hold back the messages of the next test. */
     @After
     public void tearDown() {
-        if (mController != null) {
-            mController.pause().stop().destroy();
-            Preview.idle(500);
+        for (ActivityController<?> controller : mControllers) {
+            if (!controller.get().isDestroyed()) {
+                controller.pause().stop().destroy();
+            }
         }
+        Preview.idle(500);
+    }
+
+    /** Opens a screen, closed for good at the end of the test. */
+    protected <T extends Activity> T launch(Class<T> type) {
+        ActivityController<T> controller = Robolectric.buildActivity(type).setup();
+        mControllers.add(controller);
+        return controller.get();
     }
 
     protected void start() {
-        mController = Robolectric.buildActivity(CirrusBrowseActivity.class).setup();
-        mActivity = mController.get();
+        mActivity = launch(CirrusBrowseActivity.class);
         Preview.idle(500);
         mFragment = (CirrusBrowseFragment) mActivity.getSupportFragmentManager().getFragments().get(0);
         assertNotNull(mFragment);

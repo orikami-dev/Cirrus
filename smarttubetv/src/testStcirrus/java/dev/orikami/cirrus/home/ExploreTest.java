@@ -32,7 +32,7 @@ public class ExploreTest extends BrowsePreview {
         show(MediaGroup.TYPE_MUSIC, "Nouveautés", -1, Samples.videos(8, 8));
         mFragment.showProgressBar(false);
         Preview.idle(1000);
-        assertTrue(focusedCard(), focusedCard().contains("Tokyo"));
+        assertTrue(focusedCard(), focusedCard().contains("La ville, la nuit"));
         int large = focusedWidth();
         Preview.shoot(mActivity, "explore-0");
 

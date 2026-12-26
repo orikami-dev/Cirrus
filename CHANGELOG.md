@@ -8,7 +8,7 @@ Studio: ORIKAMI.
 - Explore: the sections are in a strip, their videos right under it
 - Home: the video you are on is shown large above the rows, with the time left
 - History has its own place in the menu
-- Settings: seven categories on one page, with the current values. The full lists are in "Advanced settings"
+- Settings: seven categories on one page, with the current values. The full lists are in "Advanced"
 - Player: seven buttons, the others under "More" with their icon and value
 - Themes: each one has its own background and greys, not only its accent
 - Fixed: the loading ring no longer covers the videos when a list goes on

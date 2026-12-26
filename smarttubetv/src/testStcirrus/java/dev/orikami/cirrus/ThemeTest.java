@@ -2,6 +2,7 @@ package dev.orikami.cirrus;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.content.Context;
@@ -13,6 +14,7 @@ import android.widget.TextView;
 
 import androidx.core.graphics.ColorUtils;
 
+import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.MainUISettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
@@ -22,7 +24,6 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivity;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
-import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowToast;
 
@@ -54,7 +55,7 @@ public class ThemeTest extends BrowsePreview {
             check("home", mActivity, i);
             checkPage(mActivity, i);
             MainUISettingsPresenter.instance(mActivity).show();
-            AppDialogActivity dialog = Robolectric.buildActivity(AppDialogActivity.class).setup().get();
+            AppDialogActivity dialog = launch(AppDialogActivity.class);
             Preview.idle(500);
             check("dialog", dialog, i);
             dialog.finish();
@@ -72,7 +73,7 @@ public class ThemeTest extends BrowsePreview {
         Preview.shoot(mActivity, "theme-0-home");
 
         MainUISettingsPresenter.instance(mActivity).show();
-        AppDialogActivity dialog = Robolectric.buildActivity(AppDialogActivity.class).setup().get();
+        AppDialogActivity dialog = launch(AppDialogActivity.class);
         Preview.idle(1000);
         Preview.press(dialog, KeyEvent.KEYCODE_DPAD_DOWN);
         Preview.press(dialog, KeyEvent.KEYCODE_DPAD_CENTER);
@@ -97,6 +98,24 @@ public class ThemeTest extends BrowsePreview {
         assertNull("restart asked", ShadowToast.getLatestToast());
         Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT);
         Preview.shoot(mActivity, "theme-4-rail");
+    }
+
+    /** A page with videos, on the greys of a theme with a light accent, then of one with a warm accent. */
+    @Test
+    public void tintedPages() throws Exception {
+        for (int theme : new int[]{5, 2}) {
+            choose(theme);
+            start();
+            open(MediaGroup.TYPE_SUBSCRIPTIONS);
+            show(MediaGroup.TYPE_SUBSCRIPTIONS, "Abonnements", -1, Samples.videos(0, 12));
+            Preview.idle(1200);
+            checkPage(mActivity, theme);
+            assertTrue(focusedCard(), focusedCard().contains("Traverser les Alpes"));
+            Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_UP); // the strip, with the text on the accent
+            Preview.shoot(mActivity, "theme-page-" + theme);
+            mActivity.finishReally();
+            Preview.idle(500);
+        }
     }
 
     private static void choose(int index) {

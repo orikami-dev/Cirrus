@@ -44,7 +44,7 @@ It is made for the remote and for TVs only, not for phones.
 | ▶️ **Player** | Seven buttons, the others under "More" with their current value. Quality up to 8K, 60 fps and HDR when the TV follows, speed, subtitles, chapters, comments and live chat. |
 | ⏭️ **SponsorBlock** | Skips the sponsored parts, the intros and the outros. You choose which ones. |
 | 🏷️ **DeArrow** | Optional: replaces the clickbait titles and pictures. |
-| ⚙️ **Settings** | Seven categories on one page, each option with its current value. The full lists of SmartTube stay under "Advanced settings". |
+| ⚙️ **Settings** | Seven categories on one page, each option with its current value. The full lists of SmartTube stay under "Advanced". |
 | 🎨 **Themes** | Eight themes, shown at once. |
 | 👤 **Accounts** | With or without an account. Several accounts, each with its own password if you want one. |
 | 📱 **From your phone** | Send a video from the YouTube app of your phone, with a code. |
