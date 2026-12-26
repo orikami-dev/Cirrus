@@ -6,11 +6,12 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
 /** Made-up videos and channels for the captures. */
-final class Samples {
+public final class Samples {
     private static final String[][] VIDEOS = {
             {"Traverser les Alpes à pied en dix jours, seul et sans assistance", "Grand Air • 212 k vues • il y a 3 jours", "24:18", "00"},
             {"Une semaine en voilier", "Cap Large • 1,1 M de vues • il y a 1 mois", "41:07", "12"},
@@ -41,10 +42,39 @@ final class Samples {
             {"The stars of December", "Curious • 19K views • 6 hours ago", "11:48", "42"},
     };
 
+    private static final String[] CHANNELS = {
+            "Grand Air", "Cap Large", "Rues du monde", "Curieux", "Atelier Nord", "Côté Jardin", "Rails", "La Cocotte"};
+    private static final String[] CHANNELS_EN = {
+            "Open Air", "Wide Sea", "City Walks", "Curious", "North Workshop", "Garden Side", "Rails", "The Pot"};
+    private static final String[] CHANNEL_PICTURES = {"00", "12", "41", "20", "32", "51", "60", "01"};
+
     private Samples() {
     }
 
-    static List<Video> videos(int from, int count) {
+    /** The first ones have something new. */
+    public static List<Video> channels(BrowseSection section) {
+        String[] names = Locale.getDefault().getLanguage().equals("en") ? CHANNELS_EN : CHANNELS;
+        List<Video> result = new ArrayList<>();
+        for (int i = 0; i < names.length; i++) {
+            Video channel = new Video();
+            channel.id = 5000 + i;
+            channel.channelId = "channel" + i;
+            channel.title = names[i];
+            channel.hasNewContent = i < 3;
+            channel.cardImageUrl = thumb(CHANNEL_PICTURES[i]);
+            result.add(channel);
+        }
+        return VideoGroup.from(result, section, 0).getVideos();
+    }
+
+    /** What the presenter says once a channel or a video is removed. */
+    public static VideoGroup removed(Video video) {
+        VideoGroup group = VideoGroup.from(Collections.singletonList(video));
+        group.setAction(VideoGroup.ACTION_REMOVE);
+        return group;
+    }
+
+    public static List<Video> videos(int from, int count) {
         String[][] samples = Locale.getDefault().getLanguage().equals("en") ? VIDEOS_EN : VIDEOS;
         List<Video> result = new ArrayList<>();
         for (int i = 0; i < count; i++) {
@@ -61,14 +91,14 @@ final class Samples {
         return result;
     }
 
-    static VideoGroup row(String title, BrowseSection section, int position, List<Video> videos) {
+    public static VideoGroup row(String title, BrowseSection section, int position, List<Video> videos) {
         VideoGroup group = VideoGroup.from(videos, section, position);
         group.setId(title.hashCode());
         group.setTitle(title);
         return group;
     }
 
-    static String thumb(String name) {
+    public static String thumb(String name) {
         return new File("src/testStcirrus/resources/thumbs/" + name + ".jpg").toURI().toString().replace("file:/", "file:///");
     }
 }

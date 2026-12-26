@@ -31,7 +31,6 @@ import org.robolectric.shadows.ShadowSystemClock;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.TimeZone;
@@ -39,10 +38,6 @@ import java.util.TimeZone;
 /** The pictures of the README, in English (docs/screenshots). The videos and the channels are made up. */
 @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi-notouch-dpad")
 public class ReadmeImagesTest extends BrowsePreview {
-    private static final String[] CHANNELS = {
-            "Open Air", "Wide Sea", "City Walks", "Curious", "North Workshop", "Garden Side", "Rails", "The Pot"};
-    private static final String[] PICTURES = {"00", "12", "41", "20", "32", "51", "60", "01"};
-
     @Override
     public void setUp() {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
@@ -59,7 +54,7 @@ public class ReadmeImagesTest extends BrowsePreview {
         mActivity.finishReally();
         explore();
         mActivity.finishReally();
-        channels();
+        library();
         mActivity.finishReally();
         player();
     }
@@ -72,31 +67,23 @@ public class ReadmeImagesTest extends BrowsePreview {
 
     private void explore() throws Exception {
         start();
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN,
-                KeyEvent.KEYCODE_DPAD_CENTER);
+        open(MediaGroup.TYPE_MUSIC);
+        show(MediaGroup.TYPE_MUSIC, "Featured", -1, Samples.videos(2, 6));
+        show(MediaGroup.TYPE_MUSIC, "New", -1, Samples.videos(8, 8));
+        mFragment.showProgressBar(false);
+        Preview.idle(1200);
         Preview.shoot(mActivity, "readme-explore");
     }
 
-    private void channels() throws Exception {
+    private void library() throws Exception {
         start();
-        open(MediaGroup.TYPE_CHANNEL_UPLOADS);
-        List<Video> channels = new ArrayList<>();
-        for (int i = 0; i < CHANNELS.length; i++) {
-            Video channel = new Video();
-            channel.id = 5000 + i;
-            channel.channelId = "channel" + i;
-            channel.title = CHANNELS[i];
-            channel.hasNewContent = i < 3;
-            channel.cardImageUrl = Samples.thumb(PICTURES[i]);
-            channels.add(channel);
-        }
-        BrowseSection section = section(MediaGroup.TYPE_CHANNEL_UPLOADS);
-        mFragment.updateSection(Samples.row("Channels", section, 0, channels));
-        Preview.idle(1200); // the first channel takes the focus, then its videos come
-        mFragment.updateSection(Samples.row(CHANNELS[0], section, 1, Samples.videos(0, 12)));
+        open(MediaGroup.TYPE_SUBSCRIPTIONS);
+        ReflectionHelpers.callInstanceMethod(mFragment, "showChannels", ReflectionHelpers.ClassParameter.from(List.class,
+                Samples.channels(section(MediaGroup.TYPE_CHANNEL_UPLOADS))));
+        show(MediaGroup.TYPE_SUBSCRIPTIONS, "Subscriptions", -1, Samples.videos(0, 12));
         mFragment.showProgressBar(false);
         Preview.idle(1200);
-        Preview.shoot(mActivity, "readme-channels");
+        Preview.shoot(mActivity, "readme-library");
     }
 
     /** With the home page behind. */

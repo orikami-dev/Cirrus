@@ -5,11 +5,13 @@
     <string name="cirrus_explore">Explorer</string>
     <string name="cirrus_live">En direct</string>
     <string name="cirrus_library">Bibliothèque</string>
+    <string name="cirrus_history">Historique</string>
     <string name="cirrus_search">Recherche</string>
     <string name="cirrus_settings">Paramètres</string>
     <string name="cirrus_account">Comptes</string>
     <string name="cirrus_sign_in">Se connecter</string>
     <string name="cirrus_continue_watching">Reprendre</string>
+    <string name="cirrus_time_left">À reprendre · %1$d min restantes</string>
     <string name="cirrus_welcome_title">Bienvenue dans Cirrus</string>
     <string name="cirrus_welcome_text">Connectez-vous pour retrouver vos abonnements, votre historique et vos playlists. Vous pouvez aussi explorer sans compte.</string>
     <string name="cirrus_error_title">Rien à afficher ici</string>

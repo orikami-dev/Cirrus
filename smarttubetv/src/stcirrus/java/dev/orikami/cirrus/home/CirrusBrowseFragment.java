@@ -18,7 +18,6 @@ import androidx.fragment.app.Fragment;
 import androidx.leanback.app.BrowseSupportFragment;
 import androidx.leanback.app.RowsSupportFragment;
 import androidx.leanback.widget.BrowseFrameLayout;
-import androidx.leanback.widget.PageRow;
 import androidx.leanback.widget.VerticalGridView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -36,10 +35,14 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.YTSignInPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AccountSelectionPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.CrashRestorer;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.service.SidebarService;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseSectionFragmentFactory;
-import com.liskovsoft.smartyoutubetv2.tv.ui.browse.SectionHeaderItem;
+import com.liskovsoft.smartyoutubetv2.tv.ui.browse.interfaces.VideoSection;
+import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.MultiVideoGridFragment;
+import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.ShortsGridFragment;
+import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.VideoGridFragment;
+import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.VideoRowsFragment;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.fragments.GridFragment;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.ProgressBarManager;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
@@ -50,19 +53,20 @@ import java.util.List;
 import dev.orikami.cirrus.settings.SettingsFragment;
 
 /**
- * Home screen: the rail on the left, one page on the right. Replaces BrowseFragment and answers the same presenter,
- * so the sections, the content and the settings stay those of SmartTube.
+ * Home screen: the rail on the left, one page on the right, with a strip at the top when the page holds several
+ * sections. Replaces BrowseFragment and answers the same presenter, so the sections, the content and the settings
+ * stay those of SmartTube.
  */
-public class CirrusBrowseFragment extends Fragment implements BrowseView, RailView.Listener, HubFragment.Listener {
+public class CirrusBrowseFragment extends Fragment implements BrowseView, RailView.Listener, StripView.Listener {
     private static final int SCRIM_MS = 180;
 
     private final List<BrowseSection> mSections = new ArrayList<>();
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private BrowsePresenter mPresenter;
-    private BrowseSectionFragmentFactory mFactory;
     private CrashRestorer mCrashRestorer;
     private ProgressBarManager mProgress;
     private HomeRows mHomeRows;
+    private ChannelList mChannels;
     private boolean mIsCreated;
     /** Until the presenter has chosen the first page. */
     private boolean mIsStarting;
@@ -73,15 +77,21 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     private View mScrim;
     private View mHeader;
     private TextView mTitle;
+    private StripView mStrip;
+    private HeroView mHero;
 
-    /** Section on screen, or the last one when a hub is on screen. */
+    /** Section on screen. */
     private BrowseSection mSection;
+    /** Channel on screen, in the section of the channels. */
+    private Video mChannel;
+    /** Where the user was in Explore. */
+    private BrowseSection mLastExplored;
     /** Fragment on screen. */
     private Fragment mFragment;
     /** Fragment of the current section. Another one than mFragment while a message is on screen. */
     private Fragment mSectionFragment;
-    /** Hub on screen, if any. The updates of the presenter are for the section that it hides. */
-    private Page mHub;
+    /** The presenter has to fill the fragment as soon as it is there. */
+    private boolean mIsLoadExpected;
     /** Place of the first row when the page is not scrolled. */
     private int mFirstRowTop;
     private boolean mFocusOnContent;
@@ -104,8 +114,9 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         mPresenter = BrowsePresenter.instance(requireContext());
         mPresenter.setView(this);
         mProgress = new ProgressBarManager();
-        mFactory = new BrowseSectionFragmentFactory(row -> onSectionFragmentReady());
-        mHomeRows = new HomeRows(requireContext(), group -> mFactory.updateCurrentFragment(group));
+        mHomeRows = new HomeRows(requireContext(), this::updatePage);
+        mChannels = new ChannelList(requireContext(), channels -> updateStrip());
+        Sections.arrange(SidebarService.instance(requireContext()));
     }
 
     @Override
@@ -116,7 +127,10 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         mScrim = mRoot.findViewById(R.id.cirrus_scrim);
         mHeader = mRoot.findViewById(R.id.cirrus_header);
         mTitle = mRoot.findViewById(R.id.cirrus_title);
+        mStrip = mRoot.findViewById(R.id.cirrus_strip);
+        mHero = mRoot.findViewById(R.id.cirrus_hero);
 
+        mStrip.setListener(this);
         mRail.setListener(this);
         mRoot.setOnFocusSearchListener(this::onFocusSearch);
         mProgress.setRootView(mRoot);
@@ -177,8 +191,9 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     public void onDestroyView() {
         mRoot.getViewTreeObserver().removeOnGlobalFocusChangeListener(mFocusListener);
         mRoot.getViewTreeObserver().removeOnPreDrawListener(mPreDrawListener);
-        mFactory.cleanup();
+        mHandler.removeCallbacksAndMessages(null);
         mHomeRows.stop();
+        mChannels.stop();
 
         super.onDestroyView();
     }
@@ -204,10 +219,6 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
                     YTSignInPresenter.instance(getContext()).start();
                 }
                 break;
-            case EXPLORE:
-            case LIBRARY:
-                openHub(page, true);
-                break;
             default:
                 openPage(page, true);
                 break;
@@ -218,7 +229,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     public boolean onRailLongClicked(Page page) {
         BrowseSection section = findSection(page);
 
-        if (section == null || page.isHub()) {
+        if (section == null || page.hasStrip()) { // the strip has the menus of its sections
             return false;
         }
 
@@ -227,27 +238,33 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     }
 
     private void openPage(Page page, boolean focusOnContent) {
-        BrowseSection section = findSection(page);
+        boolean isThere = mSection != null && Page.of(mSection) == page;
+        BrowseSection section = isThere && mChannel == null ? mSection
+                : page == Page.EXPLORE && mSections.contains(mLastExplored) ? mLastExplored
+                : findSection(page);
 
         if (section != null) {
             showSection(section, focusOnContent);
-        } else if (page == Page.HOME) {
-            mPresenter.selectSection(MediaGroup.TYPE_HOME);
-        } else if (page == Page.SUBSCRIPTIONS) { // hidden in the settings: the presenter shows it again
-            mPresenter.selectSection(MediaGroup.TYPE_SUBSCRIPTIONS);
-        } else if (page == Page.SETTINGS) {
-            mPresenter.selectSection(MediaGroup.TYPE_SETTINGS);
+        } else { // hidden in the settings: the presenter shows it again
+            mPresenter.selectSection(page.getMainSection());
         }
     }
 
+    /** First section of a page. */
     private BrowseSection findSection(Page page) {
+        List<BrowseSection> sections = getSections(page);
+        return sections.isEmpty() ? null : sections.get(0);
+    }
+
+    /** Sections of a page. The channels are not one of them, each of them has its place in the strip. */
+    private List<BrowseSection> getSections(Page page) {
+        List<BrowseSection> result = new ArrayList<>();
         for (BrowseSection section : mSections) {
-            if (Page.of(section) == page) {
-                return section;
+            if (Page.of(section) == page && section.getId() != MediaGroup.TYPE_CHANNEL_UPLOADS) {
+                result.add(section);
             }
         }
-
-        return null;
+        return result;
     }
 
     private void updateAccount() {
@@ -265,97 +282,212 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         }
     }
 
-    // ------------------------------------------------------------------ hubs
+    // ------------------------------------------------------------------ strip
 
-    private void openHub(Page page, boolean focusOnContent) {
-        if (mHub == page) {
-            if (focusOnContent) {
-                focusOnContent();
-            }
+    private final Runnable mUpdateStrip = this::updateStrip;
+
+    private void updateStripLater() {
+        mHandler.removeCallbacks(mUpdateStrip);
+        mHandler.post(mUpdateStrip);
+    }
+
+    private void updateStrip() {
+        Page page = mSection != null ? Page.of(mSection) : Page.HOME;
+        mStrip.setVisibility(page.hasStrip() ? View.VISIBLE : View.GONE);
+        mHeader.setVisibility(page.hasStrip() ? View.GONE : View.VISIBLE);
+
+        if (!page.hasStrip()) {
             return;
         }
 
-        int lastSectionId = mSection != null && Page.of(mSection) == page ? mSection.getId() : -1;
+        List<StripItem> items = new ArrayList<>();
+        for (BrowseSection section : getSections(page)) {
+            items.add(StripItem.of(requireContext(), section));
+        }
 
-        HubFragment hub = new HubFragment();
-        hub.setListener(this);
-        hub.setSections(getSections(page));
-        hub.setSelectedId(lastSectionId);
+        BrowseSection channels = page == Page.LIBRARY ? findChannelSection() : null;
+        if (channels != null) {
+            for (Video channel : mChannels.get()) {
+                items.add(StripItem.of(channel));
+            }
+            mChannels.load(channels);
+        }
 
-        mHub = page;
-        mHomeRows.stop();
-        showProgressBar(false);
-        mRail.setCurrent(page);
-        showFragment(hub, getString(page.titleRes), focusOnContent);
+        mStrip.setItems(items);
+        mStrip.setCurrent(mChannel != null ? StripItem.of(mChannel) : StripItem.of(requireContext(), mSection));
     }
 
-    private List<BrowseSection> getSections(Page page) {
-        List<BrowseSection> result = new ArrayList<>();
+    /** Null when the user has hidden the channels in the settings. */
+    private BrowseSection findChannelSection() {
         for (BrowseSection section : mSections) {
-            if (Page.of(section) == page) {
-                result.add(section);
+            if (section.getId() == MediaGroup.TYPE_CHANNEL_UPLOADS) {
+                return section;
             }
         }
-        return result;
+        return null;
     }
 
-    private final Runnable mUpdateHub = () -> {
-        if (mHub != null && mFragment instanceof HubFragment) {
-            ((HubFragment) mFragment).setSections(getSections(mHub));
+    /** The channels to follow, when they come from elsewhere than their own request. */
+    void showChannels(List<Video> channels) {
+        mChannels.set(channels);
+    }
+
+    @Override
+    public void onStripItemChosen(StripItem item) {
+        openStripItem(item, false);
+    }
+
+    @Override
+    public void onStripItemClicked(StripItem item) {
+        openStripItem(item, true);
+    }
+
+    @Override
+    public void onStripItemLongClicked(StripItem item) {
+        if (item.isChannel()) {
+            mPresenter.onVideoItemLongClicked(item.channel);
+        } else {
+            mPresenter.onSectionLongPressed(item.section.getId());
         }
-    };
-
-    private void updateHub() {
-        mHandler.removeCallbacks(mUpdateHub);
-        mHandler.post(mUpdateHub);
     }
 
-    @Override
-    public void onTileClicked(BrowseSection section) {
-        showSection(section, true);
+    private void openStripItem(StripItem item, boolean focusOnContent) {
+        if (item.isChannel()) {
+            showChannel(item.channel, focusOnContent);
+        } else {
+            showSection(item.section, focusOnContent);
+        }
     }
 
-    @Override
-    public void onTileLongClicked(BrowseSection section) {
-        mPresenter.onSectionLongPressed(section.getId());
+    /** To the top of the page, with the focus on the choice that is on screen. */
+    private void focusOnStrip() {
+        VerticalGridView grid = findGrid();
+        if (grid != null && grid.getSelectedPosition() > 0) {
+            grid.setSelectedPosition(0);
+        }
+        mStrip.requestFocus();
+    }
+
+    private boolean hasStrip() {
+        return mStrip.getVisibility() == View.VISIBLE;
     }
 
     // ------------------------------------------------------------------ pages
 
     private void showSection(BrowseSection section, boolean focusOnContent) {
-        boolean isSame = mHub == null && section.equals(mSection) && mSectionFragment != null;
+        if (section.getId() == MediaGroup.TYPE_CHANNEL_UPLOADS && findSection(Page.LIBRARY) != null) {
+            section = findSection(Page.LIBRARY); // the channels are in the strip
+        }
+
+        boolean isSame = mChannel == null && section.equals(mSection) && mSectionFragment != null;
 
         mSection = section;
-        mRail.setCurrent(Page.of(section));
+        mChannel = null;
+        if (Page.of(section) == Page.EXPLORE) {
+            mLastExplored = section;
+        }
 
         if (isSame) {
             // Same page again: load it again
             if (focusOnContent) {
                 focusOnContent();
             }
+            updateStrip();
             mPresenter.onSectionFocused(section.getId());
             return;
         }
 
-        mHub = null;
+        showPage(createPage(section), focusOnContent);
+    }
+
+    private void showChannel(Video channel, boolean focusOnContent) {
+        BrowseSection section = findChannelSection();
+
+        if (section == null) {
+            return;
+        }
+
+        boolean isSame = channel.equals(mChannel);
+        boolean canStay = mChannel != null && mFragment == mSectionFragment && mFragment instanceof VideoWall;
+
+        mSection = section;
+        mChannel = channel;
+
+        if (canStay) {
+            updateStrip();
+            if (!isSame) {
+                loadPage();
+            }
+            if (focusOnContent) {
+                focusOnContent();
+            }
+            return;
+        }
+
+        showPage(new VideoWall(), focusOnContent);
+    }
+
+    private void showPage(Fragment fragment, boolean focusOnContent) {
         mHomeRows.stop();
         showProgressBar(false);
+        mRail.setCurrent(Page.of(mSection));
+        updateStrip();
 
-        // The factory calls onSectionFragmentReady when the fragment is in place
-        Fragment fragment = mFactory.createFragment(new PageRow(new SectionHeaderItem(section)));
-        mSectionFragment = section.getType() == BrowseSection.TYPE_SETTINGS_GRID ? new SettingsFragment() : fragment;
-        showFragment(mSectionFragment, getTitle(section), focusOnContent);
+        mSectionFragment = fragment;
+        mIsLoadExpected = true;
+        showFragment(fragment, getTitle(mSection), focusOnContent);
+    }
+
+    private Fragment createPage(BrowseSection section) {
+        Page page = Page.of(section);
+
+        switch (section.getType()) {
+            case BrowseSection.TYPE_SETTINGS_GRID:
+                return new SettingsFragment();
+            case BrowseSection.TYPE_ERROR:
+                return MessageFragment.create((ErrorFragmentData) section.getData(), false, () -> mPresenter.refresh());
+            case BrowseSection.TYPE_SHORTS_GRID:
+                return new ShortsGridFragment();
+            case BrowseSection.TYPE_MULTI_GRID: // only when all the other sections of the library are hidden
+                return new MultiVideoGridFragment();
+            case BrowseSection.TYPE_ROW:
+                if (page == Page.HOME) {
+                    HomePage home = new HomePage();
+                    home.setListener(mHero::choose);
+                    return home;
+                }
+                return page == Page.EXPLORE ? new ExploreRows() : new VideoRowsFragment();
+            default:
+                return page == Page.LIBRARY ? new VideoWall() : new VideoGridFragment();
+        }
+    }
+
+    private void loadPage() {
+        if (mSection == null) {
+            return;
+        }
+
+        if (mChannel != null) {
+            mPresenter.onChannelFocused(mChannel);
+            if (mChannel.hasNewContent) { // seen now
+                mChannel.hasNewContent = false;
+                mStrip.updateCells();
+            }
+        } else {
+            mPresenter.onSectionFocused(mSection.getId());
+        }
+    }
+
+    /** New content for the page of the current section. */
+    private void updatePage(VideoGroup group) {
+        if (mSectionFragment instanceof VideoSection) {
+            ((VideoSection) mSectionFragment).update(group);
+        }
     }
 
     private String getTitle(BrowseSection section) {
         // The home page starts with its rows
-        return section.getId() == MediaGroup.TYPE_HOME ? "" : TileStyle.getTitle(requireContext(), section);
-    }
-
-    private void onSectionFragmentReady() {
-        if (mHub == null && mSection != null) {
-            mPresenter.onSectionFocused(mSection.getId());
-        }
+        return section.getId() == MediaGroup.TYPE_HOME ? "" : Sections.getTitle(requireContext(), section);
     }
 
     private void showFragment(Fragment fragment, String title, boolean focusOnContent) {
@@ -391,19 +523,59 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             adapter.setEntranceTransitionState(true);
         }
 
+        VerticalGridView grid = findGrid();
+        if (hasStrip() && mFragment instanceof GridFragment && grid != null) {
+            int margin = getResources().getDimensionPixelSize(R.dimen.cirrus_page_top) - getResources().getDimensionPixelSize(R.dimen.cirrus_rows_top);
+            grid.setPadding(grid.getPaddingLeft(), getPageTop() + margin, grid.getPaddingRight(), grid.getPaddingBottom());
+        }
+
+        updateHero();
+
         if (mFocusOnContent) {
             mFocusOnContent = false;
             focusOnContent();
         }
+
+        if (mIsLoadExpected && mFragment == mSectionFragment) {
+            mIsLoadExpected = false;
+            loadPage();
+        }
+    }
+
+    /** The rows of the home page disappear under the showcase when they go up. */
+    private void updateHero() {
+        boolean isShown = mFragment instanceof HomePage;
+        mHero.setVisibility(isShown ? View.VISIBLE : View.GONE);
+        if (!isShown) {
+            mHero.clear();
+        }
+
+        int top = getResources().getDimensionPixelSize(R.dimen.cirrus_home_clip);
+        mPageFrame.setClipBounds(isShown ? new Rect(0, top, Short.MAX_VALUE, Short.MAX_VALUE) : null);
     }
 
     private int getPageTop() {
-        boolean isHome = mHub == null && mSection != null && mSection.getId() == MediaGroup.TYPE_HOME;
-        return getResources().getDimensionPixelSize(isHome ? R.dimen.cirrus_home_top : R.dimen.cirrus_rows_top);
+        switch (mSection != null ? Page.of(mSection) : Page.HOME) {
+            case HOME:
+                return getResources().getDimensionPixelSize(R.dimen.cirrus_home_top);
+            case EXPLORE:
+                return getResources().getDimensionPixelSize(R.dimen.cirrus_explore_top);
+            case LIBRARY:
+                return getResources().getDimensionPixelSize(R.dimen.cirrus_library_top);
+            default:
+                return getResources().getDimensionPixelSize(R.dimen.cirrus_rows_top);
+        }
     }
 
-    /** The title and the clock leave the screen with the top of the page. */
+    /** The strip, or the title and the clock, leave the screen with the top of the page. */
     private void moveHeader() {
+        if (mFragment instanceof HomePage) { // the showcase stays, and the clock with it
+            mHeader.setTranslationY(0);
+            return;
+        }
+
+        View header = hasStrip() ? mStrip : mHeader;
+        int height = header.getBottom();
         VerticalGridView grid = findGrid();
         float offset = 0;
 
@@ -411,18 +583,18 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             RecyclerView.ViewHolder first = grid.findViewHolderForAdapterPosition(0);
 
             if (first == null) {
-                offset = -mHeader.getHeight();
+                offset = -height;
             } else {
                 int top = first.itemView.getTop();
                 if (grid.getSelectedPosition() <= 0 && grid.getScrollState() == RecyclerView.SCROLL_STATE_IDLE) {
                     mFirstRowTop = top; // at rest
                 }
-                offset = Math.max(-mHeader.getHeight(), Math.min(0, top - mFirstRowTop));
+                offset = Math.max(-height, Math.min(0, top - mFirstRowTop));
             }
         }
 
-        if (mHeader.getTranslationY() != offset) {
-            mHeader.setTranslationY(offset);
+        if (header.getTranslationY() != offset) {
+            header.setTranslationY(offset);
         }
     }
 
@@ -431,8 +603,6 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             return ((RowsSupportFragment) mFragment).getVerticalGridView();
         } else if (mFragment instanceof GridFragment) {
             return ((GridFragment) mFragment).getBrowseGrid();
-        } else if (mFragment instanceof HubFragment) {
-            return ((HubFragment) mFragment).getGrid();
         } else if (mFragment instanceof SettingsFragment) {
             return ((SettingsFragment) mFragment).getGrid();
         }
@@ -455,8 +625,22 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             }
         }
 
+        if (mStrip.hasFocus()) {
+            switch (direction) {
+                case View.FOCUS_LEFT:
+                    return mRail.getEntry();
+                case View.FOCUS_DOWN:
+                    mStrip.chooseNow();
+                    View page = mFragment != null ? mFragment.getView() : null;
+                    return page != null && page.hasFocusable() ? page : mPageFrame;
+                default:
+                    return focused;
+            }
+        }
+
         if (focused == mPageFrame) { // the page is still empty
-            return direction == View.FOCUS_LEFT ? mRail.getEntry() : focused;
+            return direction == View.FOCUS_LEFT ? mRail.getEntry()
+                    : direction == View.FOCUS_UP && hasStrip() ? mStrip : focused;
         }
 
         View next = FocusFinder.getInstance().findNextFocus(mPageFrame, focused, direction);
@@ -465,7 +649,8 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             return next;
         }
 
-        return direction == View.FOCUS_LEFT ? mRail.getEntry() : focused;
+        return direction == View.FOCUS_LEFT ? mRail.getEntry()
+                : direction == View.FOCUS_UP && hasStrip() ? mStrip : focused;
     }
 
     private static boolean isHorizontal(int direction) {
@@ -495,20 +680,21 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
     /** @return false when the activity has to close */
     boolean onBackPressed() {
-        if (mRoot == null || mSection == null && mHub == null) {
+        if (mRoot == null || mSection == null) {
             return false;
         }
 
-        Page page = mHub != null ? mHub : Page.of(mSection);
+        Page page = Page.of(mSection);
 
         if (mFragment instanceof SettingsFragment && ((SettingsFragment) mFragment).onBackPressed()) {
             return true;
         }
 
         if (!mRail.hasFocus()) {
-            if (mHub == null && page.isHub()) {
-                openHub(page, true);
-            } else {
+            // Up to the strip first, then to its start when the user is among the channels
+            if (hasStrip() && !mStrip.hasFocus()) {
+                focusOnStrip();
+            } else if (!hasStrip() || !mStrip.goToStart()) {
                 mRail.getEntry().requestFocus();
             }
             return true;
@@ -537,21 +723,26 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         } else {
             mSections.add(index, section);
         }
-        updateHub();
+        updateStripLater();
     }
 
     @Override
     public void removeSection(BrowseSection section) {
         if (mSections.remove(section)) {
-            updateHub();
+            updateStripLater();
         }
     }
 
     @Override
     public void removeAllSections() {
         mSections.clear();
-        updateHub();
+        mChannels.clear();
+        updateStripLater();
         updateAccount(); // the profile may have changed
+
+        if (Sections.arrange(SidebarService.instance(getContext()))) { // first time for this profile
+            mHandler.post(() -> mPresenter.updateSections());
+        }
     }
 
     @Override
@@ -562,10 +753,6 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
         BrowseSection section = mSections.get(Math.min(index, mSections.size() - 1));
 
-        if (mHub != null && !focusOnContent) {
-            return; // the presenter only refreshed the list of the sections
-        }
-
         if (mIsStarting && section.getId() == MediaGroup.TYPE_MUSIC && findSection(Page.HOME) != null
                 && !YouTubeServiceManager.instance().getSignInService().isSigned()) {
             // First start. Upstream opens the music, because the home page is empty without an account.
@@ -573,12 +760,12 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             section = findSection(Page.HOME);
         }
 
-        if (!mSections.contains(mSection)) {
-            mSection = null; // hidden or unpinned in the meantime
+        if (!focusOnContent && mChannel != null && section.getId() == MediaGroup.TYPE_CHANNEL_UPLOADS) {
+            return; // the presenter only refreshed the list of the sections
         }
 
-        if (section.equals(mSection) && mHub == null && mFactory.getCurrentFragment() == null) {
-            mSection = null;
+        if (!mSections.contains(mSection)) {
+            mSection = null; // hidden or unpinned in the meantime
         }
 
         showSection(section, focusOnContent);
@@ -586,7 +773,17 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
     @Override
     public void updateSection(VideoGroup group) {
-        if (mHub != null || group == null || mSection == null) {
+        if (group == null || mSection == null || removeChannels(group)
+                || group.getSection() != null && !group.getSection().equals(mSection)) { // late answer
+            return;
+        }
+
+        if (mChannel != null && group.getPosition() == 0) {
+            // The presenter has loaded its whole section again: these are the channels, their videos come after
+            if (!group.isEmpty()) {
+                mChannels.set(group.getVideos());
+                loadPage();
+            }
             return;
         }
 
@@ -595,16 +792,28 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         if (mSection.getId() == MediaGroup.TYPE_HOME) {
             mHomeRows.update(group);
         } else {
-            mFactory.updateCurrentFragment(group);
+            updatePage(group);
         }
+    }
+
+    /** The user has just left a channel, from the strip. */
+    private boolean removeChannels(VideoGroup group) {
+        if (group.getAction() != VideoGroup.ACTION_REMOVE || group.isEmpty() || !mChannels.get().contains(group.get(0))) {
+            return false;
+        }
+
+        Video channel = group.get(0);
+        mChannels.remove(channel);
+
+        if (channel.equals(mChannel)) {
+            openPage(Page.LIBRARY, false);
+        }
+
+        return true;
     }
 
     @Override
     public void updateSection(SettingsGroup group) {
-        if (mHub != null) {
-            return;
-        }
-
         restoreSectionFragment();
 
         if (mSectionFragment instanceof SettingsFragment) {
@@ -621,28 +830,28 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
     @Override
     public void clearSection(BrowseSection section) {
-        if (mHub == null) {
-            mFactory.clearCurrentFragment();
+        if (mSectionFragment instanceof VideoSection) {
+            ((VideoSection) mSectionFragment).clear();
         }
     }
 
     @Override
     public void selectSectionItem(int index) {
-        if (index >= 0) {
-            mFactory.setCurrentFragmentItemIndex(index);
+        if (index >= 0 && mSectionFragment instanceof VideoSection) {
+            ((VideoSection) mSectionFragment).setPosition(index);
         }
     }
 
     @Override
     public void selectSectionItem(Video item) {
-        if (item != null) {
-            mFactory.selectCurrentFragmentItem(item);
+        if (item != null && mSectionFragment instanceof VideoSection) {
+            ((VideoSection) mSectionFragment).selectItem(item);
         }
     }
 
     @Override
     public void showError(ErrorFragmentData data) {
-        if (mHub != null || mSection == null) {
+        if (mSection == null) {
             return;
         }
 
@@ -658,7 +867,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     public void showProgressBar(boolean show) {
         // Essential. Need to run on the main thread.
         mHandler.post(() -> {
-            if (show && mHub == null) {
+            if (show) {
                 mProgress.show();
             } else {
                 mProgress.hide();
@@ -685,7 +894,8 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
     @Override
     public boolean isEmpty() {
-        return mFactory.isEmpty() && !mHomeRows.hasWaiting();
+        return mSectionFragment instanceof VideoSection && ((VideoSection) mSectionFragment).isEmpty()
+                && !mHomeRows.hasWaiting();
     }
 
     @Override

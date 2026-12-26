@@ -4,6 +4,8 @@ import static org.junit.Assert.assertNotNull;
 
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
@@ -95,7 +97,24 @@ public abstract class BrowsePreview {
         return focused != null && focused.getContentDescription() != null ? focused.getContentDescription().toString() : "";
     }
 
-    /** Opens a section, as a tile of Explorer or of the library does. */
+    /** All that the focused view shows. */
+    protected String focusedCard() {
+        StringBuilder result = new StringBuilder();
+        addText(mActivity.getWindow().getDecorView().findFocus(), result);
+        return result.toString();
+    }
+
+    private static void addText(View view, StringBuilder result) {
+        if (view instanceof TextView) {
+            result.append(((TextView) view).getText()).append('\n');
+        } else if (view instanceof ViewGroup) {
+            for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
+                addText(((ViewGroup) view).getChildAt(i), result);
+            }
+        }
+    }
+
+    /** Opens a section, as the presenter does. */
     protected void open(int sectionId) {
         List<BrowseSection> sections = ReflectionHelpers.getField(mFragment, "mSections");
         mFragment.selectSection(sections.indexOf(section(sectionId)), true);

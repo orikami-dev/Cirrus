@@ -14,12 +14,7 @@ public class DialogPreviewTest extends BrowsePreview {
     @Test
     public void settings() throws Exception {
         start();
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT);
-        for (int i = 0; i < 6; i++) {
-            Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_DOWN);
-        }
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN,
-                KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN);
+        openFromMenu("Paramètres");
         mFragment.showProgressBar(false);
         Preview.idle(500);
         Preview.shoot(mActivity, "dialog-0-settings");

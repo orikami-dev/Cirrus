@@ -499,6 +499,16 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         restoreSelectedItems(); // Don't place anywhere else
     }
 
+    /**
+     * MOD: Cirrus: the channels are in the strip of the page, only the videos of one of them are loaded
+     */
+    public void onChannelFocused(Video channel) {
+        saveSelectedItems(); // save previous state
+        mCurrentSection = findSectionById(MediaGroup.TYPE_CHANNEL_UPLOADS);
+        mCurrentVideo = null;
+        updateChannelUploadsMultiGrid(channel);
+    }
+
     @Override
     public void onSectionLongPressed(int sectionId) {
         SectionMenuPresenter.instance(getContext()).showMenu(findSectionById(sectionId));

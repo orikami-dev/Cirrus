@@ -77,7 +77,7 @@ public class RailView extends FrameLayout implements Ui.Accented {
 
         int top = Ui.dp(context, TOP_DP);
         int step = Ui.dp(context, ITEM_HEIGHT_DP + ITEM_GAP_DP);
-        for (Page page : new Page[]{Page.HOME, Page.SUBSCRIPTIONS, Page.EXPLORE, Page.LIBRARY, Page.SEARCH}) {
+        for (Page page : new Page[]{Page.HOME, Page.EXPLORE, Page.LIBRARY, Page.HISTORY, Page.SEARCH}) {
             addItem(page, Gravity.TOP, top);
             top += step;
         }

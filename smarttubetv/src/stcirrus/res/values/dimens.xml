@@ -9,10 +9,18 @@
     <dimen name="cirrus_content_end">24dp</dimen>
     <!-- Top of the first row or of the grid, below the page title -->
     <dimen name="cirrus_page_top">88dp</dimen>
-    <!-- Rows: Leanback aligns the selected row there -->
+    <!-- Rows: Leanback aligns the selected row there. Its title is above, its cards 16dp under. -->
     <dimen name="cirrus_rows_top">78dp</dimen>
-    <dimen name="cirrus_home_top">78dp</dimen>
+    <!-- Home: the rows are under the showcase, which hides those that go up -->
+    <dimen name="cirrus_home_top">274dp</dimen>
+    <dimen name="cirrus_home_clip">244dp</dimen>
+    <dimen name="cirrus_hero_height">300dp</dimen>
     <dimen name="cirrus_header_height">78dp</dimen>
+    <!-- Strip of Explore and of the library: chips, or channels with their names under them -->
+    <dimen name="cirrus_strip_top">26dp</dimen>
+    <dimen name="cirrus_strip_height">76dp</dimen>
+    <dimen name="cirrus_explore_top">114dp</dimen>
+    <dimen name="cirrus_library_top">122dp</dimen>
     <!-- Right column of the settings, and panel of all the dialogs -->
     <dimen name="cirrus_panel_width">420dp</dimen>
     <dimen name="cirrus_panel_margin">40dp</dimen>

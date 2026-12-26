@@ -4,6 +4,13 @@
     android:layout_height="match_parent"
     android:clipChildren="false">
 
+    <!-- Showcase of the home page, behind the rows -->
+    <dev.orikami.cirrus.home.HeroView
+        android:id="@+id/cirrus_hero"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cirrus_hero_height"
+        android:visibility="gone" />
+
     <!-- Focusable: it keeps the focus while a page loads -->
     <FrameLayout
         android:id="@+id/cirrus_page"
@@ -13,6 +20,15 @@
         android:descendantFocusability="afterDescendants"
         android:focusable="true"
         android:focusableInTouchMode="true" />
+
+    <dev.orikami.cirrus.home.StripView
+        android:id="@+id/cirrus_strip"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cirrus_strip_height"
+        android:layout_marginTop="@dimen/cirrus_strip_top"
+        android:paddingStart="@dimen/cirrus_content_start"
+        android:paddingEnd="48dp"
+        android:visibility="gone" />
 
     <!-- The cards that scroll to the left disappear behind the rail -->
     <View
