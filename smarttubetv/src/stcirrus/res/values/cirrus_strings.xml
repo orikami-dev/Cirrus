@@ -40,5 +40,8 @@
     <string name="cirrus_about_credits_text">Cirrus by Orikami. The playback engine, the settings and the access to YouTube come from SmartTube by Yuriy Liskov (MIT licence). Cirrus is not affiliated with SmartTube, YouTube or Google.\n\nInter font by Rasmus Andersson (SIL Open Font License 1.1). Material icons by Google (Apache License 2.0).\n\nSponsorBlock and DeArrow by Ajay Ramachandran.</string>
     <string name="cirrus_about_license">SmartTube licence</string>
     <string name="cirrus_about_privacy">Privacy</string>
-    <string name="cirrus_about_privacy_text">Cirrus has no ads, no tracking and no access to the microphone. The app only talks to YouTube and to the services that you switch on (SponsorBlock, DeArrow, Return YouTube Dislike).</string>
+    <string name="cirrus_about_privacy_text">Cirrus has no ads, no tracking and no access to the microphone. The app only talks to YouTube and to the services that you switch on (SponsorBlock, DeArrow, Return YouTube Dislike). If Atoll is installed, its home screen receives the video to resume, which stays on the TV. This can be turned off in Atoll.</string>
+
+    <string name="cirrus_player_more">More</string>
+    <string name="cirrus_listen_in_breeze">Listen in Breeze</string>
 </resources>

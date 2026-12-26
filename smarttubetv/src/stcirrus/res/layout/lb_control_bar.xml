@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Row of round buttons: their halo and their name are drawn outside of it -->
-<com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBar xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Row of round buttons: the name of the focused one is drawn under it -->
+<com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlayerBar xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/control_bar"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"

@@ -89,6 +89,7 @@ public final class Video {
     public boolean fromCrashRestorer;
     public boolean isPending;
     public boolean finishOnEnded;
+    public boolean isWatchedIncognito; // MOD: Cirrus never shows these ones on the home screen of the TV
     public boolean incognito;
     public String likeCount;
     public String dislikeCount;

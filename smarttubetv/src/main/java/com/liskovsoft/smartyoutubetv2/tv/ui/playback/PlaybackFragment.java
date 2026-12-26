@@ -1,5 +1,6 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback;
 
+import android.content.Context;
 import android.media.session.PlaybackState;
 import android.os.Build.VERSION;
 import android.os.Bundle;
@@ -492,7 +493,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         PlayerAdapter playerAdapter = new LeanbackPlayerAdapter(getContext(), mPlayer, UPDATE_DELAY_MS); // NOTE: possible context memory leak
 
         OnActionClickedListener playerActionListener = new PlayerActionListener();
-        mPlayerGlue = new VideoPlayerGlue(getContext(), playerAdapter, playerActionListener); // NOTE: possible context memory leak
+        mPlayerGlue = createPlayerGlue(getContext(), playerAdapter, playerActionListener); // NOTE: possible context memory leak
         mPlayerGlue.setHost(new SurfacePlaybackFragmentGlueHost(this));
         mPlayerGlue.setSeekEnabled(true);
         // Static sabr timeline doesn't know the live stream state. Ask the controller when needed (like dash does)
@@ -504,6 +505,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         mIsUIAnimationsEnabled = getPlayerTweaksData().isUIAnimationsEnabled();
 
         mExoPlayerController.setPlayerView(mPlayerGlue);
+    }
+
+    /** MOD: Cirrus arranges the buttons of the player differently */
+    protected VideoPlayerGlue createPlayerGlue(Context context, PlayerAdapter playerAdapter, OnActionClickedListener listener) {
+        return new VideoPlayerGlue(context, playerAdapter, listener);
     }
 
     private void createSubtitleManager() {

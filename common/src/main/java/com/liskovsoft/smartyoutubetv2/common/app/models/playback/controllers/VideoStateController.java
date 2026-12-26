@@ -523,6 +523,8 @@ public class VideoStateController extends BasePlayerController {
             return;
         }
 
+        video.isWatchedIncognito = mIncognito; // MOD: Cirrus
+
         // Exceptional cases:
         // 1) Track is ended
         // 2) Pause on end enabled

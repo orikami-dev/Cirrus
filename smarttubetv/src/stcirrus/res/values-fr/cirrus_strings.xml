@@ -41,5 +41,8 @@
     <string name="cirrus_about_credits_text">Cirrus, par Orikami. Le moteur de lecture, les réglages et l\'accès à YouTube viennent de SmartTube, de Yuriy Liskov (licence MIT). Cirrus n\'est affilié ni à SmartTube, ni à YouTube, ni à Google.\n\nPolice Inter de Rasmus Andersson (SIL Open Font License 1.1). Icônes Material de Google (licence Apache 2.0).\n\nSponsorBlock et DeArrow d\'Ajay Ramachandran.</string>
     <string name="cirrus_about_license">Licence de SmartTube</string>
     <string name="cirrus_about_privacy">Vie privée</string>
-    <string name="cirrus_about_privacy_text">Cirrus n\'a ni publicité, ni pistage, ni accès au microphone. L\'app ne parle qu\'à YouTube et aux services que vous activez (SponsorBlock, DeArrow, Return YouTube Dislike).</string>
+    <string name="cirrus_about_privacy_text">Cirrus n\'a ni publicité, ni pistage, ni accès au microphone. L\'app ne parle qu\'à YouTube et aux services que vous activez (SponsorBlock, DeArrow, Return YouTube Dislike). Si Atoll est installé, son accueil reçoit la vidéo à reprendre, qui reste sur la télé. Cela se coupe dans Atoll.</string>
+
+    <string name="cirrus_player_more">Plus</string>
+    <string name="cirrus_listen_in_breeze">Écouter dans Breeze</string>
 </resources>

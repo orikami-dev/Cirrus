@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dark enough behind the title, the bar and the buttons, clear above -->
+<!-- Clear in the upper half, dark behind the title, the bar and the buttons -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:bottom="160dp">
+    <item android:top="210dp" android:bottom="150dp">
         <shape>
-            <gradient android:angle="90" android:startColor="#CC08090D" android:centerY="0.42" android:centerColor="#7308090D" android:endColor="#0008090D" android:type="linear" />
+            <gradient android:angle="90" android:startColor="#C708090D" android:endColor="#0008090D" android:type="linear" />
         </shape>
     </item>
-    <item android:top="380dp">
+    <item android:top="390dp">
         <shape>
-            <gradient android:angle="90" android:startColor="#F508090D" android:endColor="#CC08090D" android:type="linear" />
+            <gradient android:angle="90" android:startColor="#F208090D" android:endColor="#C708090D" android:type="linear" />
         </shape>
     </item>
 </layer-list>

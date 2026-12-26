@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 Controls of the player. Same views and ids as upstream (PlaybackTransportRowPresenter fills them), in another
-order: title, bar, times, then the two rows of round buttons in the middle of the screen.
+order, the one of Breeze: title, bar, times, then one row of round buttons in the middle.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,25 +16,25 @@ order: title, bar, times, then the two rows of round buttons in the middle of th
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <LinearLayout
+        <dev.orikami.cirrus.player.TitleRow
             android:id="@+id/controls_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:layout_marginBottom="@dimen/lb_playback_transport_control_info_margin_bottom"
             android:clipToPadding="false"
-            android:gravity="bottom"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="?attr/browsePaddingStart"
             android:paddingEnd="?attr/browsePaddingEnd">
 
             <ImageView
                 android:id="@+id/image"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/lb_playback_transport_image_height"
-                android:layout_marginEnd="@dimen/lb_playback_transport_image_margin_end"
-                android:adjustViewBounds="true"
-                android:scaleType="fitStart" />
+                android:layout_width="@dimen/cirrus_player_avatar"
+                android:layout_height="@dimen/cirrus_player_avatar"
+                android:layout_marginEnd="14dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
 
             <FrameLayout
                 android:id="@+id/description_dock"
@@ -47,27 +47,32 @@ order: title, bar, times, then the two rows of round buttons in the middle of th
                 android:id="@+id/additional_info"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
                 android:layout_marginStart="32dp"
                 android:focusable="false"
-                android:gravity="end"
-                android:orientation="vertical">
-
-                <dev.orikami.cirrus.player.ClockView
-                    android:id="@+id/date_time"
-                    style="?attr/playbackControlsTimeStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/quality_info"
                     style="?attr/playbackControlsTimeStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_medium"
-                    android:textColor="@color/cirrus_secondary_on_video" />
+                    android:layout_marginEnd="14dp"
+                    android:background="@drawable/cirrus_player_chip"
+                    android:paddingStart="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="5dp"
+                    android:textSize="12sp" />
+
+                <dev.orikami.cirrus.player.ClockView
+                    android:id="@+id/date_time"
+                    style="?attr/playbackControlsTimeStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
             </LinearLayout>
-        </LinearLayout>
+        </dev.orikami.cirrus.player.TitleRow>
 
         <LinearLayout
             android:id="@+id/thumbs_row_wrapper"
@@ -113,7 +118,7 @@ order: title, bar, times, then the two rows of round buttons in the middle of th
             android:focusable="true"
             android:orientation="horizontal" />
 
-        <com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.SeekBar
+        <dev.orikami.cirrus.player.PlayerSeekBar
             android:id="@+id/playback_progress"
             android:layout_width="match_parent"
             android:layout_height="@dimen/lb_playback_transport_progressbar_height"
@@ -162,12 +167,12 @@ order: title, bar, times, then the two rows of round buttons in the middle of th
             android:clipChildren="false"
             android:layoutDirection="ltr" />
 
+        <!-- Always empty, but the presenter needs it: CirrusPlayerGlue puts everything in one row -->
         <FrameLayout
             android:id="@+id/secondary_controls_dock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/cirrus_player_buttons_gap"
             android:clipChildren="false"
             android:layoutDirection="ltr" />
     </com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In place of the picture of the channel while it loads -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp" android:height="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="#1FFFFFFF" android:pathData="M22,0A22,22 0,1 1,22 44A22,22 0,1 1,22 0z" />
+    <path android:fillColor="#99FFFFFF" android:pathData="M22,21a5.5,5.5 0,1 0,0 -11a5.5,5.5 0,0 0,0 11zM22,24c-4.4,0 -11,2.2 -11,6.4V32a1.5,1.5 0,0 0,1.5 1.5h19A1.5,1.5 0,0 0,33 32v-1.6C33,26.2 26.4,24 22,24z" />
+</vector>

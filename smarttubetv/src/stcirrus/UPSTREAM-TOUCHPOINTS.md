@@ -10,7 +10,10 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `.gitignore` | `keystore.properties`, `*.jks` | the signing key never enters the repository |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
 | `tv/ui/dialogs/AppPreferenceManager.java` | `pref.setSummary("%s")` on lists | shows the current choice under the title |
-| `tv/ui/mod/leanback/misc/SeekBar.java` | track colour read from the resources | the video shows through the bar |
+| `tv/ui/mod/leanback/misc/SeekBar.java` | the class is no longer `final` | `PlayerSeekBar` draws the bar of Breeze |
+| `tv/ui/mod/leanback/playerglue/tooltips/ControlButtonPresenterSelector.java` | `vh.view.setTag(action)` | `RoundButton` chooses its size and its icon |
+| `tv/ui/playback/PlaybackFragment.java` | `createPlayerGlue(context, adapter, listener)` | `CirrusPlayerGlue` puts the buttons in one row |
+| `common/.../models/data/Video.java`, `common/.../playback/controllers/VideoStateController.java` | `isWatchedIncognito` | a private video is never sent to Atoll |
 | `leanback-1.0.0/.../RowsSupportFragment.java` | two null checks on `getFragmentHost()` | the rows are hosted without `BrowseSupportFragment` |
 
 Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus -- . ':!smarttubetv/src/stcirrus'`.
@@ -19,6 +22,16 @@ Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus
 
 Look at `smarttubetv/src/stcirrus/java`, and at `smarttubetv/src/stcirrus/AndroidManifest.xml` for the
 components that are removed (updater, microphone permission) or replaced (browse and dialog screens).
+
+`PlayerBar` is in SmartTube's package `playerglue/tweaks` because `ControlBar` is not public.
+
+## Links with the other apps
+
+- Breeze (`dev.orikami.breeze`) opens a clip here: `ACTION_VIEW` on `https://www.youtube.com/watch?v=ID&t=Ns`, package
+  `dev.orikami.cirrus`, boolean extra `finish_on_ended`. Handled by SmartTube (`SplashPresenter`, `IntentExtractor`).
+- « Listen in Breeze »: the same link, sent to Breeze (`link/BreezeLink.java`).
+- Atoll (`dev.orikami.atoll`) shows the video to resume: `link/AtollLink.java` calls its provider when Cirrus leaves the
+  screen. Both sides check the certificate of the other one.
 
 ## Checks
 

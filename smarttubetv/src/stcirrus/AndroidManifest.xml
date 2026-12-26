@@ -6,6 +6,12 @@
     <!-- Cirrus never listens: no voice search, no microphone -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
 
+    <!-- The apps with the same interface: the music player and the home screen (package link) -->
+    <queries>
+        <package android:name="dev.orikami.breeze" />
+        <package android:name="dev.orikami.atoll" />
+    </queries>
+
     <application
         android:name="dev.orikami.cirrus.CirrusApplication"
         tools:replace="android:name">

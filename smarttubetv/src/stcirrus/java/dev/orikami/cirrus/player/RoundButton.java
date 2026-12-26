@@ -1,50 +1,53 @@
 package dev.orikami.cirrus.player;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
+import androidx.leanback.widget.Action;
+import androidx.leanback.widget.PlaybackControlsRow.PlayPauseAction;
+import androidx.leanback.widget.PlaybackControlsRow.SkipNextAction;
+import androidx.leanback.widget.PlaybackControlsRow.SkipPreviousAction;
+
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 import dev.orikami.cirrus.ui.FocusRing;
-import dev.orikami.cirrus.ui.Glow;
 import dev.orikami.cirrus.ui.Ui;
 
 /**
- * Button of the player: a dark glass disc that turns white, grows and shows its name when focused.
+ * Button of the player, as in Breeze: a light glass disc that turns white, grows and shows its name when focused.
  * Built from lb_control_button_secondary.xml, whose views are filled by ControlButtonPresenterSelector.
  */
 public class RoundButton extends FrameLayout {
-    private static final float ZOOM = 0.15f;
-    private static final long DURATION_MS = 120;
+    private static final int PLAY_DP = 54;
+    private static final int SKIP_DP = 44;
+    private static final int OTHER_DP = 40;
+    private static final float ZOOM = 1.12f;
 
     private final Paint mDisc = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mLine = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint mText = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF mBox = new RectF();
-    private final Glow mGlow;
     private final int mAccent;
-    private final float mBlur;
-    private final float mTextGap;
+    private final float mTextBaseline;
     private final float mTextWidth;
-    private final ValueAnimator mAnimator = new ValueAnimator();
     private Face mFace;
-    private Icon mIcon;
+    private ImageView mIcon;
     private boolean mIsFocused;
-    private float mFocus; // from 0 to 1
+    private boolean mIsActive;
 
     public RoundButton(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -52,17 +55,13 @@ public class RoundButton extends FrameLayout {
         setClipChildren(false);
 
         mAccent = Ui.accent(context);
-        mGlow = new Glow(mAccent);
-        mBlur = Ui.dpf(context, 13);
         mLine.setStyle(Paint.Style.STROKE);
-        mLine.setStrokeWidth(Ui.dpf(context, 1));
-        mText.setTypeface(Ui.font(context, Ui.SEMIBOLD));
-        mText.setTextSize(Ui.dpf(context, 12.5f));
+        mText.setTypeface(Ui.font(context, Ui.BOLD));
+        mText.setTextSize(Ui.dpf(context, 15));
         mText.setTextAlign(Paint.Align.CENTER);
-        mTextGap = Ui.dpf(context, 17);
+        mText.setColor(Ui.WHITE);
+        mTextBaseline = Ui.dpf(context, 8 + 15);
         mTextWidth = Ui.dpf(context, 320);
-        mAnimator.setDuration(DURATION_MS);
-        mAnimator.addUpdateListener(animation -> setFocus((float) animation.getAnimatedValue()));
     }
 
     @Override
@@ -79,11 +78,43 @@ public class RoundButton extends FrameLayout {
         FocusRing.unclipParents(this, 6);
     }
 
+    /** The presenter gives the action after its icon, each time one of them changes. */
     @Override
-    protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        mAnimator.cancel();
-        setFocus(mIsFocused ? 1 : 0);
+    public void setTag(Object tag) {
+        super.setTag(tag);
+
+        if (tag instanceof Action) {
+            bind((Action) tag);
+        }
+    }
+
+    /** Previous, play and next: a little apart from the others. */
+    public boolean isTransport() {
+        return isPlay() || getTag() instanceof SkipPreviousAction || getTag() instanceof SkipNextAction;
+    }
+
+    public boolean isPlay() {
+        return getTag() instanceof PlayPauseAction;
+    }
+
+    private void bind(Action action) {
+        int size = Ui.dp(getContext(), isPlay() ? PLAY_DP : isTransport() ? SKIP_DP : OTHER_DP);
+
+        if (mFace.getLayoutParams().width != size) {
+            mFace.setLayoutParams(new LayoutParams(size, size, Gravity.CENTER));
+            mIcon.setLayoutParams(new LayoutParams(size / 2, size / 2, Gravity.CENTER));
+        }
+
+        int color = stateColor(action.getIcon());
+        mIsActive = color == mAccent;
+        mIcon.setAlpha(color == Color.GRAY ? 0.4f : 1);
+
+        int icon = iconOf(action);
+        if (icon != 0) {
+            mIcon.setImageDrawable(ContextCompat.getDrawable(getContext(), icon));
+        }
+
+        update();
     }
 
     @Override
@@ -92,17 +123,17 @@ public class RoundButton extends FrameLayout {
 
         if (mFace != null && mFace.isFocused() != mIsFocused) {
             mIsFocused = !mIsFocused;
-            mIcon.setOnWhite(mIsFocused);
-            mAnimator.cancel();
-            mAnimator.setFloatValues(mFocus, mIsFocused ? 1 : 0);
-            mAnimator.start();
+            update();
         }
     }
 
-    private void setFocus(float focus) {
-        mFocus = focus;
-        mIcon.setScaleX(1 + ZOOM * focus);
-        mIcon.setScaleY(1 + ZOOM * focus);
+    private void update() {
+        float zoom = mIsFocused ? ZOOM : 1;
+        int color = mIsFocused ? (mIsActive ? mAccent : Color.BLACK)
+                : mIsActive ? ColorUtils.blendARGB(mAccent, Ui.WHITE, 0.25f) : Ui.WHITE;
+        mIcon.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+        mIcon.setScaleX(zoom);
+        mIcon.setScaleY(zoom);
         invalidate();
     }
 
@@ -110,31 +141,72 @@ public class RoundButton extends FrameLayout {
     protected void onDraw(Canvas canvas) {
         float x = getWidth() / 2f;
         float y = getHeight() / 2f;
-        float radius = mFace.getWidth() / 2f * (1 + ZOOM * mFocus);
+        float radius = mFace.getWidth() / 2f * (mIsFocused ? ZOOM : 1);
 
-        if (mFocus > 0) {
-            // The size of the halo doesn't follow the animation: it is computed only once
-            float halo = mFace.getWidth() / 2f * (1 + ZOOM);
-            mBox.set(x - halo, y - halo, x + halo, y + halo);
-            mGlow.setColor(Ui.alpha(mAccent, Math.round(0xE0 * mFocus)));
-            mGlow.draw(canvas, mBox, halo, mBlur);
-        }
-
-        mDisc.setColor(mIsFocused ? Ui.WHITE : Ui.alpha(Ui.FILL, 0xCC));
+        mDisc.setColor(mIsFocused ? Ui.WHITE : Ui.alpha(Ui.WHITE, mIsActive ? 0x3D : 0x1F));
         canvas.drawCircle(x, y, radius, mDisc);
 
         if (!mIsFocused) {
-            float inset = mLine.getStrokeWidth() / 2;
-            mLine.setColor(0xFF4A4D57);
-            canvas.drawCircle(x, y, radius - inset, mLine);
+            mLine.setStrokeWidth(Ui.dpf(getContext(), mIsActive ? 2 : 1));
+            mLine.setColor(mIsActive ? Ui.alpha(mAccent, 0xE6) : Ui.alpha(Ui.WHITE, 0x29));
+            canvas.drawCircle(x, y, radius - mLine.getStrokeWidth() / 2, mLine);
+            return;
         }
 
         CharSequence label = mFace.getLabel();
-        if (mIsFocused && label != null) {
-            mText.setColor(Ui.alpha(Ui.WHITE, Math.round(0xFF * mFocus)));
+        if (label != null) {
             String text = TextUtils.ellipsize(label, mText, mTextWidth, TextUtils.TruncateAt.END).toString();
-            canvas.drawText(text, x, getHeight() + (mFace.getWidth() / 2f * ZOOM) + mTextGap, mText);
+            canvas.drawText(text, x, getHeight() + mTextBaseline, mText);
         }
+    }
+
+    /** Icons of Breeze. The actions without one keep the icon of upstream. */
+    private static int iconOf(Action action) {
+        if (action instanceof PlayPauseAction) {
+            return ((PlayPauseAction) action).getIndex() == PlayPauseAction.INDEX_PAUSE
+                    ? R.drawable.cirrus_player_pause : R.drawable.cirrus_player_play;
+        } else if (action instanceof SkipPreviousAction) {
+            return R.drawable.cirrus_player_prev;
+        } else if (action instanceof SkipNextAction) {
+            return R.drawable.cirrus_player_next;
+        }
+
+        long id = action.getId();
+        return id == R.id.action_thumbs_up ? R.drawable.cirrus_player_like
+                : id == R.id.action_thumbs_down ? R.drawable.cirrus_player_dislike
+                : id == R.id.action_playlist_add ? R.drawable.cirrus_player_save
+                : id == R.id.action_chat ? R.drawable.cirrus_player_comments
+                : id == R.id.lb_control_closed_captioning ? R.drawable.cirrus_player_captions
+                : id == R.id.lb_control_high_quality ? R.drawable.cirrus_player_quality
+                : id == R.id.action_video_speed ? R.drawable.cirrus_player_rate
+                : id == R.id.cirrus_player_more ? R.drawable.cirrus_player_more : 0;
+    }
+
+    /**
+     * Upstream only tells the state of an action by the color of its icon: white when off, colored when on,
+     * dark when it can't be used.
+     */
+    private int stateColor(Drawable drawable) {
+        Bitmap bitmap = drawable instanceof BitmapDrawable ? ((BitmapDrawable) drawable).getBitmap() : null;
+
+        if (bitmap == null || bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
+            return Ui.WHITE;
+        }
+
+        int step = Math.max(1, bitmap.getWidth() / 16);
+        for (int y = step / 2; y < bitmap.getHeight(); y += step) {
+            for (int x = step / 2; x < bitmap.getWidth(); x += step) {
+                int color = bitmap.getPixel(x, y);
+                if (Color.alpha(color) < 0xC0) {
+                    continue;
+                }
+                int max = Math.max(Color.red(color), Math.max(Color.green(color), Color.blue(color)));
+                int min = Math.min(Color.red(color), Math.min(Color.green(color), Color.blue(color)));
+                return max - min > 24 ? mAccent : max < 0x80 ? Color.GRAY : Ui.WHITE;
+            }
+        }
+
+        return Ui.WHITE;
     }
 
     /** The view that takes the focus and the clicks. */
@@ -167,60 +239,6 @@ public class RoundButton extends FrameLayout {
             if (getParent() instanceof View) {
                 ((View) getParent()).invalidate();
             }
-        }
-    }
-
-    /** White icons become dark on the white disc. The ones with a color (active state, channel) keep it. */
-    public static class Icon extends ImageView {
-        private boolean mIsOnWhite;
-
-        public Icon(Context context, AttributeSet attrs) {
-            super(context, attrs);
-        }
-
-        void setOnWhite(boolean isOnWhite) {
-            mIsOnWhite = isOnWhite;
-            updateTint();
-        }
-
-        @Override
-        public void setImageDrawable(Drawable drawable) {
-            super.setImageDrawable(drawable);
-            updateTint();
-        }
-
-        private void updateTint() {
-            if (mIsOnWhite && isGrey(getDrawable())) {
-                setColorFilter(Ui.BG, PorterDuff.Mode.SRC_ATOP);
-            } else {
-                clearColorFilter();
-            }
-        }
-
-        private static boolean isGrey(Drawable drawable) {
-            Bitmap bitmap = drawable instanceof BitmapDrawable ? ((BitmapDrawable) drawable).getBitmap() : null;
-
-            if (bitmap == null) {
-                return false;
-            }
-
-            if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
-                return true;
-            }
-
-            int step = Math.max(1, bitmap.getWidth() / 16);
-            for (int y = step / 2; y < bitmap.getHeight(); y += step) {
-                for (int x = step / 2; x < bitmap.getWidth(); x += step) {
-                    int color = bitmap.getPixel(x, y);
-                    int max = Math.max(Color.red(color), Math.max(Color.green(color), Color.blue(color)));
-                    int min = Math.min(Color.red(color), Math.min(Color.green(color), Color.blue(color)));
-                    if (Color.alpha(color) > 0x40 && (max - min > 24 || min < 0x80)) {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
         }
     }
 }

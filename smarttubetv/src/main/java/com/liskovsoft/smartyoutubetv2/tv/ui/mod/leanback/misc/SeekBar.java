@@ -44,7 +44,7 @@ import static androidx.annotation.RestrictTo.Scope.LIBRARY_GROUP;
  * @hide
  */
 @RestrictTo(LIBRARY_GROUP)
-public final class SeekBar extends View {
+public class SeekBar extends View { // MOD: not final, Cirrus draws its own bar
     /**
      * @hide
      */
@@ -92,8 +92,7 @@ public final class SeekBar extends View {
     public SeekBar(Context context, AttributeSet attrs) {
         super(context, attrs);
         setWillNotDraw(false);
-        // MOD: Cirrus lets the video show through the bar
-        mBackgroundPaint.setColor(context.getResources().getColor(R.color.lb_playback_background_progress_color));
+        mBackgroundPaint.setColor(Color.GRAY);
         mSecondProgressPaint.setColor(Color.LTGRAY);
         mProgressPaint.setColor(Color.RED);
         mKnobPaint.setColor(Color.WHITE);

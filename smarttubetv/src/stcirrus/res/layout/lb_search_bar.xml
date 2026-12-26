@@ -18,7 +18,7 @@ fill them). Cirrus doesn't use the microphone: the voice button is there for the
         android:layout_height="@dimen/lb_search_bar_items_height"
         android:layout_alignParentStart="true"
         android:layout_centerVertical="true"
-        android:layout_marginStart="@dimen/cirrus_player_side"
+        android:layout_marginStart="@dimen/cirrus_search_side"
         android:addStatesFromChildren="true"
         android:background="@drawable/cirrus_search_field">
 
@@ -89,7 +89,7 @@ fill them). Cirrus doesn't use the microphone: the voice button is there for the
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
-        android:layout_marginEnd="@dimen/cirrus_player_side"
+        android:layout_marginEnd="@dimen/cirrus_search_side"
         android:focusable="true"
         android:focusableInTouchMode="false"
         app:searchOrbBrightColor="?attr/cirrusAccent"
