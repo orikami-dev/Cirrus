@@ -56,6 +56,8 @@ public class ReadmeImagesTest extends BrowsePreview {
         mActivity.finishReally();
         library();
         mActivity.finishReally();
+        settings();
+        mActivity.finishReally();
         player();
     }
 
@@ -85,6 +87,15 @@ public class ReadmeImagesTest extends BrowsePreview {
         mFragment.showProgressBar(false);
         Preview.idle(1200);
         Preview.shoot(mActivity, "readme-library");
+    }
+
+    private void settings() throws Exception {
+        start();
+        openFromMenu("Settings");
+        goTo("Playback");
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_RIGHT);
+        Preview.idle(1000);
+        Preview.shoot(mActivity, "readme-settings");
     }
 
     /** With the home page behind. */

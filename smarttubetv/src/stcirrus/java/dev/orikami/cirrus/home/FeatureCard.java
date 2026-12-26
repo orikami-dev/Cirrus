@@ -70,7 +70,7 @@ class FeatureCard extends FrameLayout {
         frame.addView(mTitle, titleParams);
 
         mBadge = new CardBadge(context);
-        mBadge.setTextSize(11);
+        mBadge.setTextSize(13);
         mBadge.setTypeface(Ui.font(context, Ui.SEMIBOLD));
         mBadge.setTextColor(Ui.label());
         mBadge.setIncludeFontPadding(false);

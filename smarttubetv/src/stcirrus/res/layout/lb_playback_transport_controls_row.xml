@@ -64,7 +64,7 @@ order, the one of Breeze: title, bar, times, then one row of round buttons in th
                     android:paddingTop="5dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="5dp"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <dev.orikami.cirrus.player.ClockView
                     android:id="@+id/date_time"

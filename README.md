@@ -15,9 +15,12 @@
 
 <p align="center">
   <img src="docs/screenshots/home.webp" width="420" alt="Home">
+  <img src="docs/screenshots/library.webp" width="420" alt="Library">
+  <br>
+  <img src="docs/screenshots/explore.webp" width="420" alt="Explore">
   <img src="docs/screenshots/player.webp" width="420" alt="Player">
   <br>
-  <img src="docs/screenshots/channels.webp" width="420" alt="Channels">
+  <img src="docs/screenshots/settings.webp" width="420" alt="Settings">
   <img src="docs/screenshots/themes.webp" width="420" alt="Themes">
   <br><sub>The videos and channels in these pictures are made up.</sub>
 </p>
@@ -34,13 +37,15 @@ It is made for the remote and for TVs only, not for phones.
 
 | | |
 |---|---|
-| 🏠 **Home** | Your videos to resume, your subscriptions and your recommendations, in rows. A menu on the left opens with the remote. |
-| 🧭 **Explore** | Shorts, live, music, gaming, news, sports and kids, one tile each. |
-| 📁 **Library** | History, playlists and channels, with the latest videos of each channel beside its name. |
-| ▶️ **Player** | One row of buttons, the others under "More". Quality up to 8K, 60 fps and HDR when the TV follows, speed, subtitles, chapters, comments and live chat. |
+| 🏠 **Home** | The video you are on, large at the top. Under it, your videos to resume, your subscriptions and your recommendations. A menu on the left opens with the remote. |
+| 🧭 **Explore** | Music, gaming, news, live, sports, shorts and kids, in a strip at the top. The videos follow at once. |
+| 📁 **Library** | One page: the new videos of your subscriptions, your playlists, your videos, then each channel. |
+| 🕘 **History** | One click away, in the menu. |
+| ▶️ **Player** | Seven buttons, the others under "More" with their current value. Quality up to 8K, 60 fps and HDR when the TV follows, speed, subtitles, chapters, comments and live chat. |
 | ⏭️ **SponsorBlock** | Skips the sponsored parts, the intros and the outros. You choose which ones. |
 | 🏷️ **DeArrow** | Optional: replaces the clickbait titles and pictures. |
-| 🎨 **Themes** | Eight colors, shown at once. |
+| ⚙️ **Settings** | Seven categories on one page, each option with its current value. The full lists of SmartTube stay under "Advanced settings". |
+| 🎨 **Themes** | Eight themes, shown at once. |
 | 👤 **Accounts** | With or without an account. Several accounts, each with its own password if you want one. |
 | 📱 **From your phone** | Send a video from the YouTube app of your phone, with a code. |
 | ⬆️ **Updates** | Cirrus says when a new version exists and what is new, then installs it if you want. The file is checked first. |

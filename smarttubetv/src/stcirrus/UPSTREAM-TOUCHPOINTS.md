@@ -9,13 +9,15 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `smarttubetv/build.gradle` | last line applies `cirrus.gradle` | declares the flavor |
 | `.gitignore` | `keystore.properties`, `*.jks` | the signing key never enters the repository |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
-| `tv/ui/dialogs/AppPreferenceManager.java` | `pref.setSummary("%s")` on lists | shows the current choice under the title |
+| `tv/ui/dialogs/AppPreferenceManager.java` | `pref.setSummary("%s")` on lists, summary and icon on buttons | shows the current choice under the title, and the icons of "More" in the player |
 | `tv/ui/mod/leanback/misc/SeekBar.java` | the class is no longer `final` | `PlayerSeekBar` draws the bar of Breeze |
 | `tv/ui/mod/leanback/playerglue/tooltips/ControlButtonPresenterSelector.java` | `vh.view.setTag(action)` | `RoundButton` chooses its size and its icon |
 | `tv/ui/playback/PlaybackFragment.java` | `createPlayerGlue(context, adapter, listener)` | `CirrusPlayerGlue` puts the buttons in one row |
 | `common/.../models/data/Video.java`, `common/.../playback/controllers/VideoStateController.java` | `isWatchedIncognito` | a private video is never sent to Atoll |
-| `common/.../misc/MotherActivity.java` | `ThemeOverlay`, called after the last `setTheme()` of `onCreate` | `CirrusTheme` lays the accent of the chosen theme |
+| `common/.../misc/MotherActivity.java` | `ThemeOverlay`, called after the last `setTheme()` of `onCreate` | `CirrusTheme` lays the colors of the chosen theme |
 | `common/.../presenters/settings/MainUISettingsPresenter.java` | no `mRestartApp` after a color scheme | the new color is shown at once |
+| `common/.../presenters/AppDialogPresenter.java` | `DialogHost` | the settings show the options of SmartTube's dialogs in their own page |
+| `common/.../presenters/BrowsePresenter.java` | `onChannelFocused(channel)` | the strip of the library shows the videos of a channel |
 | `common/.../presenters/dialogs/AppUpdatePresenter.java` | `setUpdater()`, called instead of the updater of SmartTube | the updates come from this repository, see below |
 | `leanback-1.0.0/.../RowsSupportFragment.java` | two null checks on `getFragmentHost()` | the rows are hosted without `BrowseSupportFragment` |
 

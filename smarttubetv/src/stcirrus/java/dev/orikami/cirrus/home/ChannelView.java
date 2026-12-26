@@ -19,7 +19,7 @@ import dev.orikami.cirrus.ui.Ui;
 /** A channel in the strip: its round picture, a dot when it has something new, and its name. */
 class ChannelView extends FrameLayout implements StripView.Cell, Ui.Themed {
     static final int PICTURE_DP = 52;
-    private static final int WIDTH_DP = 74;
+    private static final int WIDTH_DP = 84;
     private static final float ZOOM = 1.08f;
     private static final int ZOOM_MS = 90;
 
@@ -36,7 +36,7 @@ class ChannelView extends FrameLayout implements StripView.Cell, Ui.Themed {
         mPicture.setBackground(Ui.shape(Ui.fill(), Ui.dpf(context, PICTURE_DP / 2f)));
         addView(mPicture, new LayoutParams(Ui.dp(context, PICTURE_DP), Ui.dp(context, PICTURE_DP), Gravity.TOP | Gravity.CENTER_HORIZONTAL));
 
-        mName = Ui.text(context, 11, Ui.SEMIBOLD, Ui.secondary());
+        mName = Ui.text(context, 13, Ui.SEMIBOLD, Ui.secondary());
         mName.setGravity(Gravity.CENTER_HORIZONTAL);
         mName.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams nameParams = new LayoutParams(Ui.dp(context, WIDTH_DP), LayoutParams.WRAP_CONTENT, Gravity.TOP);

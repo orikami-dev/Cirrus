@@ -61,7 +61,7 @@ final class SettingView extends LinearLayout {
         texts.setOrientation(VERTICAL);
         mTitle = Ui.text(context, 15, Ui.MEDIUM, Ui.label());
         texts.addView(mTitle);
-        mSummary = Ui.text(context, 12.5f, Ui.REGULAR, Ui.secondary());
+        mSummary = Ui.text(context, 13, Ui.REGULAR, Ui.secondary());
         mSummary.setMaxLines(2);
         mSummary.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams summaryParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);

@@ -18,9 +18,9 @@
     <dimen name="cirrus_header_height">78dp</dimen>
     <!-- Strip of Explore and of the library: chips, or channels with their names under them -->
     <dimen name="cirrus_strip_top">26dp</dimen>
-    <dimen name="cirrus_strip_height">76dp</dimen>
+    <dimen name="cirrus_strip_height">80dp</dimen>
     <dimen name="cirrus_explore_top">114dp</dimen>
-    <dimen name="cirrus_library_top">122dp</dimen>
+    <dimen name="cirrus_library_top">126dp</dimen>
     <!-- Right column of the settings, and panel of all the dialogs -->
     <dimen name="cirrus_panel_width">420dp</dimen>
     <dimen name="cirrus_panel_margin">40dp</dimen>
@@ -28,7 +28,7 @@
 
     <dimen name="card_width">192dp</dimen>
     <dimen name="card_height">108dp</dimen>
-    <dimen name="card_badge_text_size">11sp</dimen>
+    <dimen name="card_badge_text_size">13sp</dimen>
     <dimen name="shorts_card_width">121dp</dimen>
     <dimen name="shorts_card_height">206dp</dimen>
     <dimen name="channel_card_width">192dp</dimen>
@@ -36,8 +36,8 @@
     <dimen name="channel_card_text_width">140dp</dimen>
     <dimen name="grid_item_horizontal_spacing">14dp</dimen>
     <dimen name="grid_item_vertical_spacing">12dp</dimen>
-    <dimen name="lb_basic_card_title_text_size">13.5sp</dimen>
-    <dimen name="lb_basic_card_content_text_size">11.5sp</dimen>
+    <dimen name="lb_basic_card_title_text_size">14.5sp</dimen>
+    <dimen name="lb_basic_card_content_text_size">13sp</dimen>
     <dimen name="lb_basic_card_info_text_margin">3dp</dimen>
     <dimen name="lb_material_shadow_normal_z">0dp</dimen>
     <dimen name="lb_material_shadow_focused_z">0dp</dimen>
@@ -52,7 +52,7 @@
     <dimen name="cirrus_panel_padding">12dp</dimen>
     <dimen name="lb_settings_pane_width">@dimen/cirrus_panel_width</dimen>
     <dimen name="lb_preference_item_primary_text_size">15sp</dimen>
-    <dimen name="lb_preference_item_secondary_text_size">12.5sp</dimen>
+    <dimen name="lb_preference_item_secondary_text_size">13sp</dimen>
     <dimen name="lb_preference_item_padding_start">16dp</dimen>
     <dimen name="lb_preference_item_padding_end">16dp</dimen>
 
