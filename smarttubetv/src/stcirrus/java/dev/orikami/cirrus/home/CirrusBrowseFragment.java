@@ -454,7 +454,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
             case BrowseSection.TYPE_ROW:
                 if (page == Page.HOME) {
                     HomePage home = new HomePage();
-                    home.setListener(mHero::choose);
+                    home.setListener(mHero);
                     return home;
                 }
                 return page == Page.EXPLORE ? new ExploreRows() : new VideoRowsFragment();

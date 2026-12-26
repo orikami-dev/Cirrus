@@ -54,7 +54,7 @@ public class HomePreviewTest extends BrowsePreview {
 
     /** The first text under the name of the row. */
     private String heroTitle() {
-        ViewGroup texts = (ViewGroup) ((ViewGroup) mActivity.findViewById(R.id.cirrus_hero)).getChildAt(1);
+        ViewGroup texts = (ViewGroup) ((ViewGroup) mActivity.findViewById(R.id.cirrus_hero)).getChildAt(2);
         return ((TextView) texts.getChildAt(1)).getText().toString();
     }
 }

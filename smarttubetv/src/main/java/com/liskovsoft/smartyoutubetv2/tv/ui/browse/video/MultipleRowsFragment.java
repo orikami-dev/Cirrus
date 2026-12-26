@@ -58,8 +58,8 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
         super.onCreate(savedInstanceState);
         
         mMainPresenter = getMainPresenter();
-        mCardPresenter = new VideoCardPresenter();
-        mShortsPresenter = new ShortsCardPresenter();
+        mCardPresenter = createCardPresenter(); // MOD: Cirrus: a page can have its own cards
+        mShortsPresenter = createShortsPresenter(); // MOD: Cirrus
         mBackgroundManager = ((LeanbackActivity) getActivity()).getBackgroundManager();
 
         setupAdapter();
@@ -72,6 +72,16 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
     }
 
     protected abstract VideoGroupPresenter getMainPresenter();
+
+    // MOD: Cirrus
+    protected VideoCardPresenter createCardPresenter() {
+        return new VideoCardPresenter();
+    }
+
+    // MOD: Cirrus
+    protected ShortsCardPresenter createShortsPresenter() {
+        return new ShortsCardPresenter();
+    }
 
     private void applyPendingUpdates() {
         // prevent modification within update method

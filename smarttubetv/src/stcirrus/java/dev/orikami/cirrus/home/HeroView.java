@@ -16,10 +16,10 @@ import dev.orikami.cirrus.ui.Pictures;
 import dev.orikami.cirrus.ui.Ui;
 
 /**
- * Showcase of the home page: the chosen video, large, above the rows. It changes only when the focus rests on a video,
- * and nothing plays by itself.
+ * Showcase of the home page: the chosen video, large, above the rows. It changes only when the focus rests on a video.
+ * Nothing plays by itself, unless the previews are on in the settings.
  */
-public class HeroView extends FrameLayout implements Ui.Themed {
+public class HeroView extends FrameLayout implements HomePage.Listener, Ui.Themed {
     private static final int REST_MS = 300;
     private static final int TEXT_MS = 160;
     private static final int PICTURE_WIDTH_DP = 660;
@@ -28,6 +28,7 @@ public class HeroView extends FrameLayout implements Ui.Themed {
     private static final int TEXT_BOTTOM_DP = 74;
 
     private final HeroPicture mPicture;
+    private final HeroPreview mPreview;
     private final LinearLayout mTexts;
     private final TextView mLabel;
     private final TextView mTitle;
@@ -42,6 +43,9 @@ public class HeroView extends FrameLayout implements Ui.Themed {
 
         mPicture = new HeroPicture(context);
         addView(mPicture, new LayoutParams(Ui.dp(context, PICTURE_WIDTH_DP), LayoutParams.MATCH_PARENT, Gravity.END));
+
+        mPreview = new HeroPreview(context);
+        addView(mPreview, new LayoutParams(Ui.dp(context, PICTURE_WIDTH_DP), LayoutParams.MATCH_PARENT, Gravity.END));
 
         mTexts = new LinearLayout(context);
         mTexts.setOrientation(LinearLayout.VERTICAL);
@@ -72,7 +76,8 @@ public class HeroView extends FrameLayout implements Ui.Themed {
     }
 
     /** The focus is on this video. It is shown if it stays there. */
-    void choose(Video video, String rowTitle) {
+    @Override
+    public void onVideoSelected(Video video, String rowTitle) {
         removeCallbacks(mShow);
         mNext = video;
         mNextRow = rowTitle;
@@ -80,14 +85,23 @@ public class HeroView extends FrameLayout implements Ui.Themed {
         if (mVideo == null) {
             showNext();
         } else if (mVideo != video) {
+            mPreview.stop(false);
             postDelayed(mShow, REST_MS);
+        } else {
+            mPreview.play(video);
         }
+    }
+
+    @Override
+    public void onVideoClicked() {
+        mPreview.stop(true);
     }
 
     void clear() {
         removeCallbacks(mShow);
         mVideo = null;
         mTexts.setVisibility(INVISIBLE);
+        mPreview.stop(false);
         mPicture.clear();
     }
 
@@ -103,6 +117,7 @@ public class HeroView extends FrameLayout implements Ui.Themed {
         mTexts.animate().alpha(1).setDuration(TEXT_MS).start();
 
         mPicture.show(Pictures.getLarge(mVideo, MainUIData.instance(getContext()).getThumbQuality()), mVideo.getCardImageUrl());
+        mPreview.play(mVideo);
     }
 
     /** « Continue watching · 4 min left », or the name of the row. */

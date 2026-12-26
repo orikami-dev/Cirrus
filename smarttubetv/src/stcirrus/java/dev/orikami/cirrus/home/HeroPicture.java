@@ -4,10 +4,8 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
@@ -54,8 +52,8 @@ class HeroPicture extends View {
         forget(mComing);
         mComing = new Picture(getWidth(), getHeight());
         Context context = getContext().getApplicationContext();
-        Glide.with(context).asBitmap().load(url).transform(new Melt())
-                .error(Glide.with(context).asBitmap().load(fallback).transform(new Melt()))
+        Glide.with(context).asBitmap().load(url).transform(new Melted())
+                .error(Glide.with(context).asBitmap().load(fallback).transform(new Melted()))
                 .into(mComing);
     }
 
@@ -138,11 +136,10 @@ class HeroPicture extends View {
         }
     }
 
-    /** Cut to the size of the view, then covered by the color of the page on the left, at the bottom and a little at the top. */
-    private static final class Melt extends BitmapTransformation {
+    /** Cut to the size of the view, with the color of the page over its edges. */
+    private static final class Melted extends BitmapTransformation {
         private static final String ID = "dev.orikami.cirrus.home.HeroPicture.Melt.1";
         private final int mPage = Ui.bg();
-        private final int mClear = Ui.alpha(mPage, 0);
 
         @Override
         protected Bitmap transform(@NonNull BitmapPool pool, @NonNull Bitmap source, int width, int height) {
@@ -154,15 +151,7 @@ class HeroPicture extends View {
                 pool.put(cut);
             }
 
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0, 0, width * 0.62f, 0,
-                    new int[]{mPage, Ui.alpha(mPage, 0xD0), Ui.alpha(mPage, 0x60), mClear}, new float[]{0, 0.3f, 0.65f, 1}, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, width, height, paint);
-            paint.setShader(new LinearGradient(0, height * 0.35f, 0, height,
-                    new int[]{mClear, Ui.alpha(mPage, 0x90), mPage}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, width, height, paint);
-            paint.setShader(new LinearGradient(0, 0, 0, height * 0.3f, Ui.alpha(mPage, 0x70), mClear, Shader.TileMode.CLAMP)); // under the clock
-            canvas.drawRect(0, 0, width, height, paint);
+            new Melt(width, height, mPage).draw(canvas);
             return result;
         }
 
@@ -173,7 +162,7 @@ class HeroPicture extends View {
 
         @Override
         public boolean equals(Object other) {
-            return other instanceof Melt && ((Melt) other).mPage == mPage;
+            return other instanceof Melted && ((Melted) other).mPage == mPage;
         }
 
         @Override
