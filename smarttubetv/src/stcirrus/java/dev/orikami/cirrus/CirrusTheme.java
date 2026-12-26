@@ -52,7 +52,7 @@ final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.Acti
     @Override
     public void applyOverlay(@NonNull Activity activity) {
         mStyle = getStyle();
-        activity.getTheme().applyStyle(mStyle, true);
+        lay(activity.getTheme());
         Ui.readAccent(activity);
         mActivities.add(activity);
     }
@@ -66,12 +66,23 @@ final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.Acti
 
         mStyle = getStyle();
         for (Activity activity : mActivities) {
-            activity.getTheme().applyStyle(mStyle, true);
+            lay(activity.getTheme());
             Ui.readAccent(activity);
         }
         for (Activity activity : mActivities) {
             refresh(activity.getWindow().getDecorView(), activity.getTheme());
         }
+    }
+
+    /**
+     * Android 14 at least: a style laid for the second time also moves in the keys of the drawables already cached,
+     * which then come back in the color of another theme. The copy gives this theme a key that nothing else shares.
+     */
+    private void lay(Resources.Theme theme) {
+        Resources.Theme copy = theme.getResources().newTheme();
+        copy.setTo(theme);
+        theme.setTo(copy);
+        theme.applyStyle(mStyle, true);
     }
 
     private int getStyle() {
@@ -83,7 +94,7 @@ final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.Acti
     private void refresh(View view, Resources.Theme done) {
         Resources.Theme theme = view.getContext().getTheme();
         if (theme != done) {
-            theme.applyStyle(mStyle, true);
+            lay(theme);
         }
 
         if (view instanceof Ui.Accented) {
