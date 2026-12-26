@@ -2,5 +2,7 @@
 <resources>
     <string translatable="false" name="app_name">Cirrus</string>
     <string translatable="false" name="browse_title">Cirrus</string>
+    <!-- Same as applicationId.search_provider: the search of the TV asks this address -->
+    <string translatable="false" name="search_authority">dev.orikami.cirrus.search_provider</string>
     <string name="action_signin">Sign in</string>
 </resources>
