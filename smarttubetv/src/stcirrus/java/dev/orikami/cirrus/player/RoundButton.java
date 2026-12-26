@@ -164,7 +164,7 @@ public class RoundButton extends FrameLayout implements Ui.Accented {
     }
 
     /** Icons of Breeze. The actions without one keep the icon of upstream. */
-    private static int iconOf(Action action) {
+    static int iconOf(Action action) {
         if (action instanceof PlayPauseAction) {
             return ((PlayPauseAction) action).getIndex() == PlayPauseAction.INDEX_PAUSE
                     ? R.drawable.cirrus_player_pause : R.drawable.cirrus_player_play;
@@ -182,6 +182,11 @@ public class RoundButton extends FrameLayout implements Ui.Accented {
                 : id == R.id.lb_control_closed_captioning ? R.drawable.cirrus_player_captions
                 : id == R.id.lb_control_high_quality ? R.drawable.cirrus_player_quality
                 : id == R.id.action_video_speed ? R.drawable.cirrus_player_rate
+                : id == R.id.action_repeat ? R.drawable.cirrus_ic_queue
+                : id == R.id.action_search ? R.drawable.cirrus_ic_search
+                : id == R.id.action_channel ? R.drawable.cirrus_ic_account
+                : id == R.id.action_subscribe ? R.drawable.cirrus_ic_bell
+                : id == R.id.action_info ? R.drawable.cirrus_ic_info
                 : id == R.id.cirrus_player_more ? R.drawable.cirrus_player_more : 0;
     }
 

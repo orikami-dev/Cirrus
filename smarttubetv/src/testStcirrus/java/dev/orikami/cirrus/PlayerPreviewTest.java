@@ -38,7 +38,7 @@ public class PlayerPreviewTest extends BrowsePreview {
         Preview.press(mPlayer, KeyEvent.KEYCODE_DPAD_DOWN);
         Preview.shoot(mPlayer, "player-1-play");
         Preview.press(mPlayer, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT);
-        Preview.shoot(mPlayer, "player-2-dislike");
+        Preview.shoot(mPlayer, "player-2-save");
         Preview.press(mPlayer, KeyEvent.KEYCODE_DPAD_DOWN);
         Preview.idle(800);
         Preview.shoot(mPlayer, "player-3-suggestions");

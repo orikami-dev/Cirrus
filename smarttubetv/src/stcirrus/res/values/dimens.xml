@@ -43,7 +43,7 @@
     <dimen name="cirrus_panel_radius">26dp</dimen>
     <dimen name="cirrus_panel_padding">12dp</dimen>
     <dimen name="lb_settings_pane_width">@dimen/cirrus_panel_width</dimen>
-    <dimen name="lb_preference_item_primary_text_size">16sp</dimen>
+    <dimen name="lb_preference_item_primary_text_size">15sp</dimen>
     <dimen name="lb_preference_item_secondary_text_size">12.5sp</dimen>
     <dimen name="lb_preference_item_padding_start">16dp</dimen>
     <dimen name="lb_preference_item_padding_end">16dp</dimen>

@@ -11,7 +11,6 @@ import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsItem;
-import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.YTSignInPresenter;
@@ -172,14 +171,7 @@ final class SettingsPages {
         return page(R.string.cirrus_set_playback)
                 .card(
                         link(R.string.cirrus_set_quality, () -> mNavigator.open(createQuality())).value(this::getQuality),
-                        choice(R.string.cirrus_set_next, mPlayer.getPlaybackMode(), new int[][]{
-                                {R.string.cirrus_set_next_auto, PlayerConstants.PLAYBACK_MODE_ALL},
-                                {R.string.cirrus_set_next_list, PlayerConstants.PLAYBACK_MODE_LIST},
-                                {R.string.cirrus_set_next_pause, PlayerConstants.PLAYBACK_MODE_PAUSE},
-                                {R.string.cirrus_set_next_close, PlayerConstants.PLAYBACK_MODE_CLOSE},
-                                {R.string.cirrus_set_next_repeat, PlayerConstants.PLAYBACK_MODE_ONE},
-                                {R.string.cirrus_set_next_shuffle, PlayerConstants.PLAYBACK_MODE_SHUFFLE},
-                                {R.string.cirrus_set_next_reverse, PlayerConstants.PLAYBACK_MODE_REVERSE_LIST}}, mPlayer::setPlaybackMode),
+                        choice(R.string.cirrus_set_next, mPlayer.getPlaybackMode(), PlaybackModes.NAMES, mPlayer::setPlaybackMode),
                         link(R.string.cirrus_set_speed, () -> mNavigator.open(createSpeed())).value(() -> getSpeed(mPlayer.getSpeed())))
                 .card(
                         link(R.string.cirrus_set_audio, () -> openRadio(R.string.cirrus_set_audio, AppDialogUtil.createAudioLanguageCategory(mContext)))

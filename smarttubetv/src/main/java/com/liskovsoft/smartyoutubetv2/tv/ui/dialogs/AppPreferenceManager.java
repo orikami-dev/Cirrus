@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.dialogs;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable; // MOD: Cirrus
 import android.text.TextUtils;
 
 import androidx.preference.DialogPreference;
@@ -119,6 +120,10 @@ public class AppPreferenceManager {
             Preference preference = new Preference(mContext);
             preference.setPersistent(false);
             preference.setTitle(item.getTitle());
+            preference.setSummary(item.getDescription()); // MOD: Cirrus shows the current value of a button
+            if (item.getData() instanceof Drawable) { // MOD: Cirrus shows its icon
+                preference.setIcon((Drawable) item.getData());
+            }
             preference.setOnPreferenceClickListener(pref -> {
                 item.onSelect(true);
                 return true;

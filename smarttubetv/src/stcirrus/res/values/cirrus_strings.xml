@@ -144,4 +144,6 @@
     <string name="cirrus_set_dimming">Dim the screen</string>
     <string name="cirrus_set_remote">Control from the phone</string>
     <string name="cirrus_set_backup">Backup</string>
+
+    <string name="cirrus_player_on">On</string>
 </resources>

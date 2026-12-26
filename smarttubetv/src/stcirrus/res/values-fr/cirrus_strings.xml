@@ -145,4 +145,6 @@
     <string name="cirrus_set_dimming">Assombrir l\'écran</string>
     <string name="cirrus_set_remote">Commander depuis le téléphone</string>
     <string name="cirrus_set_backup">Sauvegarde</string>
+
+    <string name="cirrus_player_on">Activé</string>
 </resources>
