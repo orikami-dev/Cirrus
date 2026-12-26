@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Side rail, page and grid. 4 cards of 192dp and 3 gaps of 14dp fill the 812dp next to the rail. -->
+    <dimen name="cirrus_rail_start">30dp</dimen>
+    <dimen name="cirrus_rail_width">68dp</dimen>
+    <dimen name="cirrus_rail_width_open">222dp</dimen>
+    <dimen name="cirrus_rail_margin_vertical">28dp</dimen>
+    <dimen name="cirrus_content_start">124dp</dimen>
+    <dimen name="cirrus_content_end">24dp</dimen>
+    <!-- Top of the first row or of the grid, below the page title -->
+    <dimen name="cirrus_page_top">88dp</dimen>
+    <!-- Rows: Leanback aligns the selected row there -->
+    <dimen name="cirrus_rows_top">78dp</dimen>
+    <dimen name="cirrus_home_top">78dp</dimen>
+    <dimen name="cirrus_header_height">78dp</dimen>
+    <!-- Right column of the settings, and panel of all the dialogs -->
+    <dimen name="cirrus_panel_width">420dp</dimen>
+    <dimen name="cirrus_panel_margin">40dp</dimen>
+    <dimen name="cirrus_card_radius">14dp</dimen>
+
+    <dimen name="card_width">192dp</dimen>
+    <dimen name="card_height">108dp</dimen>
+    <dimen name="card_badge_text_size">11sp</dimen>
+    <dimen name="shorts_card_width">121dp</dimen>
+    <dimen name="shorts_card_height">206dp</dimen>
+    <dimen name="channel_card_width">192dp</dimen>
+    <dimen name="channel_card_height">36dp</dimen>
+    <dimen name="channel_card_text_width">140dp</dimen>
+    <dimen name="grid_item_horizontal_spacing">14dp</dimen>
+    <dimen name="grid_item_vertical_spacing">12dp</dimen>
+    <dimen name="lb_basic_card_title_text_size">13.5sp</dimen>
+    <dimen name="lb_basic_card_content_text_size">11.5sp</dimen>
+    <dimen name="lb_basic_card_info_text_margin">3dp</dimen>
+    <dimen name="lb_material_shadow_normal_z">0dp</dimen>
+    <dimen name="lb_material_shadow_focused_z">0dp</dimen>
+    <item name="lb_focus_zoom_factor_small" type="fraction">106%</item>
+    <dimen name="lb_browse_header_text_size">18.5sp</dimen>
+    <dimen name="lb_browse_title_text_size">30sp</dimen>
+    <!-- The titles of the rows are all as bright -->
+    <item name="lb_browse_header_unselect_alpha" type="fraction">100%</item>
+
+    <!-- Dialogs -->
+    <dimen name="cirrus_panel_radius">26dp</dimen>
+    <dimen name="cirrus_panel_padding">12dp</dimen>
+    <dimen name="lb_settings_pane_width">@dimen/cirrus_panel_width</dimen>
+    <dimen name="lb_preference_item_primary_text_size">16sp</dimen>
+    <dimen name="lb_preference_item_secondary_text_size">12.5sp</dimen>
+    <dimen name="lb_preference_item_padding_start">16dp</dimen>
+    <dimen name="lb_preference_item_padding_end">16dp</dimen>
+</resources>

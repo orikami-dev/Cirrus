@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.leanback.widget.BrowseFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <!-- Focusable: it keeps the focus while a page loads -->
+    <FrameLayout
+        android:id="@+id/cirrus_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:defaultFocusHighlightEnabled="false"
+        android:descendantFocusability="afterDescendants"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <!-- The cards that scroll to the left disappear behind the rail -->
+    <View
+        android:layout_width="116dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/cirrus_left_fade" />
+
+    <FrameLayout
+        android:id="@+id/cirrus_header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cirrus_header_height"
+        android:paddingStart="@dimen/cirrus_content_start"
+        android:paddingEnd="48dp">
+
+        <TextView
+            android:id="@+id/cirrus_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginEnd="120dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:textColor="@color/cirrus_label"
+            android:textSize="30sp" />
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|end"
+            android:fontFamily="@font/inter_semibold"
+            android:fontFeatureSettings="tnum"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:textColor="#C9CBD4"
+            android:textSize="15sp" />
+    </FrameLayout>
+
+    <View
+        android:id="@+id/cirrus_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="#A608090D" />
+
+    <dev.orikami.cirrus.home.RailView
+        android:id="@+id/cirrus_rail"
+        android:layout_width="@dimen/cirrus_rail_width_open"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/cirrus_rail_start"
+        android:layout_marginTop="@dimen/cirrus_rail_margin_vertical"
+        android:layout_marginBottom="@dimen/cirrus_rail_margin_vertical" />
+</androidx.leanback.widget.BrowseFrameLayout>

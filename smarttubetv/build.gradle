@@ -255,3 +255,7 @@ dependencies {
 
     implementation 'androidx.work:work-runtime:' + workVersion
 }
+
+
+// Cirrus: the TV edition with the Breeze interface
+apply from: "cirrus.gradle"

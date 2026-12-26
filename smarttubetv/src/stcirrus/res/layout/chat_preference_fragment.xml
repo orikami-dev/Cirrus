@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same ids as upstream -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_frame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:transitionGroup="false">
+
+    <FrameLayout
+        android:id="@+id/decor_title_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:transitionGroup="false">
+
+        <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.marqueetextviewcompat.TitleMarqueeTextViewCompat
+            android:id="@+id/decor_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="28dp"
+            android:layout_marginBottom="14dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
+            android:maxLines="2"
+            android:singleLine="false"
+            android:textColor="@color/cirrus_label"
+            android:textSize="24sp" />
+    </FrameLayout>
+
+    <com.stfalcon.chatkit.messages.MessagesList
+        android:id="@+id/messagesList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/cirrus_panel_padding"
+        android:layout_marginEnd="@dimen/cirrus_panel_padding"
+        app:incomingAvatarHeight="30dp"
+        app:incomingAvatarWidth="30dp"
+        app:incomingBubblePaddingBottom="0sp"
+        app:incomingBubblePaddingLeft="12sp"
+        app:incomingBubblePaddingRight="12sp"
+        app:incomingBubblePaddingTop="0sp"
+        app:incomingDefaultBubbleColor="@color/comments_bg"
+        app:incomingDefaultBubblePressedColor="@color/comments_bg_pressed"
+        app:incomingDefaultBubbleSelectedColor="@color/comments_bg_pressed"
+        app:incomingTextColor="@color/cirrus_label"
+        app:isMessageFocusable="true"
+        app:showIncomingTime="false"
+        app:textAutoLink="web" />
+</LinearLayout>

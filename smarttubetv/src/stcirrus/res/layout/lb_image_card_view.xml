@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same ids as upstream: ImageCardView and ComplexImageCardView look for them -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+       xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <dev.orikami.cirrus.ui.CardImageView
+        android:id="@+id/main_image_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_viewType="main" />
+
+    <androidx.leanback.widget.NonOverlappingRelativeLayout
+        android:id="@+id/info_field"
+        style="?attr/imageCardViewInfoAreaStyle" />
+</merge>

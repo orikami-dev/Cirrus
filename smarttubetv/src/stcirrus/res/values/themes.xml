@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="NewApi">
+    <attr name="cirrusAccent" format="color|reference" />
+    <!-- Text and icons put on the accent -->
+    <attr name="cirrusOnAccent" format="color|reference" />
+
+    <style name="Cirrus.CardProgress" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/cirrus_card_progress</item>
+        <item name="android:minHeight">3dp</item>
+        <item name="android:maxHeight">3dp</item>
+    </style>
+
+    <!--
+    One look for every color scheme: the night tokens. The schemes only differ by their accent, which
+    CirrusTheme lays over each activity (see the Cirrus.Accent styles below), so that the activities
+    that upstream leaves on their manifest theme follow the scheme too.
+    -->
+    <style name="App.Theme.Leanback.Player" parent="Theme.Leanback">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="cardDefaultBackground">@color/cirrus_clear</item>
+        <item name="cardSelectedBackground">@color/cirrus_clear</item>
+        <item name="cardProgressStyle">@style/Cirrus.CardProgress</item>
+        <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
+        <item name="rowHorizontalGridStyle">@style/RowViewStyle</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_cirrus</item>
+        <item name="playbackProgressSecondaryColor">@color/lb_playback_secondary_progress_color</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_cirrus</item>
+        <!-- Fix 'screen off' mode on some devices? -->
+        <item name="android:windowOverscan">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <!-- Disable activity transition animations -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- Overlay bottom bar (can't hide it from styles) -->
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+    <style name="App.Theme.Leanback.Browse" parent="Theme.Leanback.Browse">
+        <item name="android:windowBackground">@color/cirrus_bg</item>
+        <item name="brandColor">@color/cirrus_bg</item>
+        <item name="brandAccentColor">@color/cirrus_fill</item>
+        <item name="appLogo">@null</item>
+        <item name="headersVerticalGridStyle">@style/BrowseHeaderStyle</item>
+        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="cardDefaultBackground">@color/cirrus_clear</item>
+        <item name="cardSelectedBackground">@color/cirrus_clear</item>
+        <item name="cardProgressStyle">@style/Cirrus.CardProgress</item>
+        <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
+        <item name="rowHorizontalGridStyle">@style/RowViewStyle</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_cirrus</item>
+        <item name="playbackProgressSecondaryColor">@color/lb_playback_secondary_progress_color</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_cirrus</item>
+        <!-- Fix 'screen off' mode on some devices? -->
+        <item name="android:windowOverscan">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <!-- Disable activity transition animations -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- Overlay bottom bar (can't hide it from styles) -->
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+    <style name="App.Theme.Leanback.GuidedStep" parent="Theme.Leanback.GuidedStep">
+        <item name="android:windowBackground">@color/cirrus_bg</item>
+        <item name="guidedStepBackground">@color/cirrus_bg</item>
+        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <!-- Disable activity transition animations -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- Overlay bottom bar (can't hide it from styles) -->
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+    <style name="App.Theme.Leanback.Preferences.Base" parent="Theme.Leanback">
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Leanback</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:colorPrimary">@color/cirrus_card</item>
+        <item name="defaultBrandColor">@color/cirrus_card</item>
+        <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <!-- Disable activity transition animations -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- Overlay bottom bar (can't hide it from styles) -->
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+    <style name="App.Theme.DarkGrey.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.DarkGrey.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.DarkGrey.Preferences" parent="App.Theme.Leanback.Preferences" />
+    <style name="App.Theme.DarkGrey.GuidedStep" parent="App.Theme.Leanback.GuidedStep" />
+    <style name="App.Theme.Red.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.Red.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.Red.Preferences" parent="App.Theme.Leanback.Preferences" />
+    <style name="App.Theme.Red.GuidedStep" parent="App.Theme.Leanback.GuidedStep" />
+    <style name="App.Theme.Leanback.Blue.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.Leanback.Blue.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.Leanback.Blue.Preferences" parent="App.Theme.Leanback.Preferences" />
+    <style name="App.Theme.DarkGrey.OLED.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.DarkGrey.OLED.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.Leanback.OLED.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.Leanback.OLED.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.DarkGrey2.OLED.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.DarkGrey2.OLED.Browse" parent="App.Theme.Leanback.Browse" />
+    <style name="App.Theme.Leanback.Blue.OLED.Player" parent="App.Theme.Leanback.Player" />
+    <style name="App.Theme.Leanback.Blue.OLED.Browse" parent="App.Theme.Leanback.Browse" />
+
+    <!-- Accent overlays, one per color scheme -->
+    <style name="Cirrus" />
+    <style name="Cirrus.Accent" />
+    <style name="Cirrus.Accent.Cirrus">
+        <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_cirrus</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_cirrus</item>
+    </style>
+    <style name="Cirrus.Accent.Breeze">
+        <item name="cirrusAccent">@color/cirrus_accent_breeze</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_breeze</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_breeze</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_breeze</item>
+    </style>
+    <style name="Cirrus.Accent.Sunset">
+        <item name="cirrusAccent">@color/cirrus_accent_sunset</item>
+        <item name="cirrusOnAccent">@color/white</item>
+        <item name="android:colorAccent">@color/cirrus_accent_sunset</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_sunset</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_sunset</item>
+    </style>
+    <style name="Cirrus.Accent.Dusk">
+        <item name="cirrusAccent">@color/cirrus_accent_dusk</item>
+        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="android:colorAccent">@color/cirrus_accent_dusk</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_dusk</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_dusk</item>
+    </style>
+    <style name="Cirrus.Accent.Ocean">
+        <item name="cirrusAccent">@color/cirrus_accent_ocean</item>
+        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="android:colorAccent">@color/cirrus_accent_ocean</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_ocean</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_ocean</item>
+    </style>
+    <style name="Cirrus.Accent.Meadow">
+        <item name="cirrusAccent">@color/cirrus_accent_meadow</item>
+        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="android:colorAccent">@color/cirrus_accent_meadow</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_meadow</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_meadow</item>
+    </style>
+    <style name="Cirrus.Accent.Blossom">
+        <item name="cirrusAccent">@color/cirrus_accent_blossom</item>
+        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="android:colorAccent">@color/cirrus_accent_blossom</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_blossom</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_blossom</item>
+    </style>
+    <style name="Cirrus.Accent.Amber">
+        <item name="cirrusAccent">@color/cirrus_accent_amber</item>
+        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="android:colorAccent">@color/cirrus_accent_amber</item>
+        <item name="playbackProgressPrimaryColor">@color/cirrus_accent_amber</item>
+        <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_amber</item>
+    </style>
+
+    <!-- The home screen keeps room for the side rail -->
+    <style name="Cirrus.WithRail">
+        <item name="browsePaddingStart">@dimen/cirrus_content_start</item>
+        <item name="browsePaddingEnd">@dimen/cirrus_content_end</item>
+        <item name="browseRowsMarginTop">@dimen/cirrus_page_top</item>
+    </style>
+
+    <!-- Text -->
+    <style name="TextAppearance.Leanback" parent="TextAppearance.LeanbackBase">
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+    <style name="TextAppearance.Leanback.Header" parent="TextAppearance.Leanback">
+        <item name="android:textSize">@dimen/lb_browse_header_text_size</item>
+        <item name="android:textColor">@color/lb_browse_header_color</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="TextAppearance.Leanback.Title" parent="TextAppearance.Leanback">
+        <item name="android:textSize">@dimen/lb_browse_title_text_size</item>
+        <item name="android:textColor">@color/lb_browse_title_color</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+    <style name="TextAppearance.Leanback.ImageCardView.Title">
+        <item name="android:textColor">@color/lb_basic_card_title_text_color</item>
+        <item name="android:textSize">@dimen/lb_basic_card_title_text_size</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.Leanback.DetailsDescriptionTitle">
+        <item name="android:textSize">@dimen/lb_details_description_title_text_size</item>
+        <item name="android:textColor">@color/lb_details_description_color</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+    <style name="TextAppearance.Leanback.PlaybackControlsTime">
+        <item name="android:textSize">@dimen/lb_playback_controls_time_text_size</item>
+        <item name="android:textColor">@color/lb_playback_controls_time_text_color</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="Widget.Leanback.ImageCardView.InfoAreaStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="layout_viewType">info</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:background">@color/cirrus_clear</item>
+    </style>
+    <!-- Lists of the dialogs -->
+    <style name="PreferenceFragmentList.Leanback">
+        <item name="android:paddingStart">@dimen/cirrus_panel_padding</item>
+        <item name="android:paddingEnd">@dimen/cirrus_panel_padding</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">24dp</item>
+        <item name="android:clipToPadding">false</item>
+    </style>
+</resources>

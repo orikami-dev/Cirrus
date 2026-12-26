@@ -1,0 +1,51 @@
+// Cirrus: the TV edition of SmartTube with the Breeze interface.
+// Everything specific to it lives in this file and in src/stcirrus, so upstream changes merge without conflicts.
+// The few lines changed in the upstream sources are listed in src/stcirrus/UPSTREAM-TOUCHPOINTS.md.
+
+android {
+    productFlavors {
+        stcirrus {
+            applicationId "dev.orikami.cirrus"
+            // Our own version, not the SmartTube one: major * 1000 + minor * 10 + fix
+            versionName "1.0"
+            versionCode 1000
+            minSdkVersion 23 // colors that depend on the theme are theme attributes, also used in color state lists
+            targetSdkVersion project.properties.compileSdkVersion
+            // Library modules only know the upstream flavors. F-Droid is the one without the SmartTube self-updater.
+            matchingFallbacks = ['stfdroid']
+            // Shown in « About »
+            buildConfigField "String", "SMARTTUBE_VERSION", "\"${android.defaultConfig.versionName}\""
+        }
+    }
+
+    applicationVariants.all { variant ->
+        if (variant.productFlavors[-1].name != 'stcirrus') {
+            return
+        }
+
+        variant.outputs.all { output ->
+            def arch = output.getFilter("ABI") ?: "universal"
+            output.outputFileName = new File(sprintf("Cirrus_%s_%s.apk", [variant.versionName, arch]))
+        }
+    }
+
+    testOptions.unitTests.all {
+        // Robolectric renders the real screens (native graphics)
+        maxHeapSize = "2g"
+        forkEvery = 1 // upstream has many singletons: each class starts afresh
+        maxParallelForks = 3
+        systemProperty 'robolectric.graphicsMode', 'NATIVE'
+        systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
+        systemProperty 'robolectric.createActivityContexts', 'true'
+        // Folder with the Android runtime of Robolectric, when Maven Central can't be reached from the tests
+        if (System.getenv('ROBOLECTRIC_DEPS')) {
+            systemProperty 'robolectric.offline', 'true'
+            systemProperty 'robolectric.dependency.dir', System.getenv('ROBOLECTRIC_DEPS')
+        }
+        systemProperty 'cirrus.previews', "${buildDir}/cirrus-previews"
+    }
+}
+
+dependencies {
+    testStcirrusImplementation 'org.robolectric:robolectric:4.12.2'
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The color schemes of upstream become the themes of the Breeze interface. Order: MainUIData#initColorSchemes -->
+    <string name="color_scheme_teal">Cirrus</string>
+    <string name="color_scheme_dark_grey">Breeze</string>
+    <string name="color_scheme_red">Sunset</string>
+    <string name="color_scheme_dark_grey_oled">Dusk</string>
+    <string name="color_scheme_teal_oled">Ocean</string>
+    <string name="color_scheme_dark_grey_monochrome">Meadow</string>
+    <string name="color_scheme_dark_blue">Blossom</string>
+    <string name="color_scheme_dark_blue_oled">Amber</string>
+</resources>

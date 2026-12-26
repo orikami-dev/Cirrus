@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same ids as leanback-preference. The panel is as high as the rail of the home screen. -->
+<androidx.leanback.preference.LeanbackSettingsRootView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_dialog_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <dev.orikami.cirrus.ui.DialogPanel
+        android:id="@+id/settings_preference_fragment_container"
+        android:layout_width="@dimen/lb_settings_pane_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="@dimen/cirrus_panel_margin"
+        android:layout_marginStart="@dimen/cirrus_panel_margin"
+        android:layout_marginBottom="28dp" />
+</androidx.leanback.preference.LeanbackSettingsRootView>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cirrus_home">Accueil</string>
+    <string name="cirrus_subscriptions">Abonnements</string>
+    <string name="cirrus_explore">Explorer</string>
+    <string name="cirrus_live">En direct</string>
+    <string name="cirrus_library">Bibliothèque</string>
+    <string name="cirrus_search">Recherche</string>
+    <string name="cirrus_settings">Paramètres</string>
+    <string name="cirrus_account">Comptes</string>
+    <string name="cirrus_sign_in">Se connecter</string>
+    <string name="cirrus_continue_watching">Reprendre</string>
+    <string name="cirrus_welcome_title">Bienvenue dans Cirrus</string>
+    <string name="cirrus_welcome_text">Connectez-vous pour retrouver vos abonnements, votre historique et vos playlists. Vous pouvez aussi explorer sans compte.</string>
+    <string name="cirrus_error_title">Rien à afficher ici</string>
+    <string name="cirrus_error_text">Cette page n\'a pas pu se charger. Vérifiez la connexion, puis réessayez.</string>
+    <string name="cirrus_empty_text">Cette page est vide pour le moment.</string>
+    <string name="cirrus_sign_in_title">Connectez-vous pour voir cette page</string>
+    <string name="cirrus_locked_title">Ce compte est verrouillé</string>
+    <string name="cirrus_retry">Réessayer</string>
+    <string name="cirrus_open">Ouvrir</string>
+    <string name="cirrus_about">À propos</string>
+
+    <string name="cirrus_about_accounts">Se connecter, changer de profil, protéger un compte par un mot de passe.</string>
+    <string name="cirrus_about_remote">Envoyer des vidéos depuis l\'app YouTube d\'un téléphone.</string>
+    <string name="cirrus_about_language">Langue de l\'app, pays des suggestions.</string>
+    <string name="cirrus_about_general">Rubriques du menu, historique, lecture en arrière-plan, économiseur d\'écran, réseau.</string>
+    <string name="cirrus_about_ui">Thème, taille des vignettes, aperçus animés, page de démarrage.</string>
+    <string name="cirrus_about_player">Boutons, qualité, mémoire tampon, vitesse, fin des vidéos.</string>
+    <string name="cirrus_about_afr">Accorde la fréquence de l\'écran à la vidéo, pour des mouvements fluides.</string>
+    <string name="cirrus_about_subtitles">Langue, style, taille et position des sous-titres.</string>
+    <string name="cirrus_about_search">Suggestions, historique et clavier de la page de recherche.</string>
+    <string name="cirrus_about_sponsorblock">Passe les séquences sponsorisées, les intros et les génériques.</string>
+    <string name="cirrus_about_dearrow">Remplace les titres et les images racoleurs.</string>
+    <string name="cirrus_about_backup">Enregistre les réglages et les comptes, et les restaure.</string>
+    <string name="cirrus_about_about">Version, licences et crédits.</string>
+
+    <string name="cirrus_about_version">Cirrus %1$s, construit sur SmartTube %2$s</string>
+    <string name="cirrus_about_credits">Crédits</string>
+    <string name="cirrus_about_credits_text">Cirrus, par Orikami. Le moteur de lecture, les réglages et l\'accès à YouTube viennent de SmartTube, de Yuriy Liskov (licence MIT). Cirrus n\'est affilié ni à SmartTube, ni à YouTube, ni à Google.\n\nPolice Inter de Rasmus Andersson (SIL Open Font License 1.1). Icônes Material de Google (licence Apache 2.0).\n\nSponsorBlock et DeArrow d\'Ajay Ramachandran.</string>
+    <string name="cirrus_about_license">Licence de SmartTube</string>
+    <string name="cirrus_about_privacy">Vie privée</string>
+    <string name="cirrus_about_privacy_text">Cirrus n\'a ni publicité, ni pistage, ni accès au microphone. L\'app ne parle qu\'à YouTube et aux services que vous activez (SponsorBlock, DeArrow, Return YouTube Dislike).</string>
+</resources>

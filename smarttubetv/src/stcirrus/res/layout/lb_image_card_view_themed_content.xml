@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.orikami.cirrus.ui.CardText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/content_text"
+    android:alpha="0.65"
+    android:includeFontPadding="false"
+    style="?attr/imageCardViewContentStyle" />

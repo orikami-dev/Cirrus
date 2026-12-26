@@ -23,6 +23,8 @@ public class GridFragmentHelper {
     private static final Map<Integer, Float> sMaxColsNum = new HashMap<>();
     private static final Runnable sInvalidate = GridFragmentHelper::invalidate;
     private static final int MIN_ADAPTER_SIZE = 6;
+    /** Part of the screen width that stays empty on both sides of a grid. Cirrus has a side rail and changes it. */
+    public static float sSideSpace = 0.1f;
 
     private static void invalidate() {
         sCardDimensPx.clear();
@@ -82,7 +84,7 @@ public class GridFragmentHelper {
         float cardSpacingPx = res.getDimensionPixelSize(R.dimen.grid_item_horizontal_spacing);
 
         // Get into consideration space from grid sides
-        return (displayWidthPx - displayWidthPx * 0.1f * uiScale) / (cardWidthPx + cardSpacingPx);
+        return (displayWidthPx - displayWidthPx * sSideSpace * uiScale) / (cardWidthPx + cardSpacingPx);
     }
 
     public static Pair<Integer, Integer> getCardDimensPx(Context context, int cardWidthResId, int cardHeightResId, float cardScale) {

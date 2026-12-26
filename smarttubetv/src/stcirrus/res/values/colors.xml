@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night tokens shared with Breeze and Atoll -->
+    <color name="cirrus_bg">#08090D</color>
+    <color name="cirrus_card">#14161D</color>
+    <color name="cirrus_fill">#1F222B</color>
+    <color name="cirrus_fill_high">#2A2D37</color>
+    <color name="cirrus_label">#F5F6FA</color>
+    <color name="cirrus_label_soft">#D9DBE3</color>
+    <color name="cirrus_secondary">#9A9DAB</color>
+    <color name="cirrus_separator">#262A35</color>
+    <color name="cirrus_glass_line">#3A3E4A</color>
+    <color name="cirrus_clear">#00000000</color>
+    <color name="cirrus_on">#34C759</color>
+
+    <!-- Accent of each theme -->
+    <color name="cirrus_accent_cirrus">#6F86FF</color>
+    <color name="cirrus_accent_breeze">#FF2E7E</color>
+    <color name="cirrus_accent_sunset">#FF5A40</color>
+    <color name="cirrus_accent_dusk">#A993F5</color>
+    <color name="cirrus_accent_ocean">#7A9DE8</color>
+    <color name="cirrus_accent_meadow">#8DC26A</color>
+    <color name="cirrus_accent_blossom">#F28DAB</color>
+    <color name="cirrus_accent_amber">#E8B931</color>
+
+    <!-- Upstream and Leanback colors -->
+    <color name="shelf_background">@color/cirrus_bg</color>
+    <color name="shelf_background_dark">@color/cirrus_bg</color>
+    <color name="card_default_text">@color/cirrus_label_soft</color>
+    <color name="card_selected_text_grey">#FFFFFF</color>
+    <color name="orb_color">@color/cirrus_fill</color>
+    <color name="orb_bright_color">@color/cirrus_fill_high</color>
+    <color name="orb_icon_color">@color/cirrus_label</color>
+    <color name="lb_basic_card_bg_color">@color/cirrus_clear</color>
+    <color name="lb_basic_card_info_bg_color">@color/cirrus_clear</color>
+    <color name="lb_basic_card_title_text_color">@color/cirrus_label</color>
+    <color name="lb_basic_card_content_text_color">@color/cirrus_label</color>
+    <color name="lb_browse_header_color">@color/cirrus_label</color>
+    <color name="lb_browse_header_description_color">@color/cirrus_secondary</color>
+    <color name="lb_browse_title_color">@color/cirrus_label</color>
+    <color name="lb_default_brand_color">@color/cirrus_card</color>
+    <color name="lb_default_brand_color_dark">@color/cirrus_bg</color>
+    <color name="lb_default_search_color">@color/cirrus_fill</color>
+    <color name="lb_details_description_color">@color/cirrus_label</color>
+    <color name="lb_details_description_body_color">@color/cirrus_label_soft</color>
+    <color name="lb_error_message">@color/cirrus_secondary</color>
+    <color name="lb_guidedactions_background">@color/cirrus_card</color>
+    <color name="lb_guidedactions_background_dark">@color/cirrus_card</color>
+    <color name="lb_guidedactions_item_unselected_text_color">@color/cirrus_label</color>
+    <color name="lb_playback_controls_time_text_color">@color/cirrus_label_soft</color>
+    <color name="lb_search_bar_hint">@color/cirrus_secondary</color>
+    <color name="lb_search_bar_text">@color/cirrus_label</color>
+    <color name="lb_search_plate_hint_text_color">@color/cirrus_secondary</color>
+    <color name="lb_playback_background_progress_color">#3AFFFFFF</color>
+    <color name="lb_playback_secondary_progress_color">#5CFFFFFF</color>
+
+    <!-- Dialogs -->
+    <color name="cirrus_green">#34C759</color>
+    <color name="lb_preference_decor_list_background">@color/cirrus_clear</color>
+    <color name="lb_preference_item_primary_text_color_default">@color/cirrus_label</color>
+    <color name="lb_preference_item_secondary_text_color_default">@color/cirrus_secondary</color>
+    <color name="comments_bg">@color/cirrus_fill</color>
+    <color name="comments_bg_pressed">@color/cirrus_fill_high</color>
+</resources>
