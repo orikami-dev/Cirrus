@@ -11,6 +11,7 @@ import android.widget.RadioButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
@@ -27,7 +28,7 @@ import dev.orikami.cirrus.ui.Ui;
  * Lays the accent of the chosen color scheme over the theme of every activity: upstream only gives a theme to some of
  * them. A new choice is shown at once, on the screens that are already there too: upstream asks to restart the app.
  */
-final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.ActivityLifecycleCallbacks, OnDataChange {
+public final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.ActivityLifecycleCallbacks, OnDataChange {
     /** Same order as the color schemes of MainUIData. */
     private static final int[] ACCENTS = {
             R.style.Cirrus_Accent_Cirrus,
@@ -39,6 +40,16 @@ final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.Acti
             R.style.Cirrus_Accent_Blossom,
             R.style.Cirrus_Accent_Amber
     };
+    private static final int[] COLORS = {
+            R.color.cirrus_accent_cirrus,
+            R.color.cirrus_accent_breeze,
+            R.color.cirrus_accent_sunset,
+            R.color.cirrus_accent_dusk,
+            R.color.cirrus_accent_ocean,
+            R.color.cirrus_accent_meadow,
+            R.color.cirrus_accent_blossom,
+            R.color.cirrus_accent_amber
+    };
     private final Set<Activity> mActivities = Collections.newSetFromMap(new WeakHashMap<>());
     private final MainUIData mData;
     private int mStyle;
@@ -46,6 +57,11 @@ final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.Acti
     CirrusTheme(Context context) {
         mData = MainUIData.instance(context);
         mData.setOnChange(this);
+    }
+
+    /** Accent of a color scheme, by its place in MainUIData. */
+    public static int getAccent(Context context, int index) {
+        return ContextCompat.getColor(context, COLORS[index >= 0 && index < COLORS.length ? index : 0]);
     }
 
     /** After the theme of the activity, before its views. */

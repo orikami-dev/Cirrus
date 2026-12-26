@@ -17,6 +17,16 @@ import java.util.List;
 import java.util.Set;
 
 public class AppDialogPresenter extends BasePresenter<AppDialogView> {
+    /** MOD: Cirrus shows the settings in its own page, without a window */
+    public interface DialogHost {
+        /** @return false to open the window as usual */
+        boolean onShow(List<OptionCategory> categories, CharSequence title, boolean isExpandable, List<Runnable> onFinish);
+        void onClose();
+        void onGoBack();
+    }
+
+    @SuppressLint("StaticFieldLeak")
+    private static DialogHost sHost; // MOD: Cirrus
     @SuppressLint("StaticFieldLeak")
     private static AppDialogPresenter sInstance;
     private final Handler mHandler;
@@ -52,6 +62,15 @@ public class AppDialogPresenter extends BasePresenter<AppDialogView> {
         sInstance.setContext(context);
 
         return sInstance;
+    }
+
+    /** MOD: Cirrus. Set while the page of the settings is on screen */
+    public static void setHost(DialogHost host) {
+        sHost = host;
+    }
+
+    public static DialogHost getHost() {
+        return sHost;
     }
 
     /**
@@ -124,7 +143,15 @@ public class AppDialogPresenter extends BasePresenter<AppDialogView> {
     public void showDialog(CharSequence dialogTitle, Runnable onFinish) {
         mTitle = dialogTitle;
         mOnFinish.add(onFinish);
-        
+
+        // MOD: Cirrus
+        if (sHost != null && getView() == null && !mIsTransparent && !mIsOverlay
+                && sHost.onShow(mCategories, mTitle, mIsExpandable, new ArrayList<>(mOnFinish))) {
+            Utils.runMyCallbacks(mOnStart);
+            clear();
+            return;
+        }
+
         backupData(); // overlapped dialog fix
         resetData(); // prepare to new call
 
@@ -140,12 +167,16 @@ public class AppDialogPresenter extends BasePresenter<AppDialogView> {
     public void closeDialog() {
         if (getView() != null) {
             getView().finish();
+        } else if (sHost != null) { // MOD: Cirrus
+            sHost.onClose();
         }
     }
 
     public void goBack() {
         if (getView() != null) {
             getView().goBack();
+        } else if (sHost != null) { // MOD: Cirrus
+            sHost.onGoBack();
         }
     }
 

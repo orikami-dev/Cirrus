@@ -501,6 +501,10 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
         Page page = mHub != null ? mHub : Page.of(mSection);
 
+        if (mFragment instanceof SettingsFragment && ((SettingsFragment) mFragment).onBackPressed()) {
+            return true;
+        }
+
         if (!mRail.hasFocus()) {
             if (mHub == null && page.isHub()) {
                 openHub(page, true);

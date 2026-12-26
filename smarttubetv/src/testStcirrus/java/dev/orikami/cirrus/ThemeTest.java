@@ -50,15 +50,9 @@ public class ThemeTest extends BrowsePreview {
     @Test
     public void alreadyOpenScreens() throws Exception {
         start();
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT);
-        for (int i = 0; i < 6; i++) {
-            Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_DOWN);
-        }
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN,
-                KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_DOWN);
         mFragment.showProgressBar(false);
         Preview.idle(500);
-        Preview.shoot(mActivity, "theme-0-settings");
+        Preview.shoot(mActivity, "theme-0-home");
 
         MainUISettingsPresenter.instance(mActivity).show();
         AppDialogActivity dialog = Robolectric.buildActivity(AppDialogActivity.class).setup().get();
@@ -66,7 +60,7 @@ public class ThemeTest extends BrowsePreview {
         Preview.press(dialog, KeyEvent.KEYCODE_DPAD_DOWN);
         Preview.press(dialog, KeyEvent.KEYCODE_DPAD_CENTER);
         Preview.idle(1000);
-        Preview.shoot(dialog, "theme-1-list", "theme-0-settings");
+        Preview.shoot(dialog, "theme-1-list", "theme-0-home");
 
         Preview.press(dialog, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_CENTER);
         Preview.idle(1000);

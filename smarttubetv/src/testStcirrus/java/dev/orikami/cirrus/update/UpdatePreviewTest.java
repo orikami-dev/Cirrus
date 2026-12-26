@@ -15,7 +15,6 @@ import android.widget.TextView;
 
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AppUpdatePresenter;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivity;
 
 import org.junit.After;
 import org.junit.Before;
@@ -301,39 +300,25 @@ public class UpdatePreviewTest extends BrowsePreview {
         press(KeyEvent.KEYCODE_BACK); // later
         mUpdates.setAutomatic(false);
 
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT);
-        for (int i = 0; i < 6; i++) {
-            Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_DOWN);
-        }
         mHome.windowFocusChanged(true);
-        Preview.shoot(mActivity, "update-3-dot");
-        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_CENTER);
-        for (int i = 0; i < 14; i++) {
-            Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_DOWN);
-        }
+        openFromMenu("Paramètres");
         mFragment = (CirrusBrowseFragment) mActivity.getSupportFragmentManager().getFragments().get(0);
         mFragment.showProgressBar(false);
-        Preview.idle(500);
-        assertEquals("Cirrus 9.0 est disponible.", ((TextView) mActivity.findViewById(R.id.cirrus_settings_text)).getText().toString());
+        goTo("À propos");
+        Preview.shoot(mActivity, "update-3-dot");
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_RIGHT);
+        assertEquals("Cirrus 9.0 est disponible", focusedName().split(",")[0]);
         Preview.shoot(mActivity, "update-10-settings");
 
         Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_CENTER);
-        mHome.pause();
-        ActivityController<AppDialogActivity> about = Robolectric.buildActivity(AppDialogActivity.class).setup();
         Preview.idle(1_000);
-        Preview.shoot(about.get().getWindow(), "update-11-about", "update-10-settings");
-        Preview.press(about.get(), KeyEvent.KEYCODE_DPAD_CENTER);
-        Preview.idle(1_000);
-        UpdateWindow window = (UpdateWindow) about.get().getSupportFragmentManager().findFragmentByTag(UpdateWindow.TAG);
-        assertNotNull(window);
-        Preview.shoot(window.getDialog().getWindow(), "update-12-about-found", "update-11-about");
-        Preview.press(window.getDialog().getWindow(), KeyEvent.KEYCODE_BACK);
+        assertNotNull(window());
+        Preview.shoot(window().getDialog().getWindow(), "update-12-about-found", "update-10-settings");
+        press(KeyEvent.KEYCODE_BACK);
 
         assertFalse(mUpdates.isAutomatic());
-        Preview.press(about.get(), KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_CENTER);
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_CENTER);
         assertTrue(mUpdates.isAutomatic());
-        about.pause().stop().destroy();
-        mHome.resume();
     }
 
     @Test

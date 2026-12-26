@@ -95,4 +95,8 @@
     <dimen name="lb_guidedactions_item_bottom_padding">17dp</dimen>
     <dimen name="lb_guidedactions_list_vertical_spacing">12dp</dimen>
     <dimen name="lb_guidedactions_list_padding_end">40dp</dimen>
+    <!-- Lines of the settings and of the windows of options -->
+    <dimen name="cirrus_line_height">52dp</dimen>
+    <dimen name="cirrus_settings_list">232dp</dimen>
+    <dimen name="cirrus_settings_end">32dp</dimen>
 </resources>

@@ -12,17 +12,19 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsItem;
-
 import dev.orikami.cirrus.ui.Ui;
 
-/** Category of settings: colored icon and name. Filled when it is the selected one, outlined when it has the focus. */
-class SettingsRow extends LinearLayout {
+/** Category of settings: colored icon and name. Filled with the accent when it has the focus, with a grey when its page is shown. */
+class SettingsRow extends LinearLayout implements Ui.Accented {
     private static final int RADIUS_DP = 16;
+    private static final float FOCUS_SCALE = 1.04f;
+    private static final int FOCUS_MS = 120;
     private final ImageView mIcon;
     private final TextView mTitle;
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF mBox = new RectF();
+    private int mColor;
+    private boolean mHasDot;
 
     SettingsRow(Context context) {
         super(context);
@@ -37,12 +39,12 @@ class SettingsRow extends LinearLayout {
         Ui.plainFocus(this);
 
         mIcon = new ImageView(context);
-        int iconPadding = Ui.dp(context, 6.5f);
+        int iconPadding = Ui.dp(context, 6);
         mIcon.setPadding(iconPadding, iconPadding, iconPadding, iconPadding);
         mIcon.setImageTintList(ColorStateList.valueOf(Ui.WHITE));
-        addView(mIcon, new LayoutParams(Ui.dp(context, 34), Ui.dp(context, 34)));
+        addView(mIcon, new LayoutParams(Ui.dp(context, 32), Ui.dp(context, 32)));
 
-        mTitle = Ui.text(context, 15.5f, Ui.SEMIBOLD, Ui.LABEL);
+        mTitle = Ui.text(context, 15, Ui.SEMIBOLD, Ui.LABEL);
         mTitle.setSingleLine(true);
         mTitle.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams titleParams = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
@@ -50,12 +52,26 @@ class SettingsRow extends LinearLayout {
         addView(mTitle, titleParams);
     }
 
-    void bind(SettingsItem item) {
-        SettingsCategory category = SettingsCategory.of(item.imageResId);
+    void bind(SettingsCategory category, boolean hasDot) {
+        mColor = category.color;
         mIcon.setImageResource(category.iconRes);
-        mIcon.setBackground(Ui.shape(category.color, Ui.dpf(getContext(), 10)));
-        mTitle.setText(item.title);
-        setContentDescription(item.title);
+        mTitle.setText(category.titleRes);
+        setContentDescription(mTitle.getText());
+        mHasDot = hasDot;
+        updateColors();
+    }
+
+    private void updateColors() {
+        mIcon.setBackground(Ui.shape(isFocused() ? 0x40FFFFFF : mColor, Ui.dpf(getContext(), 9)));
+        int color = isFocused() ? Ui.onAccent() : Ui.LABEL;
+        mTitle.setTextColor(color);
+        mIcon.setImageTintList(ColorStateList.valueOf(isFocused() ? color : Ui.WHITE));
+        invalidate();
+    }
+
+    @Override
+    public void onAccentChanged() {
+        updateColors();
     }
 
     @Override
@@ -64,7 +80,9 @@ class SettingsRow extends LinearLayout {
         // The end of a long name scrolls
         mTitle.setEllipsize(gainFocus ? TextUtils.TruncateAt.MARQUEE : TextUtils.TruncateAt.END);
         mTitle.setSelected(gainFocus);
-        invalidate();
+        float scale = gainFocus ? FOCUS_SCALE : 1;
+        animate().scaleX(scale).scaleY(scale).setDuration(FOCUS_MS).start();
+        updateColors();
     }
 
     @Override
@@ -75,22 +93,21 @@ class SettingsRow extends LinearLayout {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        if (!isFocused() && !isActivated()) {
-            return;
+        float dot = Ui.dpf(getContext(), 4);
+        float end = getWidth() - dot * 4;
+
+        if (isFocused() || isActivated()) {
+            float radius = Ui.dpf(getContext(), RADIUS_DP);
+            mPaint.setStyle(Paint.Style.FILL);
+            mPaint.setColor(isFocused() ? Ui.accent() : Ui.FILL);
+            mBox.set(0, 0, getWidth(), getHeight());
+            canvas.drawRoundRect(mBox, radius, radius, mPaint);
         }
 
-        float radius = Ui.dpf(getContext(), RADIUS_DP);
-        float line = Ui.dpf(getContext(), 2.5f);
-        mBox.set(line / 2, line / 2, getWidth() - line / 2, getHeight() - line / 2);
-        mPaint.setStyle(Paint.Style.FILL);
-        mPaint.setColor(isFocused() ? Ui.FILL_HIGH : Ui.FILL);
-        canvas.drawRoundRect(mBox, radius, radius, mPaint);
-
-        if (isFocused()) {
-            mPaint.setStyle(Paint.Style.STROKE);
-            mPaint.setStrokeWidth(line);
-            mPaint.setColor(Ui.accent());
-            canvas.drawRoundRect(mBox, radius, radius, mPaint);
+        if (mHasDot) { // an update is waiting
+            mPaint.setStyle(Paint.Style.FILL);
+            mPaint.setColor(isFocused() ? Ui.onAccent() : Ui.accent());
+            canvas.drawCircle(end, getHeight() / 2f, dot, mPaint);
         }
     }
 }
