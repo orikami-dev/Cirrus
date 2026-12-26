@@ -59,9 +59,9 @@ final class SettingView extends LinearLayout {
 
         LinearLayout texts = new LinearLayout(context);
         texts.setOrientation(VERTICAL);
-        mTitle = Ui.text(context, 15, Ui.MEDIUM, Ui.LABEL);
+        mTitle = Ui.text(context, 15, Ui.MEDIUM, Ui.label());
         texts.addView(mTitle);
-        mSummary = Ui.text(context, 12.5f, Ui.REGULAR, Ui.SECONDARY);
+        mSummary = Ui.text(context, 12.5f, Ui.REGULAR, Ui.secondary());
         mSummary.setMaxLines(2);
         mSummary.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams summaryParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
@@ -69,7 +69,7 @@ final class SettingView extends LinearLayout {
         texts.addView(mSummary, summaryParams);
         addView(texts, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
 
-        mValue = Ui.text(context, 13.5f, Ui.REGULAR, Ui.SECONDARY);
+        mValue = Ui.text(context, 13.5f, Ui.REGULAR, Ui.secondary());
         mValue.setEllipsize(TextUtils.TruncateAt.END);
         mValue.setMaxWidth(Ui.dp(context, 240));
         LayoutParams valueParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
@@ -107,7 +107,7 @@ final class SettingView extends LinearLayout {
         mTitle.setText(setting.title);
         mTitle.setMaxLines(isText ? Integer.MAX_VALUE : 2);
         mTitle.setEllipsize(isText ? null : TextUtils.TruncateAt.END);
-        mTitle.setTextColor(isText ? Ui.LABEL_SOFT : Ui.LABEL);
+        mTitle.setTextColor(isText ? Ui.labelSoft() : Ui.label());
         mTitle.setLineSpacing(Ui.dpf(getContext(), isText ? 4 : 1), 1);
         setText(mSummary, setting.summary);
         setText(mValue, value);
@@ -155,21 +155,21 @@ final class SettingView extends LinearLayout {
         mPath.rewind();
         mPath.addRoundRect(mBox, new float[]{top, top, top, top, bottom, bottom, bottom, bottom}, Path.Direction.CW);
         mPaint.setStyle(Paint.Style.FILL);
-        mPaint.setColor(Ui.CARD);
+        mPaint.setColor(Ui.card());
         canvas.drawPath(mPath, mPaint);
 
         if (isFocused()) {
             float line = Ui.dpf(getContext(), 2.5f);
             float focusRadius = Ui.dpf(getContext(), FOCUS_RADIUS_DP);
             mBox.inset(line / 2, line / 2);
-            mPaint.setColor(Ui.FILL_HIGH);
+            mPaint.setColor(Ui.fillHigh());
             canvas.drawRoundRect(mBox, focusRadius, focusRadius, mPaint);
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(line);
             mPaint.setColor(Ui.accent());
             canvas.drawRoundRect(mBox, focusRadius, focusRadius, mPaint);
         } else if (!mSetting.isLast) {
-            mPaint.setColor(Ui.SEPARATOR);
+            mPaint.setColor(Ui.separator());
             canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth() - getPaddingRight(), getHeight(), mPaint);
         }
     }

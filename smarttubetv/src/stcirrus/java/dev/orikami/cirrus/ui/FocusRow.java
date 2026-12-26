@@ -42,7 +42,7 @@ public class FocusRow extends LinearLayout {
             float line = Ui.dpf(getContext(), 2.5f);
             mBox.set(line / 2, line / 2, getWidth() - line / 2, getHeight() - line / 2);
             mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setColor(Ui.FILL_HIGH);
+            mPaint.setColor(Ui.fillHigh());
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(line);
@@ -50,7 +50,7 @@ public class FocusRow extends LinearLayout {
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
         } else if (!(getBackground() instanceof GradientDrawable) && !isLast()) {
             mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setColor(Ui.SEPARATOR);
+            mPaint.setColor(Ui.separator());
             canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth() - getPaddingRight(), getHeight(), mPaint);
         }
     }

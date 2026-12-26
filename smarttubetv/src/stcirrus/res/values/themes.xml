@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="NewApi">
+    <!-- Greys of the theme, from the page to the text -->
+    <attr name="cirrusBg" format="color|reference" />
+    <attr name="cirrusCard" format="color|reference" />
+    <attr name="cirrusFill" format="color|reference" />
+    <attr name="cirrusFillHigh" format="color|reference" />
+    <attr name="cirrusLabel" format="color|reference" />
+    <attr name="cirrusLabelSoft" format="color|reference" />
+    <attr name="cirrusSecondary" format="color|reference" />
+    <attr name="cirrusSeparator" format="color|reference" />
+    <attr name="cirrusGlassLine" format="color|reference" />
     <attr name="cirrusAccent" format="color|reference" />
     <!-- Text and icons put on the accent -->
     <attr name="cirrusOnAccent" format="color|reference" />
@@ -38,13 +48,13 @@
     </style>
 
     <!--
-    One look for every color scheme: the night tokens. The schemes only differ by their accent, which
-    CirrusTheme lays over each activity (see the Cirrus.Accent styles below), so that the activities
-    that upstream leaves on their manifest theme follow the scheme too.
+    One look for every color scheme: only the colors differ. CirrusTheme lays them over each activity (see the
+    Cirrus.Palette styles below), so that the activities that upstream leaves on their manifest theme follow
+    the scheme too.
     -->
     <style name="App.Theme.Leanback.Player" parent="Theme.Leanback">
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="shelfBackground">?attr/cirrusBg</item>
         <item name="browsePaddingStart">@dimen/cirrus_player_side</item>
         <item name="browsePaddingEnd">@dimen/cirrus_player_side</item>
         <item name="detailsDescriptionTitleStyle">@style/Cirrus.Player.Title</item>
@@ -61,6 +71,15 @@
         <!-- Fix 'screen off' mode on some devices? -->
         <item name="android:windowOverscan">true</item>
         <item name="android:windowContentOverlay">@null</item>
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
@@ -73,12 +92,12 @@
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
     <style name="App.Theme.Leanback.Browse" parent="Theme.Leanback.Browse">
-        <item name="android:windowBackground">@color/cirrus_bg</item>
-        <item name="brandColor">@color/cirrus_bg</item>
-        <item name="brandAccentColor">@color/cirrus_fill</item>
+        <item name="android:windowBackground">?attr/cirrusBg</item>
+        <item name="brandColor">?attr/cirrusBg</item>
+        <item name="brandAccentColor">?attr/cirrusFill</item>
         <item name="appLogo">@null</item>
         <item name="headersVerticalGridStyle">@style/BrowseHeaderStyle</item>
-        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="shelfBackground">?attr/cirrusBg</item>
         <item name="cardDefaultBackground">@color/cirrus_clear</item>
         <item name="cardSelectedBackground">@color/cirrus_clear</item>
         <item name="cardProgressStyle">@style/Cirrus.CardProgress</item>
@@ -90,6 +109,15 @@
         <!-- Fix 'screen off' mode on some devices? -->
         <item name="android:windowOverscan">true</item>
         <item name="android:windowContentOverlay">@null</item>
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
@@ -102,17 +130,26 @@
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
     <style name="App.Theme.Leanback.GuidedStep" parent="Theme.Leanback.GuidedStep">
-        <item name="android:windowBackground">@color/cirrus_bg</item>
-        <item name="guidedStepBackground">@color/cirrus_bg</item>
-        <item name="guidedActionsBackground">@color/cirrus_bg</item>
-        <item name="guidedActionsBackgroundDark">@color/cirrus_bg</item>
+        <item name="android:windowBackground">?attr/cirrusBg</item>
+        <item name="guidedStepBackground">?attr/cirrusBg</item>
+        <item name="guidedActionsBackground">?attr/cirrusBg</item>
+        <item name="guidedActionsBackgroundDark">?attr/cirrusBg</item>
         <item name="guidanceTitleStyle">@style/Cirrus.Guidance.Title</item>
         <item name="guidanceDescriptionStyle">@style/Cirrus.Guidance.Description</item>
         <item name="guidanceBreadcrumbStyle">@style/Cirrus.Guidance.Breadcrumb</item>
         <item name="guidedActionItemContainerStyle">@style/Cirrus.Guidance.Action</item>
         <item name="guidedActionItemTitleStyle">@style/Cirrus.Guidance.ActionTitle</item>
         <item name="guidedActionItemDescriptionStyle">@style/Cirrus.Guidance.ActionDescription</item>
-        <item name="shelfBackground">@color/cirrus_bg</item>
+        <item name="shelfBackground">?attr/cirrusBg</item>
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
@@ -129,8 +166,17 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
-        <item name="android:colorPrimary">@color/cirrus_card</item>
-        <item name="defaultBrandColor">@color/cirrus_card</item>
+        <item name="android:colorPrimary">?attr/cirrusCard</item>
+        <item name="defaultBrandColor">?attr/cirrusCard</item>
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
@@ -165,7 +211,7 @@
     <!-- Player: weights of Inter, set on the views since the font of the theme wins over the text appearances -->
     <style name="Cirrus.Player.Title" parent="Widget.Leanback.DetailsDescriptionTitleStyle">
         <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="android:textColor">@color/cirrus_label</item>
+        <item name="android:textColor">?attr/cirrusLabel</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
     <style name="Cirrus.Player.Subtitle" parent="Widget.Leanback.DetailsDescriptionSubtitleStyle">
@@ -174,7 +220,7 @@
     </style>
     <style name="Cirrus.Player.Time" parent="Widget.Leanback.PlaybackControlsTimeStyle">
         <item name="android:fontFamily">@font/inter_semibold</item>
-        <item name="android:textColor">@color/cirrus_label_soft</item>
+        <item name="android:textColor">?attr/cirrusLabelSoft</item>
         <item name="android:includeFontPadding">false</item>
     </style>
     <style name="Cirrus.Player" />
@@ -183,19 +229,19 @@
     <style name="Cirrus.Guidance" />
     <style name="Cirrus.Guidance.Title" parent="Widget.Leanback.GuidanceTitleStyle">
         <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="android:textColor">@color/cirrus_label</item>
+        <item name="android:textColor">?attr/cirrusLabel</item>
         <item name="android:textSize">32sp</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
     <style name="Cirrus.Guidance.Description" parent="Widget.Leanback.GuidanceDescriptionStyle">
         <item name="android:fontFamily">@font/inter_medium</item>
-        <item name="android:textColor">@color/cirrus_secondary</item>
+        <item name="android:textColor">?attr/cirrusSecondary</item>
         <item name="android:textSize">15sp</item>
         <item name="android:layout_marginTop">6dp</item>
     </style>
     <style name="Cirrus.Guidance.Breadcrumb" parent="Widget.Leanback.GuidanceBreadcrumbStyle">
         <item name="android:fontFamily">@font/inter_semibold</item>
-        <item name="android:textColor">@color/cirrus_secondary</item>
+        <item name="android:textColor">?attr/cirrusSecondary</item>
         <item name="android:textSize">15sp</item>
     </style>
     <style name="Cirrus.Guidance.Action" parent="Widget.Leanback.GuidedActionItemContainerStyle">
@@ -210,61 +256,133 @@
         <item name="android:fontFamily">@font/inter_medium</item>
     </style>
 
-    <!-- Accent overlays, one per color scheme -->
+    <!-- One palette per color scheme, laid over the theme of each activity by CirrusTheme: the night values of the design charter -->
     <style name="Cirrus" />
-    <style name="Cirrus.Accent" />
-    <style name="Cirrus.Accent.Cirrus">
+    <style name="Cirrus.Palette" />
+    <style name="Cirrus.Palette.Cirrus">
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_cirrus</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_cirrus</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_cirrus</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_cirrus</item>
     </style>
-    <style name="Cirrus.Accent.Breeze">
+    <style name="Cirrus.Palette.Breeze">
+        <item name="cirrusBg">@color/cirrus_bg</item>
+        <item name="cirrusCard">@color/cirrus_card</item>
+        <item name="cirrusFill">@color/cirrus_fill</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high</item>
+        <item name="cirrusLabel">@color/cirrus_label</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary</item>
+        <item name="cirrusSeparator">@color/cirrus_separator</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line</item>
         <item name="cirrusAccent">@color/cirrus_accent_breeze</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_breeze</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_breeze</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_breeze</item>
     </style>
-    <style name="Cirrus.Accent.Sunset">
+    <style name="Cirrus.Palette.Sunset">
+        <item name="cirrusBg">@color/cirrus_bg_sunset</item>
+        <item name="cirrusCard">@color/cirrus_card_sunset</item>
+        <item name="cirrusFill">@color/cirrus_fill_sunset</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_sunset</item>
+        <item name="cirrusLabel">@color/cirrus_label_sunset</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_sunset</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_sunset</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_sunset</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_sunset</item>
         <item name="cirrusAccent">@color/cirrus_accent_sunset</item>
         <item name="cirrusOnAccent">@color/white</item>
         <item name="android:colorAccent">@color/cirrus_accent_sunset</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_sunset</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_sunset</item>
     </style>
-    <style name="Cirrus.Accent.Dusk">
+    <style name="Cirrus.Palette.Dusk">
+        <item name="cirrusBg">@color/cirrus_bg_dusk</item>
+        <item name="cirrusCard">@color/cirrus_card_dusk</item>
+        <item name="cirrusFill">@color/cirrus_fill_dusk</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_dusk</item>
+        <item name="cirrusLabel">@color/cirrus_label_dusk</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_dusk</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_dusk</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_dusk</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_dusk</item>
         <item name="cirrusAccent">@color/cirrus_accent_dusk</item>
-        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="cirrusOnAccent">@android:color/black</item>
         <item name="android:colorAccent">@color/cirrus_accent_dusk</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_dusk</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_dusk</item>
     </style>
-    <style name="Cirrus.Accent.Ocean">
+    <style name="Cirrus.Palette.Ocean">
+        <item name="cirrusBg">@color/cirrus_bg_ocean</item>
+        <item name="cirrusCard">@color/cirrus_card_ocean</item>
+        <item name="cirrusFill">@color/cirrus_fill_ocean</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_ocean</item>
+        <item name="cirrusLabel">@color/cirrus_label_ocean</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_ocean</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_ocean</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_ocean</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_ocean</item>
         <item name="cirrusAccent">@color/cirrus_accent_ocean</item>
-        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="cirrusOnAccent">@android:color/black</item>
         <item name="android:colorAccent">@color/cirrus_accent_ocean</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_ocean</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_ocean</item>
     </style>
-    <style name="Cirrus.Accent.Meadow">
+    <style name="Cirrus.Palette.Meadow">
+        <item name="cirrusBg">@color/cirrus_bg_meadow</item>
+        <item name="cirrusCard">@color/cirrus_card_meadow</item>
+        <item name="cirrusFill">@color/cirrus_fill_meadow</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_meadow</item>
+        <item name="cirrusLabel">@color/cirrus_label_meadow</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_meadow</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_meadow</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_meadow</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_meadow</item>
         <item name="cirrusAccent">@color/cirrus_accent_meadow</item>
-        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="cirrusOnAccent">@android:color/black</item>
         <item name="android:colorAccent">@color/cirrus_accent_meadow</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_meadow</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_meadow</item>
     </style>
-    <style name="Cirrus.Accent.Blossom">
+    <style name="Cirrus.Palette.Blossom">
+        <item name="cirrusBg">@color/cirrus_bg_blossom</item>
+        <item name="cirrusCard">@color/cirrus_card_blossom</item>
+        <item name="cirrusFill">@color/cirrus_fill_blossom</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_blossom</item>
+        <item name="cirrusLabel">@color/cirrus_label_blossom</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_blossom</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_blossom</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_blossom</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_blossom</item>
         <item name="cirrusAccent">@color/cirrus_accent_blossom</item>
-        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="cirrusOnAccent">@android:color/black</item>
         <item name="android:colorAccent">@color/cirrus_accent_blossom</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_blossom</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_blossom</item>
     </style>
-    <style name="Cirrus.Accent.Amber">
+    <style name="Cirrus.Palette.Amber">
+        <item name="cirrusBg">@color/cirrus_bg_amber</item>
+        <item name="cirrusCard">@color/cirrus_card_amber</item>
+        <item name="cirrusFill">@color/cirrus_fill_amber</item>
+        <item name="cirrusFillHigh">@color/cirrus_fill_high_amber</item>
+        <item name="cirrusLabel">@color/cirrus_label_amber</item>
+        <item name="cirrusLabelSoft">@color/cirrus_label_soft_amber</item>
+        <item name="cirrusSecondary">@color/cirrus_secondary_amber</item>
+        <item name="cirrusSeparator">@color/cirrus_separator_amber</item>
+        <item name="cirrusGlassLine">@color/cirrus_glass_line_amber</item>
         <item name="cirrusAccent">@color/cirrus_accent_amber</item>
-        <item name="cirrusOnAccent">@color/cirrus_bg</item>
+        <item name="cirrusOnAccent">@android:color/black</item>
         <item name="android:colorAccent">@color/cirrus_accent_amber</item>
         <item name="playbackProgressPrimaryColor">@color/cirrus_accent_amber</item>
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_amber</item>

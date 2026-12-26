@@ -25,7 +25,7 @@
             android:layout_width="21dp"
             android:layout_height="21dp"
             android:layout_marginEnd="15dp"
-            android:tint="@color/cirrus_label_soft" />
+            android:tint="?attr/cirrusLabelSoft" />
     </FrameLayout>
 
     <TextView

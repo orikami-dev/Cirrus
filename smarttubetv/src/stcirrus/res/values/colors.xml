@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Night tokens shared with Breeze and Atoll -->
+    <!-- Greys of the first two themes. The interface reads those of the current theme: ?attr/cirrusBg... -->
     <color name="cirrus_bg">#08090D</color>
     <color name="cirrus_card">#14161D</color>
     <color name="cirrus_fill">#1F222B</color>
-    <color name="cirrus_fill_high">#2A2D37</color>
+    <color name="cirrus_fill_high">#2A2E39</color>
     <color name="cirrus_label">#F5F6FA</color>
     <color name="cirrus_label_soft">#D9DBE3</color>
     <color name="cirrus_secondary">#9A9DAB</color>

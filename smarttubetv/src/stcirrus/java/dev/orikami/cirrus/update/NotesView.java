@@ -57,7 +57,7 @@ public class NotesView extends ScrollView {
         float width = Ui.dpf(getContext(), BAR_DP);
         float height = (float) getHeight() * getHeight() / getChildAt(0).getHeight();
         float top = getScrollY() + (getHeight() - height) * getScrollY() / getRange();
-        mPaint.setColor(isFocused() ? Ui.accent() : Ui.GLASS_LINE);
+        mPaint.setColor(isFocused() ? Ui.accent() : Ui.glassLine());
         canvas.drawRoundRect(getWidth() - width, top, getWidth(), top + height, width / 2, width / 2, mPaint);
     }
 }

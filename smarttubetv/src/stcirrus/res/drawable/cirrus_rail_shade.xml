@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the open menu: the page is hidden on a quarter of the screen, then comes back -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:right="720dp">
+        <shape><solid android:color="@color/cirrus_page_shade" /></shape>
+    </item>
+    <item android:left="240dp">
+        <shape>
+            <gradient android:angle="0" android:endColor="@color/cirrus_page_clear" android:startColor="@color/cirrus_page_shade" />
+        </shape>
+    </item>
+</layer-list>

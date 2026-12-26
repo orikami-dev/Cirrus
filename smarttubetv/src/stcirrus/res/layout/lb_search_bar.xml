@@ -31,7 +31,7 @@ fill them). Cirrus doesn't use the microphone: the voice button is there for the
             android:layout_marginStart="20dp"
             android:importantForAccessibility="no"
             android:src="@drawable/cirrus_ic_search"
-            android:tint="@color/cirrus_secondary" />
+            android:tint="?attr/cirrusSecondary" />
 
         <ImageView
             android:id="@+id/lb_search_bar_badge"

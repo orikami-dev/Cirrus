@@ -3,7 +3,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <solid android:color="@color/cirrus_fill_high" />
+            <solid android:color="?attr/cirrusFillHigh" />
             <corners android:radius="14dp" />
             <stroke android:width="2.5dp" android:color="?attr/cirrusAccent" />
         </shape>

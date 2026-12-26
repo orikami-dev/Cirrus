@@ -210,9 +210,9 @@ public class UpdateWindow extends DialogFragment implements Updates.Listener {
         float radius = Ui.dpf(button.getContext(), 22);
         StateListDrawable background = new StateListDrawable();
         background.addState(new int[]{android.R.attr.state_focused}, Ui.shape(Ui.accent(), radius));
-        background.addState(new int[]{}, Ui.shape(Ui.FILL_HIGH, radius));
+        background.addState(new int[]{}, Ui.shape(Ui.fillHigh(), radius));
         button.setBackground(background);
-        button.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(), Ui.LABEL}));
+        button.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(), Ui.label()}));
         button.setText(textRes);
         button.setOnClickListener(v -> action.run());
         Ui.plainFocus(button);

@@ -8,7 +8,7 @@
     <path
         android:pathData="M15,5l-7,7l7,7"
         android:strokeWidth="2.6"
-        android:strokeColor="@color/cirrus_secondary"
+        android:strokeColor="?attr/cirrusSecondary"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

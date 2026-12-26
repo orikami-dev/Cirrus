@@ -15,15 +15,6 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /** Visual tokens of the interface shared with Breeze and Atoll: colors, Inter font, round shapes. */
 public final class Ui {
-    public static final int BG = 0xFF08090D;
-    public static final int CARD = 0xFF14161D;
-    public static final int FILL = 0xFF1F222B;
-    public static final int FILL_HIGH = 0xFF2A2D37;
-    public static final int LABEL = 0xFFF5F6FA;
-    public static final int LABEL_SOFT = 0xFFD9DBE3;
-    public static final int SECONDARY = 0xFF9A9DAB;
-    public static final int SEPARATOR = 0xFF262A35;
-    public static final int GLASS_LINE = 0xFF3A3E4A;
     public static final int WHITE = 0xFFFFFFFF;
 
     public static final int REGULAR = R.font.inter_regular;
@@ -31,12 +22,21 @@ public final class Ui {
     public static final int SEMIBOLD = R.font.inter_semibold;
     public static final int BOLD = R.font.inter_bold;
 
+    private static int sBg = 0xFF08090D;
+    private static int sCard = 0xFF14161D;
+    private static int sFill = 0xFF1F222B;
+    private static int sFillHigh = 0xFF2A2E39;
+    private static int sLabel = 0xFFF5F6FA;
+    private static int sLabelSoft = 0xFFD9DBE3;
+    private static int sSecondary = 0xFF9A9DAB;
+    private static int sSeparator = 0xFF262A35;
+    private static int sGlassLine = 0xFF3A3E4A;
     private static int sAccent = 0xFF6F86FF;
     private static int sOnAccent = WHITE;
 
-    /** View that keeps something made with the accent, not only drawn with it. */
-    public interface Accented {
-        void onAccentChanged();
+    /** View that keeps something made with the colors of the theme, not only drawn with them. */
+    public interface Themed {
+        void onThemeChanged();
     }
 
     private Ui() {
@@ -54,17 +54,69 @@ public final class Ui {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
-    /** Accent of the current theme. Read it when drawing: it changes while the views are there. */
+    // Colors of the current theme. Read them when drawing: they change while the views are there.
+
+    /** Page. */
+    public static int bg() {
+        return sBg;
+    }
+
+    /** Group of lines. */
+    public static int card() {
+        return sCard;
+    }
+
+    /** Button at rest. */
+    public static int fill() {
+        return sFill;
+    }
+
+    /** Line with the focus. */
+    public static int fillHigh() {
+        return sFillHigh;
+    }
+
+    public static int label() {
+        return sLabel;
+    }
+
+    /** Between the first and the second text: over a picture, or for a longer text. */
+    public static int labelSoft() {
+        return sLabelSoft;
+    }
+
+    public static int secondary() {
+        return sSecondary;
+    }
+
+    public static int separator() {
+        return sSeparator;
+    }
+
+    /** Edge of what floats over the page. */
+    public static int glassLine() {
+        return sGlassLine;
+    }
+
     public static int accent() {
         return sAccent;
     }
 
-    /** Color of the text and icons put on the accent. */
+    /** Text and icons put on the accent. */
     public static int onAccent() {
         return sOnAccent;
     }
 
-    public static void readAccent(Context context) {
+    public static void readTheme(Context context) {
+        sBg = themeColor(context, R.attr.cirrusBg, sBg);
+        sCard = themeColor(context, R.attr.cirrusCard, sCard);
+        sFill = themeColor(context, R.attr.cirrusFill, sFill);
+        sFillHigh = themeColor(context, R.attr.cirrusFillHigh, sFillHigh);
+        sLabel = themeColor(context, R.attr.cirrusLabel, sLabel);
+        sLabelSoft = themeColor(context, R.attr.cirrusLabelSoft, sLabelSoft);
+        sSecondary = themeColor(context, R.attr.cirrusSecondary, sSecondary);
+        sSeparator = themeColor(context, R.attr.cirrusSeparator, sSeparator);
+        sGlassLine = themeColor(context, R.attr.cirrusGlassLine, sGlassLine);
         sAccent = themeColor(context, R.attr.cirrusAccent, sAccent);
         sOnAccent = themeColor(context, R.attr.cirrusOnAccent, sOnAccent);
     }

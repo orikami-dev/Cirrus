@@ -31,7 +31,7 @@
         android:visibility="gone" />
 
     <!-- The cards that scroll to the left disappear behind the rail -->
-    <View
+    <dev.orikami.cirrus.ui.Shade
         android:layout_width="116dp"
         android:layout_height="match_parent"
         android:background="@drawable/cirrus_left_fade" />
@@ -54,7 +54,7 @@
             android:includeFontPadding="false"
             android:letterSpacing="-0.03"
             android:maxLines="1"
-            android:textColor="@color/cirrus_label"
+            android:textColor="?attr/cirrusLabel"
             android:textSize="30sp" />
 
         <TextClock
@@ -66,16 +66,16 @@
             android:format12Hour="h:mm"
             android:format24Hour="HH:mm"
             android:includeFontPadding="false"
-            android:textColor="#C9CBD4"
+            android:textColor="?attr/cirrusLabelSoft"
             android:textSize="15sp" />
     </FrameLayout>
 
-    <View
+    <dev.orikami.cirrus.ui.Shade
         android:id="@+id/cirrus_scrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:alpha="0"
-        android:background="#A608090D" />
+        android:background="@drawable/cirrus_rail_shade" />
 
     <dev.orikami.cirrus.home.RailView
         android:id="@+id/cirrus_rail"

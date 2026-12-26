@@ -45,17 +45,17 @@ class FeatureCard extends FrameLayout {
         mRing = new FocusRing(context, getResources().getDimension(R.dimen.cirrus_card_radius));
 
         RoundedFrame frame = new RoundedFrame(context);
-        frame.setBackgroundColor(Ui.CARD);
+        frame.setBackgroundColor(Ui.card());
         addView(frame, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         mPicture = new ImageView(context);
         mPicture.setScaleType(ImageView.ScaleType.CENTER_CROP);
         mPicture.setForeground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
-                new int[]{0xE608090D, 0x9908090D, 0x0008090D, 0x0008090D}));
+                new int[]{Ui.alpha(Ui.bg(), 0xE6), Ui.alpha(Ui.bg(), 0x99), Ui.alpha(Ui.bg(), 0), Ui.alpha(Ui.bg(), 0)}));
         frame.addView(mPicture, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         int padding = Ui.dp(context, PADDING_DP);
-        mSubtitle = Ui.text(context, 13, Ui.MEDIUM, Ui.LABEL_SOFT);
+        mSubtitle = Ui.text(context, 13, Ui.MEDIUM, Ui.labelSoft());
         mSubtitle.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams subtitleParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
         subtitleParams.setMargins(padding, 0, padding + Ui.dp(context, 58), padding);
@@ -72,7 +72,7 @@ class FeatureCard extends FrameLayout {
         mBadge = new CardBadge(context);
         mBadge.setTextSize(11);
         mBadge.setTypeface(Ui.font(context, Ui.SEMIBOLD));
-        mBadge.setTextColor(Ui.LABEL);
+        mBadge.setTextColor(Ui.label());
         mBadge.setIncludeFontPadding(false);
         mBadge.setPadding(Ui.dp(context, 7), Ui.dp(context, 3), Ui.dp(context, 7), Ui.dp(context, 3));
         LayoutParams badgeParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END);

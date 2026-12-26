@@ -19,7 +19,7 @@ import dev.orikami.cirrus.ui.Ui;
  * Showcase of the home page: the chosen video, large, above the rows. It changes only when the focus rests on a video,
  * and nothing plays by itself.
  */
-public class HeroView extends FrameLayout implements Ui.Accented {
+public class HeroView extends FrameLayout implements Ui.Themed {
     private static final int REST_MS = 300;
     private static final int TEXT_MS = 160;
     private static final int PICTURE_WIDTH_DP = 660;
@@ -56,14 +56,14 @@ public class HeroView extends FrameLayout implements Ui.Accented {
         mLabel.setPadding(overhang, 0, 0, 0);
         mTexts.addView(mLabel);
 
-        mTitle = Ui.text(context, 30, Ui.BOLD, Ui.LABEL);
+        mTitle = Ui.text(context, 30, Ui.BOLD, Ui.label());
         mTitle.setLetterSpacing(-0.025f);
         mTitle.setMaxLines(2);
         mTitle.setEllipsize(TextUtils.TruncateAt.END);
         mTitle.setPadding(overhang, Ui.dp(context, 7), 0, Ui.dp(context, 9));
         mTexts.addView(mTitle);
 
-        mSubtitle = Ui.text(context, 14.5f, Ui.MEDIUM, Ui.LABEL_SOFT);
+        mSubtitle = Ui.text(context, 14.5f, Ui.MEDIUM, Ui.labelSoft());
         mSubtitle.setEllipsize(TextUtils.TruncateAt.END);
         mSubtitle.setPadding(overhang, 0, 0, 0);
         mTexts.addView(mSubtitle);
@@ -112,7 +112,7 @@ public class HeroView extends FrameLayout implements Ui.Accented {
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
         mLabel.setTextColor(Ui.accent());
     }
 

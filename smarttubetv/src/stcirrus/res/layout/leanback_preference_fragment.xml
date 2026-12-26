@@ -27,7 +27,7 @@
             android:letterSpacing="-0.02"
             android:maxLines="2"
             android:singleLine="false"
-            android:textColor="@color/cirrus_label"
+            android:textColor="?attr/cirrusLabel"
             android:textSize="24sp" />
     </FrameLayout>
 </LinearLayout>

@@ -141,7 +141,8 @@ class HeroPicture extends View {
     /** Cut to the size of the view, then covered by the color of the page on the left, at the bottom and a little at the top. */
     private static final class Melt extends BitmapTransformation {
         private static final String ID = "dev.orikami.cirrus.home.HeroPicture.Melt.1";
-        private static final int CLEAR = Ui.BG & 0x00FFFFFF;
+        private final int mPage = Ui.bg();
+        private final int mClear = Ui.alpha(mPage, 0);
 
         @Override
         protected Bitmap transform(@NonNull BitmapPool pool, @NonNull Bitmap source, int width, int height) {
@@ -155,24 +156,24 @@ class HeroPicture extends View {
 
             Paint paint = new Paint();
             paint.setShader(new LinearGradient(0, 0, width * 0.62f, 0,
-                    new int[]{Ui.BG, Ui.alpha(Ui.BG, 0xD0), Ui.alpha(Ui.BG, 0x60), CLEAR}, new float[]{0, 0.3f, 0.65f, 1}, Shader.TileMode.CLAMP));
+                    new int[]{mPage, Ui.alpha(mPage, 0xD0), Ui.alpha(mPage, 0x60), mClear}, new float[]{0, 0.3f, 0.65f, 1}, Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, width, height, paint);
             paint.setShader(new LinearGradient(0, height * 0.35f, 0, height,
-                    new int[]{CLEAR, Ui.alpha(Ui.BG, 0x90), Ui.BG}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
+                    new int[]{mClear, Ui.alpha(mPage, 0x90), mPage}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, width, height, paint);
-            paint.setShader(new LinearGradient(0, 0, 0, height * 0.3f, Ui.alpha(Ui.BG, 0x70), CLEAR, Shader.TileMode.CLAMP)); // under the clock
+            paint.setShader(new LinearGradient(0, 0, 0, height * 0.3f, Ui.alpha(mPage, 0x70), mClear, Shader.TileMode.CLAMP)); // under the clock
             canvas.drawRect(0, 0, width, height, paint);
             return result;
         }
 
         @Override
         public void updateDiskCacheKey(@NonNull MessageDigest messageDigest) {
-            messageDigest.update(ID.getBytes(CHARSET));
+            messageDigest.update((ID + mPage).getBytes(CHARSET));
         }
 
         @Override
         public boolean equals(Object other) {
-            return other instanceof Melt;
+            return other instanceof Melt && ((Melt) other).mPage == mPage;
         }
 
         @Override

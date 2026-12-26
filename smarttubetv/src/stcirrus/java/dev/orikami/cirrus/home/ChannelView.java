@@ -17,7 +17,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import dev.orikami.cirrus.ui.Ui;
 
 /** A channel in the strip: its round picture, a dot when it has something new, and its name. */
-class ChannelView extends FrameLayout implements StripView.Cell, Ui.Accented {
+class ChannelView extends FrameLayout implements StripView.Cell, Ui.Themed {
     static final int PICTURE_DP = 52;
     private static final int WIDTH_DP = 74;
     private static final float ZOOM = 1.08f;
@@ -33,10 +33,10 @@ class ChannelView extends FrameLayout implements StripView.Cell, Ui.Accented {
         super(context);
 
         mPicture = new ImageView(context);
-        mPicture.setBackground(Ui.shape(Ui.FILL, Ui.dpf(context, PICTURE_DP / 2f)));
+        mPicture.setBackground(Ui.shape(Ui.fill(), Ui.dpf(context, PICTURE_DP / 2f)));
         addView(mPicture, new LayoutParams(Ui.dp(context, PICTURE_DP), Ui.dp(context, PICTURE_DP), Gravity.TOP | Gravity.CENTER_HORIZONTAL));
 
-        mName = Ui.text(context, 11, Ui.SEMIBOLD, Ui.SECONDARY);
+        mName = Ui.text(context, 11, Ui.SEMIBOLD, Ui.secondary());
         mName.setGravity(Gravity.CENTER_HORIZONTAL);
         mName.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams nameParams = new LayoutParams(Ui.dp(context, WIDTH_DP), LayoutParams.WRAP_CONTENT, Gravity.TOP);
@@ -84,11 +84,11 @@ class ChannelView extends FrameLayout implements StripView.Cell, Ui.Accented {
     }
 
     private void updateName() {
-        mName.setTextColor(isFocused() || mIsCurrent ? Ui.LABEL : Ui.SECONDARY);
+        mName.setTextColor(isFocused() || mIsCurrent ? Ui.label() : Ui.secondary());
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
         invalidate();
     }
 
@@ -111,7 +111,7 @@ class ChannelView extends FrameLayout implements StripView.Cell, Ui.Accented {
         if (mHasNew) {
             float offset = radius * 0.72f;
             mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setColor(Ui.BG);
+            mPaint.setColor(Ui.bg());
             canvas.drawCircle(x + offset, y - offset, Ui.dpf(getContext(), 7), mPaint);
             mPaint.setColor(Ui.accent());
             canvas.drawCircle(x + offset, y - offset, Ui.dpf(getContext(), 4.5f), mPaint);

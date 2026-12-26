@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Night greys of the design charter, one set per theme. Those of the first two themes, Cirrus and Breeze, are in colors.xml.
+They are resources, not values written in the styles: upstream reads the background of a page by its resource.
+-->
+<resources>
+    <!-- Sunset -->
+    <color name="cirrus_bg_sunset">#181314</color>
+    <color name="cirrus_card_sunset">#231C1E</color>
+    <color name="cirrus_fill_sunset">#302729</color>
+    <color name="cirrus_fill_high_sunset">#403639</color>
+    <color name="cirrus_label_sunset">#F4EEEF</color>
+    <color name="cirrus_label_soft_sunset">#DAD4D5</color>
+    <color name="cirrus_secondary_sunset">#AF9EA2</color>
+    <color name="cirrus_separator_sunset">#403639</color>
+    <color name="cirrus_glass_line_sunset">#4E4548</color>
+
+    <!-- Dusk -->
+    <color name="cirrus_bg_dusk">#101012</color>
+    <color name="cirrus_card_dusk">#19191C</color>
+    <color name="cirrus_fill_dusk">#242428</color>
+    <color name="cirrus_fill_high_dusk">#333338</color>
+    <color name="cirrus_label_dusk">#F4F1EA</color>
+    <color name="cirrus_label_soft_dusk">#D9D6D0</color>
+    <color name="cirrus_secondary_dusk">#A9A6A0</color>
+    <color name="cirrus_separator_dusk">#333338</color>
+    <color name="cirrus_glass_line_dusk">#424246</color>
+
+    <!-- Ocean -->
+    <color name="cirrus_bg_ocean">#141519</color>
+    <color name="cirrus_card_ocean">#1D1F25</color>
+    <color name="cirrus_fill_ocean">#292B33</color>
+    <color name="cirrus_fill_high_ocean">#383A43</color>
+    <color name="cirrus_label_ocean">#EFF1F5</color>
+    <color name="cirrus_label_soft_ocean">#D5D7DB</color>
+    <color name="cirrus_secondary_ocean">#A2A5B3</color>
+    <color name="cirrus_separator_ocean">#383A43</color>
+    <color name="cirrus_glass_line_ocean">#474951</color>
+
+    <!-- Meadow -->
+    <color name="cirrus_bg_meadow">#141615</color>
+    <color name="cirrus_card_meadow">#1E2120</color>
+    <color name="cirrus_fill_meadow">#2A2D2C</color>
+    <color name="cirrus_fill_high_meadow">#393C3B</color>
+    <color name="cirrus_label_meadow">#F0F2F0</color>
+    <color name="cirrus_label_soft_meadow">#D6D8D6</color>
+    <color name="cirrus_secondary_meadow">#A4A9A6</color>
+    <color name="cirrus_separator_meadow">#393C3B</color>
+    <color name="cirrus_glass_line_meadow">#484B49</color>
+
+    <!-- Blossom -->
+    <color name="cirrus_bg_blossom">#181417</color>
+    <color name="cirrus_card_blossom">#231E22</color>
+    <color name="cirrus_fill_blossom">#2F2A2F</color>
+    <color name="cirrus_fill_high_blossom">#3F393F</color>
+    <color name="cirrus_label_blossom">#F4F0F3</color>
+    <color name="cirrus_label_soft_blossom">#DAD6D9</color>
+    <color name="cirrus_secondary_blossom">#AEA4AD</color>
+    <color name="cirrus_separator_blossom">#3F393F</color>
+    <color name="cirrus_glass_line_blossom">#4D484D</color>
+
+    <!-- Amber -->
+    <color name="cirrus_bg_amber">#181613</color>
+    <color name="cirrus_card_amber">#22201D</color>
+    <color name="cirrus_fill_amber">#2F2C28</color>
+    <color name="cirrus_fill_high_amber">#3F3C38</color>
+    <color name="cirrus_label_amber">#F4F2EE</color>
+    <color name="cirrus_label_soft_amber">#DAD8D4</color>
+    <color name="cirrus_secondary_amber">#ADA8A1</color>
+    <color name="cirrus_separator_amber">#3F3C38</color>
+    <color name="cirrus_glass_line_amber">#4D4B47</color>
+</resources>

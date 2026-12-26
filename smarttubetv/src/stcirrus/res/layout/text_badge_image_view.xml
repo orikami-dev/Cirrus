@@ -6,7 +6,7 @@
     <dev.orikami.cirrus.ui.RoundedFrame
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@color/cirrus_card">
+        android:background="?attr/cirrusCard">
 
         <ImageView
             android:id="@+id/main_image"
@@ -45,7 +45,7 @@
                 android:paddingTop="2.5dp"
                 android:paddingEnd="6dp"
                 android:paddingBottom="2.5dp"
-                android:textColor="@color/cirrus_label"
+                android:textColor="?attr/cirrusLabel"
                 android:textSize="@dimen/card_badge_text_size"
                 android:visibility="invisible" />
 

@@ -21,6 +21,6 @@
         android:layout_weight="1"
         android:fontFamily="@font/inter_regular"
         android:lineSpacingExtra="2dp"
-        android:textColor="@color/cirrus_label_soft"
+        android:textColor="?attr/cirrusLabelSoft"
         android:textSize="15sp" />
 </LinearLayout>

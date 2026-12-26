@@ -9,7 +9,7 @@
     </item>
     <item>
         <shape>
-            <solid android:color="@color/cirrus_fill" />
+            <solid android:color="?attr/cirrusFill" />
             <corners android:radius="20dp" />
         </shape>
     </item>

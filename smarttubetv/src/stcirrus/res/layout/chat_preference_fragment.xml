@@ -28,7 +28,7 @@
             android:letterSpacing="-0.02"
             android:maxLines="2"
             android:singleLine="false"
-            android:textColor="@color/cirrus_label"
+            android:textColor="?attr/cirrusLabel"
             android:textSize="24sp" />
     </FrameLayout>
 
@@ -46,10 +46,10 @@
         app:incomingBubblePaddingLeft="14sp"
         app:incomingBubblePaddingRight="14sp"
         app:incomingBubblePaddingTop="8sp"
-        app:incomingDefaultBubbleColor="@color/comments_bg"
-        app:incomingDefaultBubblePressedColor="@color/comments_bg_pressed"
-        app:incomingDefaultBubbleSelectedColor="@color/comments_bg_pressed"
-        app:incomingTextColor="@color/cirrus_label"
+        app:incomingDefaultBubbleColor="?attr/cirrusFill"
+        app:incomingDefaultBubblePressedColor="?attr/cirrusFillHigh"
+        app:incomingDefaultBubbleSelectedColor="?attr/cirrusFillHigh"
+        app:incomingTextColor="?attr/cirrusLabel"
         app:incomingTextSize="14sp"
         app:isMessageFocusable="true"
         app:showIncomingTime="false"

@@ -259,7 +259,7 @@ final class SettingsPane implements SettingsNavigator, DialogHost {
         }
 
         private TextView createTitle(Context context) {
-            TextView title = Ui.text(context, 24, Ui.BOLD, Ui.LABEL);
+            TextView title = Ui.text(context, 24, Ui.BOLD, Ui.label());
             title.setLetterSpacing(-0.02f);
             title.setGravity(Gravity.CENTER_VERTICAL);
             title.setEllipsize(TextUtils.TruncateAt.END);

@@ -44,7 +44,7 @@
                     android:fontFamily="@font/inter_bold"
                     android:letterSpacing="-0.02"
                     android:maxLines="1"
-                    android:textColor="@color/cirrus_label"
+                    android:textColor="?attr/cirrusLabel"
                     android:textSize="24sp" />
 
                 <TextView
@@ -54,7 +54,7 @@
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/inter_regular"
                     android:maxLines="1"
-                    android:textColor="@color/cirrus_secondary"
+                    android:textColor="?attr/cirrusSecondary"
                     android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
@@ -77,7 +77,7 @@
             android:layout_marginBottom="8dp"
             android:fontFamily="@font/inter_semibold"
             android:text="@string/cirrus_update_notes"
-            android:textColor="@color/cirrus_label"
+            android:textColor="?attr/cirrusLabel"
             android:textSize="15sp" />
 
         <dev.orikami.cirrus.update.NotesView
@@ -127,7 +127,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_medium"
                     android:maxLines="3"
-                    android:textColor="@color/cirrus_label_soft"
+                    android:textColor="?attr/cirrusLabelSoft"
                     android:textSize="13sp" />
 
                 <ProgressBar

@@ -4,19 +4,24 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.res.Resources;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.leanback.app.BackgroundManager;
 
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.common.DataChangeBase.OnDataChange;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.ui.common.LeanbackActivity;
 
 import java.util.Collections;
 import java.util.Set;
@@ -25,20 +30,20 @@ import java.util.WeakHashMap;
 import dev.orikami.cirrus.ui.Ui;
 
 /**
- * Lays the accent of the chosen color scheme over the theme of every activity: upstream only gives a theme to some of
+ * Lays the accent and the greys of the chosen color scheme over the theme of every activity: upstream only gives a theme to some of
  * them. A new choice is shown at once, on the screens that are already there too: upstream asks to restart the app.
  */
 public final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.ActivityLifecycleCallbacks, OnDataChange {
     /** Same order as the color schemes of MainUIData. */
-    private static final int[] ACCENTS = {
-            R.style.Cirrus_Accent_Cirrus,
-            R.style.Cirrus_Accent_Breeze,
-            R.style.Cirrus_Accent_Sunset,
-            R.style.Cirrus_Accent_Dusk,
-            R.style.Cirrus_Accent_Ocean,
-            R.style.Cirrus_Accent_Meadow,
-            R.style.Cirrus_Accent_Blossom,
-            R.style.Cirrus_Accent_Amber
+    private static final int[] PALETTES = {
+            R.style.Cirrus_Palette_Cirrus,
+            R.style.Cirrus_Palette_Breeze,
+            R.style.Cirrus_Palette_Sunset,
+            R.style.Cirrus_Palette_Dusk,
+            R.style.Cirrus_Palette_Ocean,
+            R.style.Cirrus_Palette_Meadow,
+            R.style.Cirrus_Palette_Blossom,
+            R.style.Cirrus_Palette_Amber
     };
     private static final int[] COLORS = {
             R.color.cirrus_accent_cirrus,
@@ -69,7 +74,7 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
     public void applyOverlay(@NonNull Activity activity) {
         mStyle = getStyle();
         lay(activity.getTheme());
-        Ui.readAccent(activity);
+        Ui.readTheme(activity);
         mActivities.add(activity);
     }
 
@@ -81,12 +86,14 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
         }
 
         mStyle = getStyle();
+        int[] from = getGreys();
         for (Activity activity : mActivities) {
             lay(activity.getTheme());
-            Ui.readAccent(activity);
+            Ui.readTheme(activity);
         }
         for (Activity activity : mActivities) {
-            refresh(activity.getWindow().getDecorView(), activity.getTheme());
+            refresh(getPageBackground(activity), from, getGreys());
+            refresh(activity.getWindow().getDecorView(), activity.getTheme(), from, getGreys());
         }
     }
 
@@ -103,18 +110,52 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
 
     private int getStyle() {
         int index = mData.getColorSchemes().indexOf(mData.getColorScheme());
-        return ACCENTS[index >= 0 && index < ACCENTS.length ? index : 0];
+        return PALETTES[index >= 0 && index < PALETTES.length ? index : 0];
     }
 
-    /** @param done theme that already has the new accent. The lists of the dialogs have their own. */
-    private void refresh(View view, Resources.Theme done) {
+    /** Those that the views keep: the page behind them, and their texts. */
+    private static int[] getGreys() {
+        return new int[]{Ui.bg(), Ui.label(), Ui.labelSoft(), Ui.secondary()};
+    }
+
+    private static int replace(int color, int[] from, int[] to) {
+        for (int i = 0; i < from.length; i++) {
+            if (color == from[i]) {
+                return to[i];
+            }
+        }
+        return color;
+    }
+
+    /** Drawn by Leanback, behind the views. */
+    @Nullable
+    private static Drawable getPageBackground(Activity activity) {
+        BackgroundManager manager = activity instanceof LeanbackActivity
+                ? ((LeanbackActivity) activity).getBackgroundManager().getBackgroundManager() : null;
+        return manager != null ? manager.getDrawable() : null;
+    }
+
+    private static void refresh(@Nullable Drawable background, int[] from, int[] to) {
+        if (background instanceof ColorDrawable) {
+            ColorDrawable plain = (ColorDrawable) background.mutate();
+            plain.setColor(replace(plain.getColor(), from, to));
+        }
+    }
+
+    /** @param done theme that already has the new colors. The lists of the dialogs have their own. */
+    private void refresh(View view, Resources.Theme done, int[] from, int[] to) {
         Resources.Theme theme = view.getContext().getTheme();
         if (theme != done) {
             lay(theme);
         }
 
-        if (view instanceof Ui.Accented) {
-            ((Ui.Accented) view).onAccentChanged();
+        refresh(view.getBackground(), from, to);
+        if (view instanceof TextView && !((TextView) view).getTextColors().isStateful()) {
+            TextView text = (TextView) view;
+            text.setTextColor(replace(text.getCurrentTextColor(), from, to));
+        }
+        if (view instanceof Ui.Themed) {
+            ((Ui.Themed) view).onThemeChanged();
         } else if (view instanceof RadioButton) {
             ((RadioButton) view).setButtonDrawable(R.drawable.cirrus_radio); // reads the accent when it is loaded
         }
@@ -123,7 +164,7 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
-                refresh(group.getChildAt(i), theme);
+                refresh(group.getChildAt(i), theme, from, to);
             }
         }
     }

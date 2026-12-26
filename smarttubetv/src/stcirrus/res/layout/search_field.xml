@@ -24,8 +24,8 @@
         android:paddingTop="0dp"
         android:paddingEnd="14dp"
         android:paddingBottom="0dp"
-        android:textColor="@color/cirrus_label"
-        android:textColorHint="@color/cirrus_secondary"
+        android:textColor="?attr/cirrusLabel"
+        android:textColorHint="?attr/cirrusSecondary"
         android:textCursorDrawable="@drawable/search_bar_cursor"
         android:textSize="14sp" />
 </LinearLayout>

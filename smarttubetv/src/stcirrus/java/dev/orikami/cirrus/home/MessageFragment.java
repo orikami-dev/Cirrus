@@ -79,7 +79,7 @@ public class MessageFragment extends Fragment {
         button.setText(hasAction ? mData.getActionText() : getString(R.string.cirrus_retry));
         button.setBackground(buttonBackground(accent));
         button.setTextColor(new ColorStateList(
-                new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(), Ui.LABEL}));
+                new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(), Ui.label()}));
         Ui.plainFocus(button);
         button.setOnClickListener(v -> {
             if (hasAction) {
@@ -97,7 +97,7 @@ public class MessageFragment extends Fragment {
         GradientDrawable focused = Ui.shape(accent, radius);
         StateListDrawable background = new StateListDrawable();
         background.addState(new int[]{android.R.attr.state_focused}, focused);
-        background.addState(new int[]{}, Ui.shape(Ui.FILL, radius));
+        background.addState(new int[]{}, Ui.shape(Ui.fill(), radius));
         return background;
     }
 }

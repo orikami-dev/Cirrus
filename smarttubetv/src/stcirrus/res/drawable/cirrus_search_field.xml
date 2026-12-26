@@ -2,16 +2,16 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <solid android:color="@color/cirrus_fill_high" />
+            <solid android:color="?attr/cirrusFillHigh" />
             <corners android:radius="26dp" />
             <stroke android:width="2.5dp" android:color="?attr/cirrusAccent" />
         </shape>
     </item>
     <item>
         <shape>
-            <solid android:color="@color/cirrus_fill" />
+            <solid android:color="?attr/cirrusFill" />
             <corners android:radius="26dp" />
-            <stroke android:width="1dp" android:color="@color/cirrus_glass_line" />
+            <stroke android:width="1dp" android:color="?attr/cirrusGlassLine" />
         </shape>
     </item>
 </selector>

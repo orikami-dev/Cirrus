@@ -7,7 +7,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.styled.CardProgressBar;
 
 /** The part of a video already watched, at the bottom of its card, in the accent of the theme. */
-public class WatchedBar extends CardProgressBar implements Ui.Accented {
+public class WatchedBar extends CardProgressBar implements Ui.Themed {
     private int mAccent = Ui.accent();
 
     public WatchedBar(Context context, AttributeSet attrs) {
@@ -15,7 +15,7 @@ public class WatchedBar extends CardProgressBar implements Ui.Accented {
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
         if (mAccent != Ui.accent()) {
             mAccent = Ui.accent();
             setProgressDrawable(getContext().getDrawable(R.drawable.cirrus_card_progress)); // reads the accent when it is loaded
@@ -26,6 +26,6 @@ public class WatchedBar extends CardProgressBar implements Ui.Accented {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        onAccentChanged();
+        onThemeChanged();
     }
 }

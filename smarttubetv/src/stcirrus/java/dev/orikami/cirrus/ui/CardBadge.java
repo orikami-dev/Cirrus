@@ -20,7 +20,7 @@ public class CardBadge extends TextView {
 
     @Override
     public void setBackgroundColor(int color) {
-        GradientDrawable pill = Ui.shape(color == BLACK ? Ui.alpha(Ui.BG, 0xCC) : LIVE, Ui.dpf(getContext(), 6));
+        GradientDrawable pill = Ui.shape(color == BLACK ? Ui.alpha(Ui.bg(), 0xCC) : LIVE, Ui.dpf(getContext(), 6));
         setBackground(pill);
     }
 }

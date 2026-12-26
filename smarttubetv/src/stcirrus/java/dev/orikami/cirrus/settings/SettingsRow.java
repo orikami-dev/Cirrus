@@ -15,7 +15,7 @@ import android.widget.TextView;
 import dev.orikami.cirrus.ui.Ui;
 
 /** Category of settings: colored icon and name. Filled with the accent when it has the focus, with a grey when its page is shown. */
-class SettingsRow extends LinearLayout implements Ui.Accented {
+class SettingsRow extends LinearLayout implements Ui.Themed {
     private static final int RADIUS_DP = 16;
     private static final float FOCUS_SCALE = 1.04f;
     private static final int FOCUS_MS = 120;
@@ -44,7 +44,7 @@ class SettingsRow extends LinearLayout implements Ui.Accented {
         mIcon.setImageTintList(ColorStateList.valueOf(Ui.WHITE));
         addView(mIcon, new LayoutParams(Ui.dp(context, 32), Ui.dp(context, 32)));
 
-        mTitle = Ui.text(context, 15, Ui.SEMIBOLD, Ui.LABEL);
+        mTitle = Ui.text(context, 15, Ui.SEMIBOLD, Ui.label());
         mTitle.setSingleLine(true);
         mTitle.setEllipsize(TextUtils.TruncateAt.END);
         LayoutParams titleParams = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
@@ -63,14 +63,14 @@ class SettingsRow extends LinearLayout implements Ui.Accented {
 
     private void updateColors() {
         mIcon.setBackground(Ui.shape(isFocused() ? 0x40FFFFFF : mColor, Ui.dpf(getContext(), 9)));
-        int color = isFocused() ? Ui.onAccent() : Ui.LABEL;
+        int color = isFocused() ? Ui.onAccent() : Ui.label();
         mTitle.setTextColor(color);
         mIcon.setImageTintList(ColorStateList.valueOf(isFocused() ? color : Ui.WHITE));
         invalidate();
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
         updateColors();
     }
 
@@ -99,7 +99,7 @@ class SettingsRow extends LinearLayout implements Ui.Accented {
         if (isFocused() || isActivated()) {
             float radius = Ui.dpf(getContext(), RADIUS_DP);
             mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setColor(isFocused() ? Ui.accent() : Ui.FILL);
+            mPaint.setColor(isFocused() ? Ui.accent() : Ui.fill());
             mBox.set(0, 0, getWidth(), getHeight());
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
         }

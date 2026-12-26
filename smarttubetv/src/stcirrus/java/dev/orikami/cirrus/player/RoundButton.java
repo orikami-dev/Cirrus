@@ -32,7 +32,7 @@ import dev.orikami.cirrus.ui.Ui;
  * Button of the player, as in Breeze: a light glass disc that turns white, grows and shows its name when focused.
  * Built from lb_control_button_secondary.xml, whose views are filled by ControlButtonPresenterSelector.
  */
-public class RoundButton extends FrameLayout implements Ui.Accented {
+public class RoundButton extends FrameLayout implements Ui.Themed {
     private static final int PLAY_DP = 54;
     private static final int SKIP_DP = 44;
     private static final int OTHER_DP = 40;
@@ -126,7 +126,7 @@ public class RoundButton extends FrameLayout implements Ui.Accented {
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
         update();
     }
 

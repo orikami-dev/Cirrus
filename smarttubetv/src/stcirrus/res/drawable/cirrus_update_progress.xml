@@ -3,7 +3,7 @@
     <item android:id="@android:id/background">
         <shape>
             <corners android:radius="2dp" />
-            <solid android:color="@color/cirrus_glass_line" />
+            <solid android:color="?attr/cirrusGlassLine" />
         </shape>
     </item>
     <item android:id="@android:id/progress">

@@ -34,7 +34,7 @@ import dev.orikami.cirrus.update.Updates;
  * The glass rail on the left. It is always laid out at its open width and only draws less of it when it is closed:
  * opening it never measures the page again, so it stays smooth on a slow TV.
  */
-public class RailView extends FrameLayout implements Ui.Accented {
+public class RailView extends FrameLayout implements Ui.Themed {
     interface Listener {
         void onRailClicked(Page page);
 
@@ -223,7 +223,8 @@ public class RailView extends FrameLayout implements Ui.Accented {
     }
 
     @Override
-    public void onAccentChanged() {
+    public void onThemeChanged() {
+        updateGlass(getHeight());
         updateColors();
     }
 
@@ -240,7 +241,12 @@ public class RailView extends FrameLayout implements Ui.Accented {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        mGlass.setShader(new LinearGradient(0, 0, 0, h * 0.45f, 0xF723262E, 0xF712141B, Shader.TileMode.CLAMP));
+        updateGlass(h);
+    }
+
+    private void updateGlass(int height) {
+        mGlass.setShader(new LinearGradient(0, 0, 0, Math.max(1, height * 0.45f),
+                Ui.alpha(Ui.fill(), 0xF7), Ui.alpha(Ui.card(), 0xF7), Shader.TileMode.CLAMP));
     }
 
     @Override
@@ -253,7 +259,7 @@ public class RailView extends FrameLayout implements Ui.Accented {
         canvas.drawRoundRect(mBox, radius, radius, mGlass);
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeWidth(line);
-        mPaint.setColor(0xFF4A4D57);
+        mPaint.setColor(Ui.glassLine());
         canvas.drawRoundRect(mBox, radius, radius, mPaint);
         mPaint.setStyle(Paint.Style.FILL);
 
@@ -293,7 +299,7 @@ public class RailView extends FrameLayout implements Ui.Accented {
             iconParams.leftMargin = iconLeft;
             addView(icon, iconParams);
 
-            label = Ui.text(context, 16.5f, Ui.SEMIBOLD, Ui.LABEL);
+            label = Ui.text(context, 16.5f, Ui.SEMIBOLD, Ui.label());
             label.setText(page.titleRes);
             label.setAlpha(0);
             LayoutParams labelParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL);
