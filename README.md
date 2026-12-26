@@ -6,7 +6,9 @@
 <p align="center">A calm, ad-free video app for Android TV.<br>by ORIKAMI</p>
 
 <p align="center">
-  📦 <b>The first release is coming soon</b>
+  <a href="https://github.com/orikami-dev/cirrus/releases/latest">⬇️ <b>Download Cirrus</b></a>
+  ·
+  <a href="https://github.com/orikami-dev/cirrus/releases">📦 All versions</a>
   ·
   <a href="CHANGELOG.md">📝 Changelog</a>
 </p>
@@ -49,6 +51,15 @@ It is made for the remote and for TVs only, not for phones.
 - No ads, no analytics, no tracking, no access to the microphone.
 - No server of ours is involved.
 - What is sent, and to whom, is written in [PRIVACY.md](PRIVACY.md).
+
+## 📲 Install
+
+1. Download the file of your TV from the [latest release](https://github.com/orikami-dev/cirrus/releases/latest). Most TVs and TV boxes need `Cirrus-armeabi-v7a.apk` (32-bit). `Cirrus.apk` is for the 64-bit ones. If one will not install, take the other.
+2. Open it on the TV, with a USB stick or a file manager, and allow the installation if Android asks.
+
+Cirrus needs Android 6 or later. It installs beside SmartTube and replaces nothing.
+
+After that, Cirrus offers its new versions itself. To look for one at any time: Settings > About.
 
 ## 🛠️ Build from source
 
