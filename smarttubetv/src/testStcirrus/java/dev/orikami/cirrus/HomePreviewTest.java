@@ -1,7 +1,9 @@
 package dev.orikami.cirrus;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 
+import android.graphics.Bitmap;
 import android.view.KeyEvent;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -10,11 +12,14 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 import org.junit.Test;
 
 import java.util.List;
+
+import dev.orikami.cirrus.ui.Ui;
 
 public class HomePreviewTest extends BrowsePreview {
     @Test
@@ -50,6 +55,17 @@ public class HomePreviewTest extends BrowsePreview {
         Preview.shoot(mActivity, "home-3-down");
         Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_LEFT);
         Preview.shoot(mActivity, "home-4-rail");
+
+        // The picture melts into the page of the new theme too
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_RIGHT);
+        MainUIData data = MainUIData.instance(mActivity);
+        data.setColorScheme(data.getColorSchemes().get(2));
+        Preview.idle(1500);
+        Preview.shoot(mActivity, "home-5-theme");
+        Bitmap screen = Preview.capture(mActivity.getWindow());
+        assertClose("page", Ui.bg(), screen.getPixel(500, 30));
+        assertClose("edge of the picture", Ui.bg(), screen.getPixel(601, 100));
+        assertNotEquals("no picture", Ui.bg(), screen.getPixel(1700, 60));
     }
 
     /** The first text under the name of the row. */

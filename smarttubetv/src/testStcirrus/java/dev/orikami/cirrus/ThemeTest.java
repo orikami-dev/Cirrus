@@ -10,7 +10,6 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.view.KeyEvent;
 import android.widget.TextView;
 
@@ -140,12 +139,6 @@ public class ThemeTest extends BrowsePreview {
         }
     }
 
-    private static void assertClose(String message, int expected, int actual) {
-        boolean isClose = Math.abs(Color.red(expected) - Color.red(actual)) < 4 && Math.abs(Color.green(expected) - Color.green(actual)) < 4
-                && Math.abs(Color.blue(expected) - Color.blue(actual)) < 4;
-        assertTrue(message + ": " + hex(actual) + " instead of " + hex(expected), isClose);
-    }
-
     private static void choose(int index) {
         MainUIData data = MainUIData.instance(RuntimeEnvironment.getApplication());
         data.setColorScheme(data.getColorSchemes().get(index));
@@ -182,9 +175,5 @@ public class ThemeTest extends BrowsePreview {
         int color = array.getColor(0, 0);
         array.recycle();
         return color;
-    }
-
-    private static String hex(int color) {
-        return String.format("#%08X", color);
     }
 }

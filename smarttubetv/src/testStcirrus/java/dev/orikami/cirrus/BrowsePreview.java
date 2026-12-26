@@ -1,8 +1,10 @@
 package dev.orikami.cirrus;
 
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.graphics.Color;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -142,5 +144,16 @@ public abstract class BrowsePreview {
 
     protected void show(int sectionId, String title, int position, List<Video> videos) {
         mFragment.updateSection(Samples.row(title, section(sectionId), position, videos));
+    }
+
+    /** Same color, give or take the rounding of the gradients. */
+    protected static void assertClose(String message, int expected, int actual) {
+        boolean isClose = Math.abs(Color.red(expected) - Color.red(actual)) < 4 && Math.abs(Color.green(expected) - Color.green(actual)) < 4
+                && Math.abs(Color.blue(expected) - Color.blue(actual)) < 4;
+        assertTrue(message + ": " + hex(actual) + " instead of " + hex(expected), isClose);
+    }
+
+    protected static String hex(int color) {
+        return String.format("#%08X", color);
     }
 }

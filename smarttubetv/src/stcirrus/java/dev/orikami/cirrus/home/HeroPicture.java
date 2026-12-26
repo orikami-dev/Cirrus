@@ -27,7 +27,7 @@ import dev.orikami.cirrus.ui.Ui;
  * Picture of the showcase, melted into the page on its left and at its bottom. The melting is part of the bitmap,
  * made once on the thread that reads the picture: the screen only copies it.
  */
-class HeroPicture extends View {
+class HeroPicture extends View implements Ui.Themed {
     private static final int FADE_MS = 240;
 
     private final Paint mPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
@@ -35,6 +35,8 @@ class HeroPicture extends View {
     private Picture mShown;
     private Picture mPrevious;
     private Picture mComing;
+    private String mUrl;
+    private String mFallback;
     private float mFade = 1;
     private ValueAnimator mAnimator;
 
@@ -44,16 +46,25 @@ class HeroPicture extends View {
 
     /** @param fallback used when the first one does not exist */
     void show(String url, String fallback) {
+        mUrl = url;
+        mFallback = fallback;
+        load();
+    }
+
+    private void load() {
+        if (mUrl == null) {
+            return;
+        }
         if (getWidth() == 0) {
-            post(() -> show(url, fallback));
+            post(this::load);
             return;
         }
 
         forget(mComing);
         mComing = new Picture(getWidth(), getHeight());
         Context context = getContext().getApplicationContext();
-        Glide.with(context).asBitmap().load(url).transform(new Melted())
-                .error(Glide.with(context).asBitmap().load(fallback).transform(new Melted()))
+        Glide.with(context).asBitmap().load(mUrl).transform(new Melted())
+                .error(Glide.with(context).asBitmap().load(mFallback).transform(new Melted()))
                 .into(mComing);
     }
 
@@ -65,6 +76,7 @@ class HeroPicture extends View {
         forget(mPrevious);
         forget(mShown);
         mComing = mPrevious = mShown = null;
+        mUrl = null;
         invalidate();
     }
 
@@ -88,6 +100,12 @@ class HeroPicture extends View {
             invalidate();
         });
         mAnimator.start();
+    }
+
+    /** The color of the page is in the bitmap. */
+    @Override
+    public void onThemeChanged() {
+        load();
     }
 
     /** Glide takes the bitmap back: it must not be drawn any more. */
@@ -138,7 +156,7 @@ class HeroPicture extends View {
 
     /** Cut to the size of the view, with the color of the page over its edges. */
     private static final class Melted extends BitmapTransformation {
-        private static final String ID = "dev.orikami.cirrus.home.HeroPicture.Melt.1";
+        private static final String ID = "dev.orikami.cirrus.home.HeroPicture.1";
         private final int mPage = Ui.bg();
 
         @Override
