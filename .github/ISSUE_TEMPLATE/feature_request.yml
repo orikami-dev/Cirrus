@@ -1,0 +1,24 @@
+name: ⭐ Feature Request
+description: Suggest an idea for Cirrus
+title: "[Feature] <title>"
+labels: "type: enhancement"
+
+body:
+  - type: checkboxes
+    attributes:
+      label: Before you send
+      options:
+        - label: I have searched the existing issues and nobody has asked for this yet.
+          required: true
+
+  - type: textarea
+    attributes:
+      label: What is missing or annoying today
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Your idea
+    validations:
+      required: true

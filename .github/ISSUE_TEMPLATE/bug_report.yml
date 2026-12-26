@@ -1,0 +1,56 @@
+name: 🐞 Issue Report
+description: Report an issue in Cirrus
+title: '[Bug] <title>'
+labels: "type: bug"
+
+body:
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Before you send
+      options:
+        - label: I have searched the existing issues and this one is new.
+          required: true
+        - label: I use the latest version of Cirrus.
+          required: true
+
+  - type: textarea
+    attributes:
+      label: What happens
+      description: What you see, and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. First step
+        2. Second step
+        3. The issue appears here
+    validations:
+      required: false
+
+  - type: input
+    attributes:
+      label: Cirrus version
+      description: Settings > About shows it.
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: TV or box, and its Android version
+      placeholder: e.g., Chromecast with Google TV (Android 12)
+    validations:
+      required: true
+
+  - type: dropdown
+    attributes:
+      label: Does SmartTube have the same issue?
+      options:
+        - I don't know
+        - 'Yes'
+        - 'No'
+    validations:
+      required: true

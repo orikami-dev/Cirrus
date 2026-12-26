@@ -18,6 +18,9 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `common/.../presenters/settings/MainUISettingsPresenter.java` | no `mRestartApp` after a color scheme | the new color is shown at once |
 | `leanback-1.0.0/.../RowsSupportFragment.java` | two null checks on `getFragmentHost()` | the rows are hosted without `BrowseSupportFragment` |
 
+Files at the root: `README.md`, `PRIVACY.md`, `LICENSE` (one more copyright line), `.reuse/dep5` and `.github/` are
+Cirrus's own; `images/` and `fastlane/`, which present SmartTube, are removed. When a merge brings them back, keep ours.
+
 Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus -- . ':!smarttubetv/src/stcirrus'`.
 
 ## Classes of SmartTube that Cirrus extends or replaces
@@ -38,5 +41,5 @@ components that are removed (updater, microphone permission) or replaced (browse
 ## Checks
 
 - `./gradlew :smarttubetv:testStcirrusDebugUnitTest` draws the screens as 1920x1080 pictures in
-  `smarttubetv/build/cirrus-previews/`.
+  `smarttubetv/build/cirrus-previews/`. The `readme-*` ones, in English, become `docs/screenshots/` (1280x720, WebP).
 - `./gradlew :smarttubetv:assembleStcirrusRelease` builds the signed APKs (`keystore.properties` at the root).
