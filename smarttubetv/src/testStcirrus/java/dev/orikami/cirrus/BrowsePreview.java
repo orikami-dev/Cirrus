@@ -50,6 +50,13 @@ public abstract class BrowsePreview {
         throw new AssertionError("No section " + id);
     }
 
+    /** Opens a section, as a tile of Explorer or of the library does. */
+    protected void open(int sectionId) {
+        List<BrowseSection> sections = ReflectionHelpers.getField(mFragment, "mSections");
+        mFragment.selectSection(sections.indexOf(section(sectionId)), true);
+        Preview.idle(500);
+    }
+
     protected void show(int sectionId, String title, int position, List<Video> videos) {
         mFragment.updateSection(Samples.row(title, section(sectionId), position, videos));
     }

@@ -30,7 +30,7 @@ public class ChannelName extends MarqueeTextViewCompat {
 
         if (mHasNew) {
             float radius = Ui.dpf(getContext(), 3.5f);
-            canvas.drawCircle(getScrollX() + getWidth() - radius * 3, getHeight() / 2f, radius, mDot);
+            canvas.drawCircle(getScrollX() + getWidth() - radius * 1.6f, getHeight() / 2f, radius, mDot);
         }
     }
 }

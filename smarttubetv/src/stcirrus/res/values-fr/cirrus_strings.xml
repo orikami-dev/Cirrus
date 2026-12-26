@@ -17,6 +17,7 @@
     <string name="cirrus_empty_text">Cette page est vide pour le moment.</string>
     <string name="cirrus_sign_in_title">Connectez-vous pour voir cette page</string>
     <string name="cirrus_locked_title">Ce compte est verrouillé</string>
+    <string name="action_signin">Se connecter</string>
     <string name="cirrus_retry">Réessayer</string>
     <string name="cirrus_open">Ouvrir</string>
     <string name="cirrus_about">À propos</string>
