@@ -62,6 +62,7 @@ public class ReadmeImagesTest extends BrowsePreview {
     private void home() throws Exception {
         showHome();
         Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_RIGHT);
+        Preview.idle(1500); // the showcase follows the focus
         Preview.shoot(mActivity, "readme-home");
     }
 

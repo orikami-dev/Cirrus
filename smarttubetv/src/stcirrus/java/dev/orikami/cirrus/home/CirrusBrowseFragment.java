@@ -91,6 +91,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     /** Fragment of the current section. Another one than mFragment while a message is on screen. */
     private Fragment mSectionFragment;
     /** The presenter has to fill the fragment as soon as it is there. */
+    private boolean mIsPageLoading;
     private boolean mIsLoadExpected;
     /** Place of the first row when the page is not scrolled. */
     private int mFirstRowTop;
@@ -466,6 +467,8 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
         if (mSection == null) {
             return;
         }
+
+        mIsPageLoading = true;
 
         if (mChannel != null) {
             mPresenter.onChannelFocused(mChannel);
@@ -867,7 +870,10 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     public void showProgressBar(boolean show) {
         // Essential. Need to run on the main thread.
         mHandler.post(() -> {
-            if (show) {
+            if (!show) {
+                mIsPageLoading = false;
+            }
+            if (show && (mIsPageLoading || !hasVideos())) { // the end of a list loads without a ring over the videos
                 mProgress.show();
             } else {
                 mProgress.hide();
@@ -894,8 +900,11 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
 
     @Override
     public boolean isEmpty() {
-        return mSectionFragment instanceof VideoSection && ((VideoSection) mSectionFragment).isEmpty()
-                && !mHomeRows.hasWaiting();
+        return mSectionFragment instanceof VideoSection && !hasVideos() && !mHomeRows.hasWaiting();
+    }
+
+    private boolean hasVideos() {
+        return mSectionFragment instanceof VideoSection && !((VideoSection) mSectionFragment).isEmpty();
     }
 
     @Override
