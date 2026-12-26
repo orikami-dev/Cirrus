@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.view.KeyEvent;
 import android.widget.TextView;
 
@@ -25,12 +27,14 @@ import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowToast;
 
 import dev.orikami.cirrus.ui.Ui;
 
 /** The accent and the greys of the chosen theme reach the screens, those opened later and those already there. */
 @FixMethodOrder(MethodSorters.NAME_ASCENDING) // the presenters of upstream are static: newScreens leaves them closed
+@Config(sdk = {30, 34}) // the TV has Android 11, which reads the colors of the drawables in another way
 public class ThemeTest extends BrowsePreview {
     private static final int[] ACCENTS = {
             R.color.cirrus_accent_cirrus, R.color.cirrus_accent_breeze, R.color.cirrus_accent_sunset,
@@ -116,6 +120,30 @@ public class ThemeTest extends BrowsePreview {
             mActivity.finishReally();
             Preview.idle(500);
         }
+    }
+
+    /** The menu hides the page with the color of the page, and nothing else. */
+    @Test
+    public void openMenu() throws Exception {
+        choose(2);
+        start();
+        mFragment.showProgressBar(false);
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_LEFT);
+        assertEquals("Accueil", focusedName());
+
+        Bitmap screen = Preview.capture(mActivity.getWindow());
+        for (int x = 520; x < 1920; x += 100) {
+            assertClose("menu open, at " + x, GREYS[2][0], screen.getPixel(x, 1000));
+        }
+        for (int x = 0; x < 60; x += 10) {
+            assertClose("menu open, at " + x, GREYS[2][0], screen.getPixel(x, 1000));
+        }
+    }
+
+    private static void assertClose(String message, int expected, int actual) {
+        boolean isClose = Math.abs(Color.red(expected) - Color.red(actual)) < 4 && Math.abs(Color.green(expected) - Color.green(actual)) < 4
+                && Math.abs(Color.blue(expected) - Color.blue(actual)) < 4;
+        assertTrue(message + ": " + hex(actual) + " instead of " + hex(expected), isClose);
     }
 
     private static void choose(int index) {

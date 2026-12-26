@@ -108,12 +108,18 @@ public final class Preview {
         shoot(activity.getWindow(), name, behind);
     }
 
+    /** What the window draws. */
+    public static Bitmap capture(Window window) {
+        Bitmap result = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888);
+        PixelCopy.request(window, result, status -> { }, new Handler(Looper.getMainLooper()));
+        ShadowLooper.idleMainLooper();
+        return result;
+    }
+
     public static void shoot(Window screenWindow, String name, String behind) throws Exception {
         File dir = new File(System.getProperty("cirrus.previews"));
         dir.mkdirs();
-        Bitmap window = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888);
-        PixelCopy.request(screenWindow, window, result -> { }, new Handler(Looper.getMainLooper()));
-        ShadowLooper.idleMainLooper();
+        Bitmap window = capture(screenWindow);
         Bitmap screen = window;
 
         if (behind != null) {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="Shade">
+        <!-- Left part, all of the same color -->
+        <attr name="solidWidth" format="dimension" />
+        <!-- Opacity of this part: 1 hides the page -->
+        <attr name="solidAlpha" format="float" />
+    </declare-styleable>
+</resources>
