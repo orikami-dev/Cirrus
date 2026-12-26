@@ -13,6 +13,8 @@
     <attr name="cirrusAccent" format="color|reference" />
     <!-- Text and icons put on the accent -->
     <attr name="cirrusOnAccent" format="color|reference" />
+    <!-- Icon of the app -->
+    <attr name="cirrusIcon" format="reference" />
 
     <style name="Cirrus.Spinner" parent="@android:style/Widget.Material.ProgressBar.Large">
         <item name="android:indeterminateTint">?attr/cirrusAccent</item>
@@ -260,6 +262,7 @@
     <style name="Cirrus" />
     <style name="Cirrus.Palette" />
     <style name="Cirrus.Palette.Cirrus">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_cirrus</item>
         <item name="cirrusBg">@color/cirrus_bg</item>
         <item name="cirrusCard">@color/cirrus_card</item>
         <item name="cirrusFill">@color/cirrus_fill</item>
@@ -276,6 +279,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_cirrus</item>
     </style>
     <style name="Cirrus.Palette.Breeze">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_breeze</item>
         <item name="cirrusBg">@color/cirrus_bg</item>
         <item name="cirrusCard">@color/cirrus_card</item>
         <item name="cirrusFill">@color/cirrus_fill</item>
@@ -292,6 +296,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_breeze</item>
     </style>
     <style name="Cirrus.Palette.Sunset">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_sunset</item>
         <item name="cirrusBg">@color/cirrus_bg_sunset</item>
         <item name="cirrusCard">@color/cirrus_card_sunset</item>
         <item name="cirrusFill">@color/cirrus_fill_sunset</item>
@@ -308,6 +313,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_sunset</item>
     </style>
     <style name="Cirrus.Palette.Dusk">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_dusk</item>
         <item name="cirrusBg">@color/cirrus_bg_dusk</item>
         <item name="cirrusCard">@color/cirrus_card_dusk</item>
         <item name="cirrusFill">@color/cirrus_fill_dusk</item>
@@ -324,6 +330,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_dusk</item>
     </style>
     <style name="Cirrus.Palette.Ocean">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_ocean</item>
         <item name="cirrusBg">@color/cirrus_bg_ocean</item>
         <item name="cirrusCard">@color/cirrus_card_ocean</item>
         <item name="cirrusFill">@color/cirrus_fill_ocean</item>
@@ -340,6 +347,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_ocean</item>
     </style>
     <style name="Cirrus.Palette.Meadow">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_meadow</item>
         <item name="cirrusBg">@color/cirrus_bg_meadow</item>
         <item name="cirrusCard">@color/cirrus_card_meadow</item>
         <item name="cirrusFill">@color/cirrus_fill_meadow</item>
@@ -356,6 +364,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_meadow</item>
     </style>
     <style name="Cirrus.Palette.Blossom">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_blossom</item>
         <item name="cirrusBg">@color/cirrus_bg_blossom</item>
         <item name="cirrusCard">@color/cirrus_card_blossom</item>
         <item name="cirrusFill">@color/cirrus_fill_blossom</item>
@@ -372,6 +381,7 @@
         <item name="playbackControlsIconHighlightColor">@color/cirrus_accent_blossom</item>
     </style>
     <style name="Cirrus.Palette.Amber">
+        <item name="cirrusIcon">@mipmap/cirrus_icon_amber</item>
         <item name="cirrusBg">@color/cirrus_bg_amber</item>
         <item name="cirrusCard">@color/cirrus_card_amber</item>
         <item name="cirrusFill">@color/cirrus_fill_amber</item>

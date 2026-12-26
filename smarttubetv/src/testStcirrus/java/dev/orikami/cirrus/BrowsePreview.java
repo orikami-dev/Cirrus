@@ -48,7 +48,7 @@ public abstract class BrowsePreview {
     public void tearDown() {
         for (ActivityController<?> controller : mControllers) {
             if (!controller.get().isDestroyed()) {
-                controller.pause().stop().destroy();
+                controller.close();
             }
         }
         Preview.idle(500);
@@ -66,6 +66,15 @@ public abstract class BrowsePreview {
         Preview.idle(500);
         mFragment = (CirrusBrowseFragment) mActivity.getSupportFragmentManager().getFragments().get(0);
         assertNotNull(mFragment);
+    }
+
+    /** Another app comes in front. */
+    protected void leave() {
+        for (ActivityController<?> controller : mControllers) {
+            if (controller.get() == mActivity) {
+                controller.pause().stop();
+            }
+        }
     }
 
     protected BrowseSection section(int id) {

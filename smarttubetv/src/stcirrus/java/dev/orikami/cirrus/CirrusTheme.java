@@ -7,6 +7,8 @@ import android.content.res.Resources;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
@@ -32,6 +34,7 @@ import dev.orikami.cirrus.ui.Ui;
 /**
  * Lays the accent and the greys of the chosen color scheme over the theme of every activity: upstream only gives a theme to some of
  * them. A new choice is shown at once, on the screens that are already there too: upstream asks to restart the app.
+ * The icon on the home screen of the TV follows when the app leaves the screen.
  */
 public final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.ActivityLifecycleCallbacks, OnDataChange {
     /** Same order as the color schemes of MainUIData. */
@@ -55,11 +58,17 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
             R.color.cirrus_accent_blossom,
             R.color.cirrus_accent_amber
     };
+    /** The user may come back at once. */
+    private static final long ICON_DELAY_MS = 1_000;
     private final Set<Activity> mActivities = Collections.newSetFromMap(new WeakHashMap<>());
     private final MainUIData mData;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Runnable mSetIcon;
+    private int mStarted;
     private int mStyle;
 
     CirrusTheme(Context context) {
+        mSetIcon = () -> LauncherIcon.set(context, getIndex());
         mData = MainUIData.instance(context);
         mData.setOnChange(this);
     }
@@ -109,8 +118,12 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
     }
 
     private int getStyle() {
+        return PALETTES[getIndex()];
+    }
+
+    private int getIndex() {
         int index = mData.getColorSchemes().indexOf(mData.getColorScheme());
-        return PALETTES[index >= 0 && index < PALETTES.length ? index : 0];
+        return index >= 0 && index < PALETTES.length ? index : 0;
     }
 
     /** Those that the views keep: the page behind them, and their texts. */
@@ -180,6 +193,8 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
 
     @Override
     public void onActivityStarted(@NonNull Activity activity) {
+        mStarted++;
+        mHandler.removeCallbacks(mSetIcon);
     }
 
     @Override
@@ -192,6 +207,10 @@ public final class CirrusTheme implements MotherActivity.ThemeOverlay, Applicati
 
     @Override
     public void onActivityStopped(@NonNull Activity activity) {
+        mStarted--;
+        if (mStarted == 0) {
+            mHandler.postDelayed(mSetIcon, ICON_DELAY_MS);
+        }
     }
 
     @Override
