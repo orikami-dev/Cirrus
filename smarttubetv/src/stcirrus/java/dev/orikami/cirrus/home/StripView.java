@@ -45,7 +45,7 @@ public class StripView extends HorizontalGridView {
     private static final int REST_MS = 350;
     private static final int GAP_DP = 10;
     private static final int TYPE_CHIP = 0;
-    private static final int TYPE_CHANNEL = 1;
+    private static final int TYPE_BUBBLE = 1;
 
     private final List<StripItem> mItems = new ArrayList<>();
     private final ItemAdapter mAdapter = new ItemAdapter();
@@ -221,7 +221,7 @@ public class StripView extends HorizontalGridView {
 
         @Override
         public int getItemViewType(int position) {
-            return mItems.get(position).isChannel() ? TYPE_CHANNEL : TYPE_CHIP;
+            return mItems.get(position).isRound() ? TYPE_BUBBLE : TYPE_CHIP;
         }
 
         @NonNull
@@ -229,18 +229,18 @@ public class StripView extends HorizontalGridView {
         public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             Context context = parent.getContext();
 
-            if (viewType == TYPE_CHANNEL) {
-                ChannelView view = new ChannelView(context);
+            if (viewType == TYPE_BUBBLE) {
+                BubbleView view = new BubbleView(context);
                 view.setLayoutParams(new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 return new Holder(view, view, view);
             }
 
-            // At the height of the pictures of the channels
+            // At the height of the bubbles
             ChipView chip = new ChipView(context);
             FrameLayout frame = new FrameLayout(context);
             frame.setClipChildren(false);
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, Ui.dp(context, ChipView.HEIGHT_DP));
-            params.topMargin = Ui.dp(context, (ChannelView.PICTURE_DP - ChipView.HEIGHT_DP) / 2f);
+            params.topMargin = Ui.dp(context, (BubbleView.PICTURE_DP - ChipView.HEIGHT_DP) / 2f);
             frame.addView(chip, params);
             frame.setLayoutParams(new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
             return new Holder(frame, chip, chip);

@@ -53,7 +53,7 @@ final class Sections {
             case MediaGroup.TYPE_TRENDING:
                 return R.drawable.cirrus_ic_trending;
             case MediaGroup.TYPE_SUBSCRIPTIONS:
-                return R.drawable.cirrus_ic_subs;
+                return R.drawable.cirrus_ic_channels;
             case MediaGroup.TYPE_USER_PLAYLISTS:
                 return R.drawable.cirrus_ic_playlist;
             case MediaGroup.TYPE_CHANNEL_UPLOADS:
@@ -68,6 +68,26 @@ final class Sections {
                 return R.drawable.cirrus_ic_blocked;
             default:
                 return R.drawable.cirrus_ic_pin;
+        }
+    }
+
+    /** Behind the white icon of a section of the library: the colors of the icons in the settings. */
+    static int getColor(int sectionId) {
+        switch (sectionId) {
+            case MediaGroup.TYPE_SUBSCRIPTIONS:
+                return 0xFFFF2D55;
+            case MediaGroup.TYPE_USER_PLAYLISTS:
+                return 0xFFAF52DE;
+            case MediaGroup.TYPE_MY_VIDEOS:
+                return 0xFF007AFF;
+            case MediaGroup.TYPE_NOTIFICATIONS:
+                return 0xFFFF9500;
+            case MediaGroup.TYPE_PLAYBACK_QUEUE:
+                return 0xFF34C759;
+            case MediaGroup.TYPE_BLOCKED_CHANNELS:
+                return 0xFF8E8E93;
+            default:
+                return 0xFF5856D6;
         }
     }
 

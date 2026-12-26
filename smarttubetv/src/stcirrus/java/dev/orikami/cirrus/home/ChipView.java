@@ -10,12 +10,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
-
 import dev.orikami.cirrus.ui.Ui;
 
-/** A section in the strip: icon and name in a pill. Full accent when focused, tinted when its page is on screen. */
+/** A section of Explore in the strip: icon and name in a pill. Full accent when focused, tinted when its page is on screen. */
 class ChipView extends LinearLayout implements StripView.Cell, Ui.Themed {
     static final int HEIGHT_DP = 40;
     private static final int ICON_DP = 18;
@@ -27,7 +24,6 @@ class ChipView extends LinearLayout implements StripView.Cell, Ui.Themed {
     private final TextView mTitle;
     private final GradientDrawable mPill;
     private boolean mIsCurrent;
-    private boolean mHasPicture;
 
     ChipView(Context context) {
         super(context);
@@ -56,22 +52,9 @@ class ChipView extends LinearLayout implements StripView.Cell, Ui.Themed {
 
     @Override
     public void bind(StripItem item) {
-        String picture = item.section.getIconUrl(); // pinned channel or playlist
-        int icon = Sections.getIcon(item.section.getId());
-        mHasPicture = picture != null;
         mTitle.setText(item.title);
+        mIcon.setImageResource(Sections.getIcon(item.section.getId()));
         setContentDescription(item.title);
-
-        if (mHasPicture) {
-            Glide.with(getContext().getApplicationContext())
-                    .load(picture)
-                    .apply(RequestOptions.circleCropTransform())
-                    .error(icon)
-                    .into(mIcon);
-        } else {
-            mIcon.setImageResource(icon);
-        }
-
         updateColors();
     }
 
@@ -100,6 +83,6 @@ class ChipView extends LinearLayout implements StripView.Cell, Ui.Themed {
         int icon = focused ? Ui.onAccent() : mIsCurrent ? Ui.accent() : Ui.secondary();
         mPill.setColor(focused ? Ui.accent() : mIsCurrent ? Ui.alpha(Ui.accent(), 0x40) : Ui.card());
         mTitle.setTextColor(focused ? Ui.onAccent() : mIsCurrent ? Ui.label() : Ui.labelSoft());
-        mIcon.setImageTintList(mHasPicture ? null : ColorStateList.valueOf(icon));
+        mIcon.setImageTintList(ColorStateList.valueOf(icon));
     }
 }

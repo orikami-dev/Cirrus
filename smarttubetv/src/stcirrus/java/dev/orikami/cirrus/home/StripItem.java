@@ -29,6 +29,11 @@ final class StripItem {
         return channel != null;
     }
 
+    /** The library is made of channels: its sections look like them. */
+    boolean isRound() {
+        return isChannel() || Page.of(section) == Page.LIBRARY;
+    }
+
     /** Same place of the strip, even if its name or its dot has changed. */
     long getId() {
         return isChannel() ? 0x100000000L | (channelKey(channel) & 0xFFFFFFFFL) : section.getId() & 0xFFFFFFFFL;
