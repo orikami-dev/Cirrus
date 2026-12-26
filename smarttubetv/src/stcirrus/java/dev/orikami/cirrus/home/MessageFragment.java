@@ -74,12 +74,12 @@ public class MessageFragment extends Fragment {
             text.setVisibility(View.GONE);
         }
 
-        int accent = Ui.accent(root.getContext());
+        int accent = Ui.accent();
         icon.setImageTintList(ColorStateList.valueOf(accent));
         button.setText(hasAction ? mData.getActionText() : getString(R.string.cirrus_retry));
         button.setBackground(buttonBackground(accent));
         button.setTextColor(new ColorStateList(
-                new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(root.getContext()), Ui.LABEL}));
+                new int[][]{{android.R.attr.state_focused}, {}}, new int[]{Ui.onAccent(), Ui.LABEL}));
         Ui.plainFocus(button);
         button.setOnClickListener(v -> {
             if (hasAction) {

@@ -21,7 +21,7 @@ public final class FocusRing {
         mRadius = radius;
         mStroke = Ui.dpf(context, 3);
         mBlur = Ui.dpf(context, 14);
-        mGlow = new Glow(Ui.alpha(Ui.accent(context), 0xC0));
+        mGlow = new Glow();
         mLine.setStyle(Paint.Style.STROKE);
         mLine.setStrokeWidth(mStroke);
         mLine.setColor(Ui.WHITE);
@@ -30,6 +30,7 @@ public final class FocusRing {
     /** Call it before the content of the view. */
     public void drawGlow(Canvas canvas, float width, float height) {
         mBox.set(0, 0, width, height);
+        mGlow.setColor(Ui.alpha(Ui.accent(), 0xC0));
         mGlow.draw(canvas, mBox, mRadius, mBlur);
     }
 

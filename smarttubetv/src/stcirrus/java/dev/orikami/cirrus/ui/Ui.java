@@ -31,6 +31,14 @@ public final class Ui {
     public static final int SEMIBOLD = R.font.inter_semibold;
     public static final int BOLD = R.font.inter_bold;
 
+    private static int sAccent = 0xFF6F86FF;
+    private static int sOnAccent = WHITE;
+
+    /** View that keeps something made with the accent, not only drawn with it. */
+    public interface Accented {
+        void onAccentChanged();
+    }
+
     private Ui() {
     }
 
@@ -46,14 +54,19 @@ public final class Ui {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
-    /** Accent of the current theme. */
-    public static int accent(Context context) {
-        return themeColor(context, R.attr.cirrusAccent, 0xFF6F86FF);
+    /** Accent of the current theme. Read it when drawing: it changes while the views are there. */
+    public static int accent() {
+        return sAccent;
     }
 
     /** Color of the text and icons put on the accent. */
-    public static int onAccent(Context context) {
-        return themeColor(context, R.attr.cirrusOnAccent, WHITE);
+    public static int onAccent() {
+        return sOnAccent;
+    }
+
+    public static void readAccent(Context context) {
+        sAccent = themeColor(context, R.attr.cirrusAccent, sAccent);
+        sOnAccent = themeColor(context, R.attr.cirrusOnAccent, sOnAccent);
     }
 
     private static int themeColor(Context context, int attr, int fallback) {

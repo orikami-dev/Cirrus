@@ -102,7 +102,7 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
                     getContext().getString(colorScheme.nameResId),
                     option -> {
                         mMainUIData.setColorScheme(colorScheme);
-                        mRestartApp = true;
+                        // MOD: Cirrus changes the color at once, no restart is needed
                     },
                     colorScheme.equals(mMainUIData.getColorScheme())));
         }

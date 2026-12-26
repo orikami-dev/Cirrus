@@ -33,7 +33,7 @@ import dev.orikami.cirrus.ui.Ui;
  * The glass rail on the left. It is always laid out at its open width and only draws less of it when it is closed:
  * opening it never measures the page again, so it stays smooth on a slow TV.
  */
-public class RailView extends FrameLayout {
+public class RailView extends FrameLayout implements Ui.Accented {
     interface Listener {
         void onRailClicked(Page page);
 
@@ -54,8 +54,6 @@ public class RailView extends FrameLayout {
     private final Paint mGlass = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF mBox = new RectF();
     private final int mClosedWidth;
-    private final int mAccent;
-    private final int mOnAccent;
     private Listener mListener;
     private Page mCurrent = Page.HOME;
     private float mOpen;
@@ -71,8 +69,6 @@ public class RailView extends FrameLayout {
         super(context, attrs);
 
         mClosedWidth = getResources().getDimensionPixelSize(R.dimen.cirrus_rail_width);
-        mAccent = Ui.accent(context);
-        mOnAccent = Ui.onAccent(context);
         setWillNotDraw(false);
 
         int top = Ui.dp(context, TOP_DP);
@@ -215,11 +211,16 @@ public class RailView extends FrameLayout {
     private void updateColors() {
         for (Item item : mItems.values()) {
             boolean focused = item.isFocused();
-            int color = focused ? mOnAccent : item.page == mCurrent ? mAccent : 0xFFB4B6C0;
+            int color = focused ? Ui.onAccent() : item.page == mCurrent ? Ui.accent() : 0xFFB4B6C0;
             item.icon.setImageTintList(item.isAvatar ? null : ColorStateList.valueOf(color));
             item.label.setTextColor(color);
         }
         invalidate();
+    }
+
+    @Override
+    public void onAccentChanged() {
+        updateColors();
     }
 
     @Override
@@ -245,10 +246,10 @@ public class RailView extends FrameLayout {
         Item current = mItems.get(mCurrent);
         boolean hasPill = hasFocus() && mPillTop >= 0;
         if (current != null && !current.isFocused()) {
-            drawPill(canvas, current.getTop(), width, Ui.alpha(mAccent, 0x38));
+            drawPill(canvas, current.getTop(), width, Ui.alpha(Ui.accent(), 0x38));
         }
         if (hasPill) {
-            drawPill(canvas, mPillTop, width, mAccent);
+            drawPill(canvas, mPillTop, width, Ui.accent());
         }
     }
 

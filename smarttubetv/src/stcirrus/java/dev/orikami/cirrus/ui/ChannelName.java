@@ -15,7 +15,6 @@ public class ChannelName extends MarqueeTextViewCompat {
 
     public ChannelName(Context context, AttributeSet attrs) {
         super(context, attrs);
-        mDot.setColor(Ui.accent(context));
     }
 
     @Override
@@ -30,6 +29,7 @@ public class ChannelName extends MarqueeTextViewCompat {
 
         if (mHasNew) {
             float radius = Ui.dpf(getContext(), 3.5f);
+            mDot.setColor(Ui.accent());
             canvas.drawCircle(getScrollX() + getWidth() - radius * 1.6f, getHeight() / 2f, radius, mDot);
         }
     }

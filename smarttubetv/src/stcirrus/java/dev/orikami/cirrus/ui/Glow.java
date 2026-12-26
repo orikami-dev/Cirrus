@@ -21,10 +21,6 @@ public final class Glow {
     private final Rect mSource = new Rect();
 
     /** @param color accent with the opacity of the halo */
-    public Glow(int color) {
-        mPaint.setColor(color);
-    }
-
     public void setColor(int color) {
         mPaint.setColor(color);
     }

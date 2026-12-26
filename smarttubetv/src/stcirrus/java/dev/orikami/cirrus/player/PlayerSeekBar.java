@@ -24,12 +24,10 @@ public class PlayerSeekBar extends SeekBar {
     private final Paint mLine = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF mBox = new RectF();
     private final Path mShape = new Path();
-    private final int mAccent;
     private List<SeekBarSegment> mSegments;
 
     public PlayerSeekBar(Context context, AttributeSet attrs) {
         super(context, attrs);
-        mAccent = Ui.accent(context);
         mLine.setStyle(Paint.Style.STROKE);
         mLine.setStrokeWidth(Ui.dpf(context, LINE_DP));
         mLine.setColor(Ui.WHITE);
@@ -60,7 +58,7 @@ public class PlayerSeekBar extends SeekBar {
         if (getMax() > 0) {
             float position = getProgress() / (float) getMax();
             fill(canvas, position, getSecondProgress() / (float) getMax(), Ui.alpha(Ui.WHITE, 0x33));
-            fill(canvas, 0, position, isFocused ? mAccent : Ui.WHITE);
+            fill(canvas, 0, position, isFocused ? Ui.accent() : Ui.WHITE);
         }
 
         if (mSegments != null) {

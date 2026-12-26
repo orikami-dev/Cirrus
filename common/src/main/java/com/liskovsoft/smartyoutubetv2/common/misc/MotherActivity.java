@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.misc;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -52,6 +53,16 @@ public class MotherActivity extends FragmentActivity {
     private boolean mIsOculusQuestFixEnabled;
     private boolean mIsFullscreenModeEnabled;
     private boolean mIsBackPressed;
+    private static ThemeOverlay sThemeOverlay; // MOD: Cirrus
+
+    /** MOD: Cirrus lays the accent of the color scheme over the theme of every activity */
+    public interface ThemeOverlay {
+        void applyOverlay(@NonNull Activity activity);
+    }
+
+    public static void setThemeOverlay(ThemeOverlay overlay) {
+        sThemeOverlay = overlay;
+    }
 
     public interface OnPermissions {
         void onPermissions(int requestCode, String[] permissions, int[] grantResults);
@@ -89,6 +100,11 @@ public class MotherActivity extends FragmentActivity {
             //    Window w = getWindow();
             //    w.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
             //}
+        }
+
+        // MOD: Cirrus. After all the calls of setTheme(), each of them brings back its own accent
+        if (sThemeOverlay != null) {
+            sThemeOverlay.applyOverlay(this);
         }
 
         if (mIsOculusQuestFixEnabled && VERSION.SDK_INT != 26) {

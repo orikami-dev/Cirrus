@@ -2,19 +2,32 @@ package dev.orikami.cirrus;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.Context;
+import android.content.res.Resources;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RadioButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.common.DataChangeBase.OnDataChange;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+import dev.orikami.cirrus.ui.Ui;
+
 /**
- * Lays the accent of the chosen color scheme over the theme of every activity. Upstream only does it for some of them
- * and leaves the dialogs of a few schemes on the manifest theme.
+ * Lays the accent of the chosen color scheme over the theme of every activity: upstream only gives a theme to some of
+ * them. A new choice is shown at once, on the screens that are already there too: upstream asks to restart the app.
  */
-public final class CirrusTheme implements Application.ActivityLifecycleCallbacks {
+final class CirrusTheme implements MotherActivity.ThemeOverlay, Application.ActivityLifecycleCallbacks, OnDataChange {
     /** Same order as the color schemes of MainUIData. */
     private static final int[] ACCENTS = {
             R.style.Cirrus_Accent_Cirrus,
@@ -26,17 +39,75 @@ public final class CirrusTheme implements Application.ActivityLifecycleCallbacks
             R.style.Cirrus_Accent_Blossom,
             R.style.Cirrus_Accent_Amber
     };
+    private final Set<Activity> mActivities = Collections.newSetFromMap(new WeakHashMap<>());
+    private final MainUIData mData;
+    private int mStyle;
+
+    CirrusTheme(Context context) {
+        mData = MainUIData.instance(context);
+        mData.setOnChange(this);
+    }
+
+    /** After the theme of the activity, before its views. */
+    @Override
+    public void applyOverlay(@NonNull Activity activity) {
+        mStyle = getStyle();
+        activity.getTheme().applyStyle(mStyle, true);
+        Ui.readAccent(activity);
+        mActivities.add(activity);
+    }
+
+    /** Called for every setting of the interface, not only for the color scheme. */
+    @Override
+    public void onDataChange() {
+        if (mStyle == 0 || mStyle == getStyle()) {
+            return;
+        }
+
+        mStyle = getStyle();
+        for (Activity activity : mActivities) {
+            activity.getTheme().applyStyle(mStyle, true);
+            Ui.readAccent(activity);
+        }
+        for (Activity activity : mActivities) {
+            refresh(activity.getWindow().getDecorView(), activity.getTheme());
+        }
+    }
+
+    private int getStyle() {
+        int index = mData.getColorSchemes().indexOf(mData.getColorScheme());
+        return ACCENTS[index >= 0 && index < ACCENTS.length ? index : 0];
+    }
+
+    /** @param done theme that already has the new accent. The lists of the dialogs have their own. */
+    private void refresh(View view, Resources.Theme done) {
+        Resources.Theme theme = view.getContext().getTheme();
+        if (theme != done) {
+            theme.applyStyle(mStyle, true);
+        }
+
+        if (view instanceof Ui.Accented) {
+            ((Ui.Accented) view).onAccentChanged();
+        } else if (view instanceof RadioButton) {
+            ((RadioButton) view).setButtonDrawable(R.drawable.cirrus_radio); // reads the accent when it is loaded
+        }
+        view.invalidate();
+
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                refresh(group.getChildAt(i), theme);
+            }
+        }
+    }
+
+    @Override
+    public void onActivityDestroyed(@NonNull Activity activity) {
+        mActivities.remove(activity);
+    }
 
     @Override
     public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
-        // Runs inside Activity#onCreate: after the theme of the activity, before its views
-        apply(activity);
-    }
-
-    public static void apply(Activity activity) {
-        MainUIData data = MainUIData.instance(activity);
-        int index = data.getColorSchemes().indexOf(data.getColorScheme());
-        activity.getTheme().applyStyle(ACCENTS[index >= 0 && index < ACCENTS.length ? index : 0], true);
     }
 
     @Override
@@ -57,9 +128,5 @@ public final class CirrusTheme implements Application.ActivityLifecycleCallbacks
 
     @Override
     public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {
-    }
-
-    @Override
-    public void onActivityDestroyed(@NonNull Activity activity) {
     }
 }

@@ -16,7 +16,6 @@ public class FocusRow extends LinearLayout {
     private static final float RADIUS_DP = 14;
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF mBox = new RectF();
-    private final int mAccent;
 
     public FocusRow(Context context) {
         this(context, null);
@@ -24,7 +23,6 @@ public class FocusRow extends LinearLayout {
 
     public FocusRow(Context context, AttributeSet attrs) {
         super(context, attrs);
-        mAccent = Ui.accent(context);
         setWillNotDraw(false);
         Ui.plainFocus(this);
     }
@@ -48,7 +46,7 @@ public class FocusRow extends LinearLayout {
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(line);
-            mPaint.setColor(mAccent);
+            mPaint.setColor(Ui.accent());
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
         } else if (!(getBackground() instanceof GradientDrawable) && !isLast()) {
             mPaint.setStyle(Paint.Style.FILL);

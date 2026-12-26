@@ -32,7 +32,7 @@ import dev.orikami.cirrus.ui.Ui;
  * Button of the player, as in Breeze: a light glass disc that turns white, grows and shows its name when focused.
  * Built from lb_control_button_secondary.xml, whose views are filled by ControlButtonPresenterSelector.
  */
-public class RoundButton extends FrameLayout {
+public class RoundButton extends FrameLayout implements Ui.Accented {
     private static final int PLAY_DP = 54;
     private static final int SKIP_DP = 44;
     private static final int OTHER_DP = 40;
@@ -41,7 +41,6 @@ public class RoundButton extends FrameLayout {
     private final Paint mDisc = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mLine = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint mText = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final int mAccent;
     private final float mTextBaseline;
     private final float mTextWidth;
     private Face mFace;
@@ -54,7 +53,6 @@ public class RoundButton extends FrameLayout {
         setWillNotDraw(false);
         setClipChildren(false);
 
-        mAccent = Ui.accent(context);
         mLine.setStyle(Paint.Style.STROKE);
         mText.setTypeface(Ui.font(context, Ui.BOLD));
         mText.setTextSize(Ui.dpf(context, 15));
@@ -106,7 +104,7 @@ public class RoundButton extends FrameLayout {
         }
 
         int color = stateColor(action.getIcon());
-        mIsActive = color == mAccent;
+        mIsActive = color == Ui.accent();
         mIcon.setAlpha(color == Color.GRAY ? 0.4f : 1);
 
         int icon = iconOf(action);
@@ -127,10 +125,15 @@ public class RoundButton extends FrameLayout {
         }
     }
 
+    @Override
+    public void onAccentChanged() {
+        update();
+    }
+
     private void update() {
         float zoom = mIsFocused ? ZOOM : 1;
-        int color = mIsFocused ? (mIsActive ? mAccent : Color.BLACK)
-                : mIsActive ? ColorUtils.blendARGB(mAccent, Ui.WHITE, 0.25f) : Ui.WHITE;
+        int color = mIsFocused ? (mIsActive ? Ui.accent() : Color.BLACK)
+                : mIsActive ? ColorUtils.blendARGB(Ui.accent(), Ui.WHITE, 0.25f) : Ui.WHITE;
         mIcon.setColorFilter(color, PorterDuff.Mode.SRC_IN);
         mIcon.setScaleX(zoom);
         mIcon.setScaleY(zoom);
@@ -148,7 +151,7 @@ public class RoundButton extends FrameLayout {
 
         if (!mIsFocused) {
             mLine.setStrokeWidth(Ui.dpf(getContext(), mIsActive ? 2 : 1));
-            mLine.setColor(mIsActive ? Ui.alpha(mAccent, 0xE6) : Ui.alpha(Ui.WHITE, 0x29));
+            mLine.setColor(mIsActive ? Ui.alpha(Ui.accent(), 0xE6) : Ui.alpha(Ui.WHITE, 0x29));
             canvas.drawCircle(x, y, radius - mLine.getStrokeWidth() / 2, mLine);
             return;
         }
@@ -202,7 +205,7 @@ public class RoundButton extends FrameLayout {
                 }
                 int max = Math.max(Color.red(color), Math.max(Color.green(color), Color.blue(color)));
                 int min = Math.min(Color.red(color), Math.min(Color.green(color), Color.blue(color)));
-                return max - min > 24 ? mAccent : max < 0x80 ? Color.GRAY : Ui.WHITE;
+                return max - min > 24 ? Ui.accent() : max < 0x80 ? Color.GRAY : Ui.WHITE;
             }
         }
 

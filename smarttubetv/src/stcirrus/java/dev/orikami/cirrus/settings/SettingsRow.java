@@ -23,12 +23,10 @@ class SettingsRow extends LinearLayout {
     private final TextView mTitle;
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF mBox = new RectF();
-    private final int mAccent;
 
     SettingsRow(Context context) {
         super(context);
 
-        mAccent = Ui.accent(context);
         setOrientation(HORIZONTAL);
         setGravity(Gravity.CENTER_VERTICAL);
         setPadding(Ui.dp(context, 12), 0, Ui.dp(context, 10), 0);
@@ -91,7 +89,7 @@ class SettingsRow extends LinearLayout {
         if (isFocused()) {
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(line);
-            mPaint.setColor(mAccent);
+            mPaint.setColor(Ui.accent());
             canvas.drawRoundRect(mBox, radius, radius, mPaint);
         }
     }

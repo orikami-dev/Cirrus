@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.SearchView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SignInView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.app.views.WebBrowserView;
+import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
@@ -38,7 +39,9 @@ public class CirrusApplication extends MainApplication {
         super.onCreate();
 
         GridFragmentHelper.sSideSpace = SIDE_SPACE;
-        registerActivityLifecycleCallbacks(new CirrusTheme());
+        CirrusTheme theme = new CirrusTheme(this);
+        MotherActivity.setThemeOverlay(theme);
+        registerActivityLifecycleCallbacks(theme);
         registerActivityLifecycleCallbacks(new AtollLink(this));
         setupViews();
         applyDefaults();

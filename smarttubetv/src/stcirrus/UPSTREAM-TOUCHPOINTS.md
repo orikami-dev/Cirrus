@@ -14,6 +14,8 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `tv/ui/mod/leanback/playerglue/tooltips/ControlButtonPresenterSelector.java` | `vh.view.setTag(action)` | `RoundButton` chooses its size and its icon |
 | `tv/ui/playback/PlaybackFragment.java` | `createPlayerGlue(context, adapter, listener)` | `CirrusPlayerGlue` puts the buttons in one row |
 | `common/.../models/data/Video.java`, `common/.../playback/controllers/VideoStateController.java` | `isWatchedIncognito` | a private video is never sent to Atoll |
+| `common/.../misc/MotherActivity.java` | `ThemeOverlay`, called after the last `setTheme()` of `onCreate` | `CirrusTheme` lays the accent of the chosen theme |
+| `common/.../presenters/settings/MainUISettingsPresenter.java` | no `mRestartApp` after a color scheme | the new color is shown at once |
 | `leanback-1.0.0/.../RowsSupportFragment.java` | two null checks on `getFragmentHost()` | the rows are hosted without `BrowseSupportFragment` |
 
 Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus -- . ':!smarttubetv/src/stcirrus'`.
