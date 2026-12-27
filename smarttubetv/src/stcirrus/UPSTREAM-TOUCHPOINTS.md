@@ -86,3 +86,5 @@ it. If a class is missing there (`ClassNotFoundException`, `NoSuchMethodError`),
 - `./gradlew :smarttubetv:testStcirrusDebugUnitTest` draws the screens as 1920x1080 pictures in
   `smarttubetv/build/cirrus-previews/`. The `readme-*` ones, in English, become `docs/screenshots/` (1280x720, WebP).
 - `./gradlew :smarttubetv:assembleStcirrusRelease` builds the signed APKs (`keystore.properties` at the root).
+  After a change in the resources, run `:smarttubetv:clean` first: « Unable to locate resourceFile » is Android's build
+  tool losing track of them.
