@@ -14,9 +14,10 @@ android {
     productFlavors {
         stcirrus {
             applicationId "dev.orikami.cirrus"
-            // Our own version, not the SmartTube one: major * 1000 + minor * 10 + fix
-            versionName "1.4"
-            versionCode 1042
+            // Our own version, not the SmartTube one: major * 1000 + minor * 10 + fix.
+            // 1.4 had gone up to 1042 when it came out, so 1.4.1 is 1043.
+            versionName "1.4.1"
+            versionCode 1043
             minSdkVersion 23 // colors that depend on the theme are theme attributes, also used in color state lists
             targetSdkVersion project.properties.compileSdkVersion
             // Library modules only know the upstream flavors. F-Droid is the one without the SmartTube self-updater.

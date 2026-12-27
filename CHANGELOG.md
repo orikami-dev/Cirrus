@@ -2,12 +2,14 @@
 
 Studio: ORIKAMI.
 
-## Next version
+## 1.4.1
 
 - The QR codes, the one to sign in included, are drawn by the app: no other service receives them
-- The backups no longer hold the accounts, only the settings. The ones you already made can still be restored
+- The backups no longer hold the accounts, only the settings. Better delete the ones you already made: they still hold the access to your account
+- After restoring a backup on another TV, sign in again
 - Newer network libraries, with their security fixes
-- The app is 5 MB lighter
+- The app is 4 MB lighter
+- Fixed: going back from a long list of the settings could close the app
 
 ## 1.4 ⭐
 
