@@ -18,6 +18,9 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import org.junit.Test;
 import org.robolectric.Shadows;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import dev.orikami.cirrus.BrowsePreview;
 import dev.orikami.cirrus.Preview;
 
@@ -142,6 +145,32 @@ public class SettingsScreenTest extends BrowsePreview {
         Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_CENTER);
         assertEquals("Qualité vidéo, 1080p", focusedName());
         assertFalse(PlayerData.instance(mActivity).isLegacyCodecsForced());
+    }
+
+    /** Back from a long list to a shorter page: the grid must not look for the lines that are gone. */
+    @Test
+    public void backFromALongerList() {
+        openSettings();
+        SettingsPane pane = new SettingsPane(mActivity.findViewById(R.id.cirrus_settings_pane));
+        pane.setRoot(() -> page("Short", 6));
+        Preview.press(mActivity, KeyEvent.KEYCODE_DPAD_RIGHT);
+        goTo("Short 4");
+
+        pane.open(page("Long", 30));
+        Preview.idle(300);
+        assertEquals("Long 0", focusedName());
+        assertTrue(pane.back());
+        Preview.idle(300);
+        assertEquals("Short 4", focusedName());
+        assertEquals("Short", getTitle());
+    }
+
+    private static SettingsPage page(String title, int count) {
+        List<Setting> settings = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            settings.add(Setting.link(title + " " + i, () -> { }));
+        }
+        return new SettingsPage(title).card(settings);
     }
 
     private void openSettings() {

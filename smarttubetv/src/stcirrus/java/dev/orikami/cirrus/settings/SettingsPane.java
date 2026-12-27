@@ -136,8 +136,8 @@ final class SettingsPane implements SettingsNavigator, DialogHost {
     private void show(boolean isAnimated) {
         Level level = mLevels.peek();
         int last = level.page.settings.size(); // the title is the first line
+        mAdapter.notifyDataSetChanged(); // first: the grid must not scroll with the lines of the page before
         mList.setSelectedPosition(Math.min(level.position + 1, Math.max(last, 0)));
-        mAdapter.notifyDataSetChanged();
 
         mList.animate().cancel();
         mList.setAlpha(1);
