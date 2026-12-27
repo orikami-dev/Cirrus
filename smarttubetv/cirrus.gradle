@@ -77,4 +77,5 @@ configurations.configureEach {
 dependencies {
     stcirrusImplementation project(':appupdatechecker2') // already in the app through :common
     testStcirrusImplementation 'org.robolectric:robolectric:4.12.2'
+    testStcirrusImplementation 'com.google.zxing:core:' + zxingVersion // reads the QR codes that the app draws
 }

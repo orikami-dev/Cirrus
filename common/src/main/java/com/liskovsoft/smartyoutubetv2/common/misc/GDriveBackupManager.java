@@ -172,7 +172,7 @@ public class GDriveBackupManager {
 
                     // remove old data
                     for (String dataDir : mDataDirs) {
-                        FileHelpers.delete(dataDir);
+                        BackupAccounts.deleteAllButAccounts(new File(dataDir)); // MOD: Cirrus
                     }
 
                     for (String name : names) {
@@ -208,7 +208,7 @@ public class GDriveBackupManager {
 
                     // remove old data
                     for (String dataDir : mDataDirs) {
-                        FileHelpers.delete(dataDir);
+                        BackupAccounts.deleteAllButAccounts(new File(dataDir)); // MOD: Cirrus
                     }
 
                     if (ZipHelper.hasDirectories(zipFile)) { // the new format, dirs: /files /share_prefs

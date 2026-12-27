@@ -11,7 +11,7 @@
 
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions,SourceFile,LineNumberTable
 
--keep class !androidx.**,!android.support.**,!kotlin.**,!kotlinx.**,!io.reactivex.**,!rx.**,!com.google.common.**,!com.google.android.material.**,!com.google.android.gms.**,!org.apache.commons.**,** { *; }
+-keep class !androidx.**,!android.support.**,!kotlin.**,!kotlinx.**,!io.reactivex.**,!rx.**,!com.google.common.**,!com.google.android.material.**,!com.google.android.gms.**,!org.apache.commons.**,!com.google.zxing.**,** { *; }
 
 # Their parts used through names: SmartTube's own copies of leanback and fragment, settings pages.
 -keep class androidx.leanback.** { *; }

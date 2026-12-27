@@ -33,7 +33,7 @@
     <string name="cirrus_about_search">Suggestions, history and keyboard of the search page.</string>
     <string name="cirrus_about_sponsorblock">Skips the sponsored parts, the intros and the outros of the videos.</string>
     <string name="cirrus_about_dearrow">Replaces the clickbait titles and pictures.</string>
-    <string name="cirrus_about_backup">Saves the settings and the accounts, and restores them.</string>
+    <string name="cirrus_about_backup">Saves the settings and restores them. The accounts are left out.</string>
 
     <string name="cirrus_about_version">Cirrus %1$s, built on SmartTube %2$s</string>
     <string name="cirrus_about_credits">Credits</string>

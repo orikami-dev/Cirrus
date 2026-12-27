@@ -8,7 +8,10 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | --- | --- | --- |
 | `smarttubetv/build.gradle` | last line applies `cirrus.gradle` | declares the flavor |
 | `.gitignore` | `keystore.properties`, `*.jks` | the signing key never enters the repository |
-| `build.gradle` | last block | no PNG copies of the vector pictures, which only Android 4 reads |
+| `build.gradle` | last lines | version of ZXing; no PNG copies of the vector pictures, which only Android 4 reads |
+| `common/build.gradle` | last line | ZXing, for the QR codes |
+| `common/.../utils/Utils.java` | `toQrCodeLink()` | `QrCode` draws the code. SmartTube asks api.qrserver.com for it, which so receives the activation code of the account |
+| `common/.../misc/BackupAndRestoreManager.java`, `common/.../misc/GDriveBackupManager.java` | calls to `BackupAccounts` | the backups lie in the shared storage of the TV: the keys of the accounts are left out, and restoring keeps those of the TV |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
 | `tv/ui/browse/video/MultipleRowsFragment.java` | `createCardPresenter()`, `createShortsPresenter()` | the previews of the home page play in the showcase, not in the cards |
 | `tv/ui/widgets/embedplayer/EmbedPlayerView.java` | `QUALITY_HIGH` | sharper preview for the showcase |

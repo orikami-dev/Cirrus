@@ -25,6 +25,8 @@ Added by Cirrus:
 - **Inter** (https://github.com/rsms/inter), Copyright 2016 The Inter Project
   Authors, reduced to the characters in use: SIL Open Font License 1.1, in
   `licenses/Inter-OFL.txt`.
+- **ZXing** (https://github.com/zxing/zxing), which draws the QR codes: Apache
+  License 2.0, in `licenses/Apache-2.0.txt`.
 - **Material icons** by Google: Apache License 2.0, in `licenses/Apache-2.0.txt`.
 
 Cirrus is not affiliated with or endorsed by SmartTube, YouTube, Google or any

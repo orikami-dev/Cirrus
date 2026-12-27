@@ -14,6 +14,8 @@
 
     <application
         android:name="dev.orikami.cirrus.CirrusApplication"
+        android:fullBackupContent="@xml/cirrus_backup_rules"
+        android:dataExtractionRules="@xml/cirrus_data_extraction_rules"
         tools:replace="android:name">
 
         <!-- The home screen. Same attributes as BrowseActivity, which it replaces. -->

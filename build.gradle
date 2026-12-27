@@ -69,6 +69,9 @@ allprojects {
     }
 }
 
+// MOD: Cirrus: the QR codes are drawn in the app (common/.../utils/QrCode.java)
+ext.zxingVersion = '3.3.3' // the last one for Android 6: the next ones ask for Android 7
+
 // MOD: Cirrus: no PNG copies of the vector pictures, which only Android 4 needs (Cirrus starts at Android 6)
 if (gradle.startParameter.taskRequests.toString().contains('Stcirrus')) {
     subprojects { project ->

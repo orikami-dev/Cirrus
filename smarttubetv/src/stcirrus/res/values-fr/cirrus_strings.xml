@@ -34,7 +34,7 @@
     <string name="cirrus_about_search">Suggestions, historique et clavier de la page de recherche.</string>
     <string name="cirrus_about_sponsorblock">Passe les séquences sponsorisées, les intros et les génériques.</string>
     <string name="cirrus_about_dearrow">Remplace les titres et les images racoleurs.</string>
-    <string name="cirrus_about_backup">Enregistre les réglages et les comptes, et les restaure.</string>
+    <string name="cirrus_about_backup">Enregistre les réglages et les restaure. Les comptes n\'y sont pas.</string>
 
     <string name="cirrus_about_version">Cirrus %1$s, construit sur SmartTube %2$s</string>
     <string name="cirrus_about_credits">Crédits</string>

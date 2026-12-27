@@ -2,6 +2,12 @@
 
 Studio: ORIKAMI.
 
+## Next version
+
+- The QR codes, the one to sign in included, are drawn by the app: no other service receives them
+- The backups no longer hold the accounts, only the settings. The ones you already made can still be restored
+- The app is 5 MB lighter
+
 ## 1.4 ⭐
 
 - Library: subscriptions, playlists, your videos and your channels on one page, with a strip at the top
