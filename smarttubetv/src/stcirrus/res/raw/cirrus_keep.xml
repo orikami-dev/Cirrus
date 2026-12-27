@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the resource shrinker keeps: SmartTube finds the styles of its color schemes by their names
+     (MainUIData), so no code shows that they are used, nor what they draw. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@style/*" />

@@ -21,7 +21,6 @@
     <string name="cirrus_locked_title">Ce compte est verrouillé</string>
     <string name="action_signin">Se connecter</string>
     <string name="cirrus_retry">Réessayer</string>
-    <string name="cirrus_open">Ouvrir</string>
     <string name="cirrus_about">À propos</string>
 
     <string name="cirrus_about_accounts">Se connecter, changer de profil, protéger un compte par un mot de passe.</string>

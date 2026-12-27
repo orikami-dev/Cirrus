@@ -68,3 +68,10 @@ allprojects {
         // }
     }
 }
+
+// MOD: Cirrus: no PNG copies of the vector pictures, which only Android 4 needs (Cirrus starts at Android 6)
+if (gradle.startParameter.taskRequests.toString().contains('Stcirrus')) {
+    subprojects { project ->
+        project.plugins.withId('com.android.library') { project.android.defaultConfig.vectorDrawables.generatedDensities() }
+    }
+}

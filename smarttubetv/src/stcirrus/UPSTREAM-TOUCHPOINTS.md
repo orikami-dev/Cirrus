@@ -8,6 +8,7 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | --- | --- | --- |
 | `smarttubetv/build.gradle` | last line applies `cirrus.gradle` | declares the flavor |
 | `.gitignore` | `keystore.properties`, `*.jks` | the signing key never enters the repository |
+| `build.gradle` | last block | no PNG copies of the vector pictures, which only Android 4 reads |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
 | `tv/ui/browse/video/MultipleRowsFragment.java` | `createCardPresenter()`, `createShortsPresenter()` | the previews of the home page play in the showcase, not in the cards |
 | `tv/ui/widgets/embedplayer/EmbedPlayerView.java` | `QUALITY_HIGH` | sharper preview for the showcase |
@@ -55,6 +56,22 @@ are a copy of SmartTube's: `LauncherIconTest` fails when SmartTube changes them.
 The links must be on GitHub, over https. The size, the SHA-256, the package, the version code and the signing key of the
 APK are checked before Android's installer opens. To publish a version: create the release with its APKs, write the file
 with `tools/cirrus_check.py`, and push it on `update` last, once the APKs can be downloaded.
+
+## What is left out of the APK
+
+SmartTube ships everything it compiles. `cirrus.gradle` leaves out what nothing uses, in builds of Cirrus only
+(36.7 MB -> 31.2 MB for a 32-bit TV):
+
+- the code that nothing reaches in the general libraries (androidx, Kotlin, RxJava, Guava, Material), with R8. The list
+  is in `src/stcirrus/r8-rules.pro`; SmartTube, ExoPlayer, leanback, okhttp, gson, V8 and any library that is not in the
+  list are kept whole. Nothing is renamed nor rewritten, so the traces of a crash read as before;
+- the pictures and layouts that nothing shows. The styles are all kept (`res/raw/cirrus_keep.xml`): SmartTube finds its
+  color schemes by their names;
+- the languages of Google's libraries in which nothing of the app is translated. The list follows the `values-*` folders;
+- the PNG copies of the vector pictures, the library `52Kit-core` (five Roboto fonts, never used) and the `.proto` files.
+
+A release build differs from the debug one for this reason: after a merge, open the release APK on a TV before publishing
+it. If a class is missing there (`ClassNotFoundException`, `NoSuchMethodError`), add its package to `r8-rules.pro`.
 
 ## Links with the other apps
 

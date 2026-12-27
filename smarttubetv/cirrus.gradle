@@ -2,6 +2,14 @@
 // Everything specific to it lives in this file and in src/stcirrus, so upstream changes merge without conflicts.
 // The few lines changed in the upstream sources are listed in src/stcirrus/UPSTREAM-TOUCHPOINTS.md.
 
+// The languages of the app: those that SmartTube translates, found by their folders so that a merge can bring new ones,
+// with their regional variants in Google's libraries, and Bengali, which the list of languages offers.
+// Google's libraries also come in some thirty languages in which nothing of the app is translated.
+def cirrusLanguages = file("${rootDir}/common/src/main/res").list()
+        .findAll { it ==~ /values-[a-z]{2}(-r[A-Z]{2})?/ }.collect { it.substring(7) }
+cirrusLanguages = (cirrusLanguages + cirrusLanguages.collect { it.substring(0, 2) }
+        + ['en', 'en-rAU', 'en-rCA', 'en-rGB', 'en-rIN', 'es-rUS', 'b+es+419', 'fr-rCA', 'b+sr+Latn', 'zh-rCN', 'zh-rHK', 'bn']).unique()
+
 android {
     productFlavors {
         stcirrus {
@@ -13,9 +21,22 @@ android {
             targetSdkVersion project.properties.compileSdkVersion
             // Library modules only know the upstream flavors. F-Droid is the one without the SmartTube self-updater.
             matchingFallbacks = ['stfdroid']
+            proguardFile 'src/stcirrus/r8-rules.pro'
+            resConfigs cirrusLanguages
             // Shown in « About »
             buildConfigField "String", "SMARTTUBE_VERSION", "\"${android.defaultConfig.versionName}\""
         }
+    }
+
+    // Leaves out of the APK the code of the libraries and the pictures that nothing uses (src/stcirrus/r8-rules.pro).
+    // The setting belongs to the build type: only a build of Cirrus turns it on, SmartTube's stay as they are.
+    if (gradle.startParameter.taskRequests.toString().contains('Stcirrus')) {
+        buildTypes.release {
+            minifyEnabled true
+            shrinkResources true
+        }
+        // Descriptions for tools and for kotlin-reflect, which the app does not have: nothing opens them.
+        packagingOptions.resources.excludes += ['**/*.proto', '**/*.kotlin_builtins', 'DebugProbesKt.bin']
     }
 
     applicationVariants.all { variant ->
@@ -43,6 +64,13 @@ android {
             systemProperty 'robolectric.dependency.dir', System.getenv('ROBOLECTRIC_DEPS')
         }
         systemProperty 'cirrus.previews', "${buildDir}/cirrus-previews"
+    }
+}
+
+// :slidableactivity asks for this library and never uses it: five Roboto fonts and some widgets.
+configurations.configureEach {
+    if (name ==~ /stcirrus\w+RuntimeClasspath/) {
+        exclude group: 'com.52inc', module: '52Kit-core'
     }
 }
 

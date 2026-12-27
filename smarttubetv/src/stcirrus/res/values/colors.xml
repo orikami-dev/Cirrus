@@ -13,7 +13,6 @@
     <color name="cirrus_secondary_on_video">#C4C7D2</color>
     <color name="cirrus_glass_line">#3A3E4A</color>
     <color name="cirrus_clear">#00000000</color>
-    <color name="cirrus_on">#34C759</color>
 
     <!-- Accent of each theme -->
     <color name="cirrus_accent_cirrus">#6F86FF</color>
