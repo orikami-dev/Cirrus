@@ -21,11 +21,13 @@ class HeroPreview extends FrameLayout implements Ui.Themed {
     private static final int START_MS = 1_700;
     /** The player takes a moment to close: after the animations of the focus. */
     private static final int RELEASE_MS = 500;
+    private static final int RETRY_MS = 1_000;
 
     private final Edges mEdges;
     private final Runnable mStart = this::start;
     private Video mVideo;
     private Player mPlayer;
+    private boolean mIsPaused;
 
     HeroPreview(Context context) {
         super(context);
@@ -42,7 +44,7 @@ class HeroPreview extends FrameLayout implements Ui.Themed {
 
         stop(false);
 
-        if (getType() != MainUIData.CARD_PREVIEW_DISABLED && video.videoId != null) {
+        if (!mIsPaused && getType() != MainUIData.CARD_PREVIEW_DISABLED && video.videoId != null) {
             mVideo = video;
             postDelayed(mStart, START_MS);
         }
@@ -53,6 +55,11 @@ class HeroPreview extends FrameLayout implements Ui.Themed {
     }
 
     private void start() {
+        if (!hasWindowFocus()) { // under a window of the app or of the TV
+            postDelayed(mStart, RETRY_MS);
+            return;
+        }
+
         mPlayer = new Player(getContext());
         mPlayer.setQuality(EmbedPlayerView.QUALITY_HIGH);
         mPlayer.setUseController(false);
@@ -89,11 +96,11 @@ class HeroPreview extends FrameLayout implements Ui.Themed {
         removeView(player);
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasWindowFocus) {
-        super.onWindowFocusChanged(hasWindowFocus);
+    /** Paused behind another screen. The focus of the window doesn't tell it: the volume panel of the TV takes it too. */
+    void setPaused(boolean isPaused) {
+        mIsPaused = isPaused;
 
-        if (!hasWindowFocus) {
+        if (isPaused) {
             stop(true);
         }
     }

@@ -170,6 +170,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     @Override
     public void onResume() {
         super.onResume();
+        mHero.setPaused(false);
 
         if (!mIsCreated) {
             mPresenter.onViewResumed();
@@ -182,6 +183,7 @@ public class CirrusBrowseFragment extends Fragment implements BrowseView, RailVi
     @Override
     public void onPause() {
         super.onPause();
+        mHero.setPaused(true);
 
         if (!mIsCreated) {
             mPresenter.onViewPaused();

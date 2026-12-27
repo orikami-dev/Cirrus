@@ -97,6 +97,10 @@ public class HeroView extends FrameLayout implements HomePage.Listener, Ui.Theme
         mPreview.stop(true);
     }
 
+    void setPaused(boolean isPaused) {
+        mPreview.setPaused(isPaused);
+    }
+
     void clear() {
         removeCallbacks(mShow);
         mVideo = null;

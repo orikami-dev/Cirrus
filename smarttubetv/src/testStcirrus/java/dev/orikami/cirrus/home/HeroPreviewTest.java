@@ -3,6 +3,7 @@ package dev.orikami.cirrus.home;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.view.KeyEvent;
@@ -95,6 +96,66 @@ public class HeroPreviewTest extends BrowsePreview {
         assertNull(player(hero()));
     }
 
+    /** The volume panel of the TV takes the focus of the window. */
+    @Test
+    public void playsUnderTheVolume() {
+        openHome(MainUIData.CARD_PREVIEW_MUTED);
+        Preview.idle(3000);
+        EmbedPlayerView player = player(hero());
+        assertNotNull(player);
+
+        setWindowFocus(false);
+        Preview.idle(3000);
+        setWindowFocus(true);
+        Preview.idle(3000);
+        assertSame(player, player(hero()));
+    }
+
+    /** On the other pages, the previews play in the cards. */
+    @Test
+    public void cardsPlayUnderTheVolume() {
+        openHome(MainUIData.CARD_PREVIEW_MUTED);
+        open(MediaGroup.TYPE_SUBSCRIPTIONS);
+        show(MediaGroup.TYPE_SUBSCRIPTIONS, "Abonnements", -1, mVideos);
+        Preview.idle(3500);
+        EmbedPlayerView player = player(page());
+        assertNotNull(player);
+
+        setWindowFocus(false);
+        Preview.idle(3000);
+        assertSame(player, player(page()));
+
+        setWindowFocus(true);
+        leave();
+        setWindowFocus(false);
+        Preview.idle(600);
+        assertNull(player(page()));
+    }
+
+    /** The offer of an update, for example: no sound under it. */
+    @Test
+    public void waitsUnderAWindow() {
+        openHome(MainUIData.CARD_PREVIEW_MUTED);
+        setWindowFocus(false);
+        Preview.idle(5000);
+        assertNull(player(hero()));
+
+        setWindowFocus(true);
+        Preview.idle(1100);
+        assertNotNull(player(hero()));
+    }
+
+    /** Behind a dialog, the player or another app. */
+    @Test
+    public void stopsWithTheScreen() {
+        openHome(MainUIData.CARD_PREVIEW_MUTED);
+        Preview.idle(3000);
+        assertNotNull(player(hero()));
+
+        leave();
+        assertNull(player(hero()));
+    }
+
     @Test
     public void nothingWhenOff() {
         openHome(MainUIData.CARD_PREVIEW_DISABLED);
@@ -106,6 +167,7 @@ public class HeroPreviewTest extends BrowsePreview {
     private void openHome(int preview) {
         MainUIData.instance(RuntimeEnvironment.getApplication()).setCardPreviewType(preview);
         start();
+        setWindowFocus(true);
         open(MediaGroup.TYPE_HOME); // the presenter remembers the page of the test before
         show(MediaGroup.TYPE_HOME, "Reprendre", 0, mVideos);
         show(MediaGroup.TYPE_HOME, "Abonnements", 1, Samples.videos(4, 8));

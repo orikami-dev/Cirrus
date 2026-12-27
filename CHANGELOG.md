@@ -12,6 +12,7 @@ Studio: ORIKAMI.
 - Player: seven buttons, the others under "More" with their icon and value
 - Themes: each one has its own background, greys and app icon, not only its accent
 - Fixed: the loading ring no longer covers the videos when a list goes on
+- Fixed: changing the volume no longer stops the previews
 
 ## 1.3
 

@@ -1,8 +1,12 @@
 package dev.orikami.cirrus.ui;
 
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
+
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.complexcardview.ComplexImageView;
@@ -26,6 +30,24 @@ public class CardImageView extends ComplexImageView {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         FocusRing.unclipParents(this, 3);
+    }
+
+    /**
+     * Upstream stops the preview with the focus of the window. The volume panel of the TV takes it too, and the screen
+     * is still there under it.
+     */
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus || isResumed());
+    }
+
+    private boolean isResumed() {
+        Context context = getContext();
+        while (context instanceof ContextWrapper && !(context instanceof LifecycleOwner)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        return context instanceof LifecycleOwner
+                && ((LifecycleOwner) context).getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED);
     }
 
     @Override

@@ -72,11 +72,21 @@ public abstract class BrowsePreview {
 
     /** Another app comes in front. */
     protected void leave() {
+        controller().pause().stop();
+    }
+
+    /** @param hasFocus false under a window of the TV, such as the volume: the screen is not paused */
+    protected void setWindowFocus(boolean hasFocus) {
+        controller().windowFocusChanged(hasFocus);
+    }
+
+    private ActivityController<?> controller() {
         for (ActivityController<?> controller : mControllers) {
             if (controller.get() == mActivity) {
-                controller.pause().stop();
+                return controller;
             }
         }
+        throw new AssertionError("Not started");
     }
 
     protected BrowseSection section(int id) {
