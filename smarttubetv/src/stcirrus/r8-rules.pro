@@ -27,7 +27,13 @@
 -keepclassmembers class kotlinx.coroutines.** { volatile <fields>; }
 
 # Classes for the build machine only (annotations, optional loggers), absent from Android.
+-dontwarn internal.org.jni_zero.**
 -dontwarn java.lang.management.**
 -dontwarn javax.**
 -dontwarn org.codehaus.mojo.**
 -dontwarn org.slf4j.**
+
+# Android's own classes, hidden from apps: Cronet looks if they are there.
+-dontwarn android.os.SystemProperties
+-dontwarn android.util.StatsEvent**
+-dontwarn android.util.StatsLog

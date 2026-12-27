@@ -34,6 +34,8 @@ android {
         buildTypes.release {
             minifyEnabled true
             shrinkResources true
+            // Its rules are written for a newer R8, which this one can't read. r8-rules.pro keeps Cronet whole anyway.
+            optimization.keepRules { it.ignoreExternalDependencies('org.chromium.net:cronet-embedded') }
         }
         // Descriptions for tools and for kotlin-reflect, which the app does not have: nothing opens them.
         packagingOptions.resources.excludes += ['**/*.proto', '**/*.kotlin_builtins', 'DebugProbesKt.bin']
@@ -67,10 +69,25 @@ android {
     }
 }
 
-// :slidableactivity asks for this library and never uses it: five Roboto fonts and some widgets.
+// What goes into the APK, and into the tests. SmartTube is compiled with the libraries that it asks for.
 configurations.configureEach {
     if (name ==~ /stcirrus\w+RuntimeClasspath/) {
+        // :slidableactivity asks for this library and never uses it: five Roboto fonts and some widgets.
         exclude group: 'com.52inc', module: '52Kit-core'
+
+        // SmartTube keeps the last versions for Android 4. These ones fix their known flaws: CVE-2021-0341 (okhttp),
+        // CVE-2023-3635 (okio), CVE-2022-25647 (gson), CVE-2024-7254 (protobuf) and those of Chromium's network code
+        // since 2022 (cronet). LibraryLinksTest checks that all that was compiled with the older ones finds what it calls.
+        resolutionStrategy.force 'com.squareup.okhttp3:okhttp:4.12.0',
+                'com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0',
+                'com.squareup.okhttp3:logging-interceptor:4.12.0',
+                'com.squareup.okhttp3:okhttp-brotli:4.12.0',
+                'com.squareup.okio:okio:3.6.0',
+                'com.google.code.gson:gson:2.8.9',
+                'com.google.protobuf:protobuf-javalite:3.25.9',
+                'org.chromium.net:cronet-api:143.7445.0', // the last one for Android 6
+                'org.chromium.net:cronet-common:143.7445.0',
+                'org.chromium.net:cronet-embedded:143.7445.0'
     }
 }
 

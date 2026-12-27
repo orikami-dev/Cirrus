@@ -6,6 +6,7 @@ Studio: ORIKAMI.
 
 - The QR codes, the one to sign in included, are drawn by the app: no other service receives them
 - The backups no longer hold the accounts, only the settings. The ones you already made can still be restored
+- Newer network libraries, with their security fixes
 - The app is 5 MB lighter
 
 ## 1.4 ⭐

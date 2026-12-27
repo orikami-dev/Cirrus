@@ -76,6 +76,12 @@ SmartTube ships everything it compiles. `cirrus.gradle` leaves out what nothing 
 A release build differs from the debug one for this reason: after a merge, open the release APK on a TV before publishing
 it. If a class is missing there (`ClassNotFoundException`, `NoSuchMethodError`), add its package to `r8-rules.pro`.
 
+## Libraries newer than those of SmartTube
+
+SmartTube still runs on Android 4 and stays on libraries that no longer get security fixes. `cirrus.gradle` puts newer
+ones in the APK (okhttp, okio, gson, protobuf, Cronet): SmartTube is compiled with its own, and `LibraryLinksTest` checks
+that all it calls exists in the newer ones. When a merge makes this test fail, the call that it names would crash on the TV.
+
 ## Links with the other apps
 
 - Breeze (`dev.orikami.breeze`) opens a clip here: `ACTION_VIEW` on `https://www.youtube.com/watch?v=ID&t=Ns`, package
