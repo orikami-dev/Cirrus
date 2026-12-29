@@ -1,35 +1,41 @@
 {
-  "version": "1.4.1",
-  "date": "2026-12-27",
+  "version": "1.4.2",
+  "date": "2026-12-29",
   "major": false,
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.4.1/Cirrus.apk",
-      "sha256": "1fa10cb0c745d75a00bf20cf5d98925e3d1382a7f941ae7b7db226e974458c31",
-      "size": 41261314
+      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.4.2/Cirrus.apk",
+      "sha256": "8b1fff5bb501b51ae31ca632c935a0fdc26653bc5575c23d29dcc2a82e115925",
+      "size": 41314643
     },
     "armeabi-v7a": {
-      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.4.1/Cirrus-armeabi-v7a.apk",
-      "sha256": "3cfb002e080818644445e3a53bb7cbcb10808c4393f9c8f07bbf473ecb2d1720",
-      "size": 32262410
+      "url": "https://github.com/orikami-dev/cirrus/releases/download/v1.4.2/Cirrus-armeabi-v7a.apk",
+      "sha256": "b4c72e414c62a1ea2e44da79fc6c85b20608d91fe319aba216b6c9c5daa8183a",
+      "size": 32316327
     }
   },
   "notes": {
     "fr": [
-      "Les QR codes, celui de la connexion compris, sont dessinés par l’app : aucun autre service ne les reçoit",
-      "Les sauvegardes ne contiennent plus les comptes, seulement les réglages. Mieux vaut supprimer celles déjà faites : elles donnent encore accès à votre compte",
-      "Après une restauration sur une autre télé, reconnectez-vous",
-      "Bibliothèques réseau plus récentes, avec leurs correctifs de sécurité",
-      "App plus légère de 4 Mo",
-      "Corrigé : revenir d’une longue liste des paramètres pouvait fermer l’app"
+      "Moteur de lecture de SmartTube 33.07 : les vidéos démarrent plus vite et ne s’arrêtent plus après une longue pause ou plusieurs heures de lecture",
+      "Les directs tiennent mieux",
+      "Lecteur : le nombre de commentaires s’affiche avec les vues et la date",
+      "« Pas intéressé » retire la vidéo tout de suite. Appui long pour dire pourquoi",
+      "Envoi depuis le téléphone : la télé est retrouvée après une coupure du réseau",
+      "YouTube garde l’endroit où vous vous êtes arrêté, aussi pour vos autres appareils",
+      "Corrigé : les vidéos d’une chaîne ne se chargeaient plus quand les Shorts sont masqués",
+      "Corrigé : des vidéos de chaînes bloquées revenaient sur l’accueil",
+      "Corrigé : la piste aux voix renforcées n’est plus choisie toute seule"
     ],
     "en": [
-      "The QR codes, the one to sign in included, are drawn by the app: no other service receives them",
-      "The backups no longer hold the accounts, only the settings. Better delete the ones you already made: they still give access to your account",
-      "After restoring a backup on another TV, sign in again",
-      "Newer network libraries, with their security fixes",
-      "The app is 4 MB lighter",
-      "Fixed: going back from a long list of the settings could close the app"
+      "Playback engine of SmartTube 33.07: videos start sooner, and no longer stop after a long pause or several hours of play",
+      "Live streams hold better",
+      "Player: the number of comments is shown with the views and the date",
+      "\"Not interested\" removes the video at once. Hold the button to say why",
+      "Sending videos from your phone: the TV is found again after the network drops",
+      "YouTube keeps the place where you stopped, also for your other devices",
+      "Fixed: the videos of a channel stopped loading when the Shorts are hidden",
+      "Fixed: videos of blocked channels still came up on the home page",
+      "Fixed: the audio with boosted voices is no longer chosen by itself"
     ]
   }
 }
