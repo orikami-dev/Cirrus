@@ -2,6 +2,18 @@
 
 Studio: ORIKAMI.
 
+## 1.4.2
+
+- Playback engine of SmartTube 33.07: videos start sooner, and no longer stop after a long pause or several hours of play
+- Live streams hold better
+- Player: the number of comments is shown with the views and the date
+- "Not interested" removes the video at once. Hold the button to say why
+- Sending videos from your phone: the TV is found again after the network drops
+- YouTube keeps the place where you stopped, also for your other devices
+- Fixed: the videos of a channel stopped loading when the Shorts are hidden
+- Fixed: videos of blocked channels still came up on the home page
+- Fixed: the audio with boosted voices is no longer chosen by itself
+
 ## 1.4.1
 
 - The QR codes, the one to sign in included, are drawn by the app: no other service receives them

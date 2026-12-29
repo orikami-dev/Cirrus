@@ -379,8 +379,7 @@ public class BackupAndRestoreManager implements MotherActivity.OnPermissions {
 
     // Android 11+: only backup through the file manager (no shared dir)
     private boolean hasAccessOnlyToAppFolders() {
-        //return AppInfoHelpers.getRealSdkVersion(mContext) > 29 || mForceApi30;
-        return mForceApi30;
+        return AppInfoHelpers.getRealSdkVersion(mContext) > 29 || mForceApi30; // MOD: Cirrus: no access to all the files, see StorageAccess
     }
 
     private void saveDataToZip() {

@@ -18,6 +18,7 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackFragment;
 import com.liskovsoft.smartyoutubetv2.tv.ui.playback.other.VideoPlayerGlue;
 
+import org.junit.Assert;
 import org.junit.Test;
 import org.robolectric.Robolectric;
 import org.robolectric.Shadows;
@@ -80,6 +81,7 @@ public class PlayerPreviewTest extends BrowsePreview {
 
         Video video = Samples.videos(1, 1).get(0);
         video.author = "Cap Large";
+        video.commentCount = "1,2 k";
         mPlayback.setVideo(video);
         ReflectionHelpers.setField(PlaybackPresenter.instance(mPlayer), "mVideo", new WeakReference<>(video));
         mPlayback.updateSuggestions(Samples.row("Suggestions", null, 0, Samples.videos(2, 8)));
@@ -88,6 +90,8 @@ public class PlayerPreviewTest extends BrowsePreview {
 
         VideoPlayerGlue glue = ReflectionHelpers.getField(mPlayback, "mPlayerGlue");
         glue.setQualityInfo("2160p60 HDR");
+        String line = glue.getSubtitle().toString();
+        Assert.assertTrue(line, line.endsWith("1,2\u00A0k\u00A0commentaires"));
         PlaybackControlsRow row = glue.getControlsRow();
         SeekBarSegment segment = new SeekBarSegment();
         segment.startProgress = 0.62f;

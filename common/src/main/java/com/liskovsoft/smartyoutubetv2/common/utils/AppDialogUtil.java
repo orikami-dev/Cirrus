@@ -40,6 +40,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem.Video
 import com.liskovsoft.smartyoutubetv2.common.misc.AppDataSourceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
+import com.liskovsoft.smartyoutubetv2.common.misc.StorageAccess;
 import com.liskovsoft.smartyoutubetv2.common.prefs.SponsorBlockData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
@@ -958,7 +959,7 @@ public class AppDialogUtil {
 
             MotherActivity activity = getMotherActivity(context);
 
-            if (PermissionHelpers.hasStoragePermissions(activity)) {
+            if (StorageAccess.isGranted(activity)) { // MOD: Cirrus
                 runFilePicker(activity, filePickerTitle);
             } else {
                 activity.addOnPermissions((requestCode, permissions, grantResults) -> {
@@ -968,7 +969,7 @@ public class AppDialogUtil {
                         }
                     }
                 });
-                PermissionHelpers.verifyStoragePermissions(activity);
+                StorageAccess.ask(activity); // MOD: Cirrus
             }
         });
 

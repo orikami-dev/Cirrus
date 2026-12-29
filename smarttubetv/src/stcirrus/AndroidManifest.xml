@@ -5,6 +5,9 @@
 
     <!-- Cirrus never listens: no voice search, no microphone -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <!-- Nor does it read all the files of the TV (see StorageAccess), or look for the devices nearby -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" tools:node="remove" />
 
     <!-- The apps with the same interface: the music player and the home screen (package link) -->
     <queries>

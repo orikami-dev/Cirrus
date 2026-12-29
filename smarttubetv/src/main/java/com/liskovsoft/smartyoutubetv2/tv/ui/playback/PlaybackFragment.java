@@ -63,6 +63,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SubtitleManager;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.versions.renderer.CustomOverridesRenderersFactory;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.versions.selector.RestoreTrackSelector;
+import com.liskovsoft.smartyoutubetv2.common.misc.CommentCount;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
@@ -881,8 +882,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         // Always, unlike the likes and dislikes (Show likes/dislikes count). Before the subscribers: the modern player cuts
         // the end of a line too long to fit. Kept in one piece where the count has a space (e.g. "1,1 тыс.").
         if (getContext() != null && video.commentCount != null) {
-            result = TextUtils.concat(result, " ", Video.TERTIARY_TEXT_DELIM, " ", video.commentCount.replace(" ", Helpers.NON_BREAKING_SPACE),
-                    Helpers.NON_BREAKING_SPACE, Helpers.SPEECH_BALLOON);
+            result = TextUtils.concat(result, " ", Video.TERTIARY_TEXT_DELIM, " ", CommentCount.inWords(getContext(), video.commentCount)); // MOD: Cirrus
         }
 
         if (getContext() != null && video.subscriberCount != null) {

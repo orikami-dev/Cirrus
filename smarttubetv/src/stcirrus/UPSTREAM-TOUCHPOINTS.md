@@ -12,6 +12,7 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `common/build.gradle` | last line | ZXing, for the QR codes |
 | `common/.../utils/Utils.java` | `toQrCodeLink()` | `QrCode` draws the code. SmartTube asks api.qrserver.com for it, which so receives the activation code of the account |
 | `common/.../misc/BackupAndRestoreManager.java`, `common/.../misc/GDriveBackupManager.java` | calls to `BackupAccounts` | the backups lie in the shared storage of the TV: the keys of the accounts are left out, and restoring keeps those of the TV |
+| `common/.../misc/BackupAndRestoreManager.java` (`hasAccessOnlyToAppFolders()`), `common/.../utils/AppDialogUtil.java` (import of subscriptions) | the permission of the storage as in SmartTube 32.99, `StorageAccess` | SmartTube asks to read all the files of the TV since 33.02. The manifest of Cirrus removes this permission: the backups stay in the folder of the app on Android 11 and later |
 | `tv/ui/browse/video/GridFragmentHelper.java` | `sSideSpace` instead of the constant `0.1f` | number of columns beside the rail |
 | `tv/ui/browse/video/MultipleRowsFragment.java` | `createCardPresenter()`, `createShortsPresenter()` | the previews of the home page play in the showcase, not in the cards |
 | `tv/ui/widgets/embedplayer/EmbedPlayerView.java` | `QUALITY_HIGH` | sharper preview for the showcase |
@@ -19,6 +20,7 @@ SmartTube as it is, except the few lines below. After merging a new SmartTube re
 | `tv/ui/mod/leanback/misc/SeekBar.java` | the class is no longer `final` | `PlayerSeekBar` draws the bar of Breeze |
 | `tv/ui/mod/leanback/playerglue/tooltips/ControlButtonPresenterSelector.java` | `vh.view.setTag(action)` | `RoundButton` chooses its size and its icon |
 | `tv/ui/playback/PlaybackFragment.java` | `createPlayerGlue(context, adapter, listener)` | `CirrusPlayerGlue` puts the buttons in one row |
+| `tv/ui/playback/PlaybackFragment.java` (`createSubtitle()`), `common/.../playback/controllers/CommentsController.java` | `CommentCount` | the number of comments in words, not with an emoji |
 | `common/.../models/data/Video.java`, `common/.../playback/controllers/VideoStateController.java` | `isWatchedIncognito` | a private video is never sent to Atoll |
 | `common/.../misc/MotherActivity.java` | `ThemeOverlay`, called after the last `setTheme()` of `onCreate` | `CirrusTheme` lays the colors of the chosen theme |
 | `common/.../presenters/settings/MainUISettingsPresenter.java` | no `mRestartApp` after a color scheme | the new color is shown at once |
@@ -35,7 +37,7 @@ Every changed line carries `MOD: Cirrus` or mentions Cirrus: `git grep -n Cirrus
 ## Classes of SmartTube that Cirrus extends or replaces
 
 Look at `smarttubetv/src/stcirrus/java`, and at `smarttubetv/src/stcirrus/AndroidManifest.xml` for the
-components that are removed (microphone permission, `SplashActivityAlt`) or replaced (browse and dialog screens,
+components that are removed (permissions of the microphone, of all the files and of the devices nearby, `SplashActivityAlt`) or replaced (browse and dialog screens,
 `SplashActivity`).
 
 `SplashActivity` is declared again without its place on the home screen of the TV: eight `activity-alias`, one per

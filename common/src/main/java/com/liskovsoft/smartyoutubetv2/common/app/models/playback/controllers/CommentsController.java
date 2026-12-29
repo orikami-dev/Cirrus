@@ -19,6 +19,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.CommentsRece
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.AbstractCommentsReceiver;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
+import com.liskovsoft.smartyoutubetv2.common.misc.CommentCount;
 import io.reactivex.disposables.Disposable;
 
 public class CommentsController extends BasePlayerController {
@@ -175,8 +176,8 @@ public class CommentsController extends BasePlayerController {
         AppDialogPresenter appDialogPresenter = getAppDialogPresenter();
 
         if (mCommentCount != null) {
-            title = TextUtils.concat(mCommentCount.replace(" ", Helpers.NON_BREAKING_SPACE),
-                    Helpers.NON_BREAKING_SPACE, Helpers.SPEECH_BALLOON, " ", Video.TERTIARY_TEXT_DELIM, " ", title);
+            title = TextUtils.concat(CommentCount.inWords(getContext(), mCommentCount), // MOD: Cirrus
+                    " ", Video.TERTIARY_TEXT_DELIM, " ", title);
         }
 
         appDialogPresenter.appendCommentsCategory(title, UiOptionItem.from(title, receiver));
